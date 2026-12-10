@@ -507,6 +507,21 @@ body {
 }
 .modal-clear-btn { max-width: 100%; margin-top: 10px; }
 
+.dns-help-box {
+    background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px;
+    padding: 12px 14px; margin-top: 12px; text-align: left;
+    display: flex; flex-direction: column; gap: 8px;
+}
+.dns-help-title { font-size: 0.94rem; font-weight: 900; color: #1d4ed8; }
+.dns-help-steps { font-size: 0.86rem; color: #334155; line-height: 1.55; }
+.dns-copy-btn {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    border: 1.5px solid #93c5fd; background: #ffffff; color: #1d4ed8;
+    font-size: 0.88rem; font-weight: 800; cursor: pointer; font-family: inherit;
+    transition: all 0.15s ease; box-sizing: border-box;
+}
+.dns-copy-btn:hover { background: #dbeafe; }
+
 .confetti-piece {
     position: fixed; pointer-events: none; z-index: 300; font-size: 1.45rem;
     animation: confettiFly 0.85s ease-out forwards;
@@ -517,7 +532,7 @@ body {
 }
 
 .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15,23,42,0.5); justify-content: center; align-items: center; }
-.modal-content { background: white; padding: 26px; border-radius: 20px; max-width: 460px; width: 90%; box-sizing: border-box; font-size: 1.06rem; border: 2px solid #e0e7ff; }
+.modal-content { background: white; padding: 24px; border-radius: 20px; max-width: 460px; width: 90%; max-height: 88vh; overflow-y: auto; box-sizing: border-box; font-size: 1.02rem; border: 2px solid #e0e7ff; }
 .close-modal { float: right; font-size: 1.6rem; cursor: pointer; color: #94a3b8; line-height: 1; }
 
 #app-toast {

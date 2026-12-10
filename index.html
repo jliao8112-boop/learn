@@ -9,7 +9,7 @@
     <title>AI 科學單字記憶教練</title>
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="assets/app.css?v=2.8.1">
+    <link rel="stylesheet" href="assets/app.css?v=2.8.2">
     <script>
         (function () {
             var PROGRESS_KEY = 'ai_flashcard_progress_map_v3';
@@ -107,6 +107,33 @@
                 showEmergencyPanel(reason);
             }
 
+            function copyPlainText(text, onDone) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        if (onDone) onDone(true);
+                    }).catch(function () {
+                        fallbackCopy(text, onDone);
+                    });
+                    return;
+                }
+                fallbackCopy(text, onDone);
+            }
+
+            function fallbackCopy(text, onDone) {
+                var ok = false;
+                try {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ok = document.execCommand('copy');
+                    ta.remove();
+                } catch (e) {}
+                if (onDone) onDone(ok);
+            }
+
             function showEmergencyPanel(reason) {
                 if (!document.body) {
                     document.addEventListener('DOMContentLoaded', function () { showEmergencyPanel(reason); });
@@ -115,13 +142,25 @@
                 if (document.getElementById('emergency-recover-box')) return;
                 var box = document.createElement('div');
                 box.id = 'emergency-recover-box';
-                box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;border:2px solid #f97316;border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.18);font-family:sans-serif;color:#1e293b;';
+                box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;border:2px solid #f97316;border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.18);font-family:sans-serif;color:#1e293b;overflow-y:auto;';
                 var title = document.createElement('div');
-                title.style.cssText = 'font-size:1.25rem;font-weight:900;color:#c2410c;';
+                title.style.cssText = 'font-size:1.22rem;font-weight:900;color:#c2410c;';
                 title.textContent = '⚠️ 偵測到載入異常，已自動卸除舊資料';
                 var desc = document.createElement('div');
-                desc.style.cssText = 'font-size:0.95rem;color:#475569;line-height:1.5;max-width:340px;';
-                desc.textContent = '請確認手機網路連線正常後，點下方按鈕重新載入最新版。（原因：' + (reason || '啟動逾時') + '）';
+                desc.style.cssText = 'font-size:0.93rem;color:#475569;line-height:1.5;max-width:340px;';
+                desc.textContent = '請確認手機網路正常後點下方重新載入。（原因：' + (reason || '啟動逾時') + '）';
+                var dnsTip = document.createElement('div');
+                dnsTip.style.cssText = 'font-size:0.86rem;color:#1e3a8a;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:10px 12px;line-height:1.55;max-width:340px;text-align:left;';
+                dnsTip.textContent = '🌐 若手機 Chrome 仍無法開啟，請在 Chrome 設定 → 隱私權和安全性 → 使用安全 DNS → 改選「Google (Public DNS)」。';
+                var copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.style.cssText = 'padding:10px 18px;border:1.5px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-size:0.92rem;font-weight:800;cursor:pointer;';
+                copyBtn.textContent = '📋 複製 Chrome 安全 DNS 設定頁網址';
+                copyBtn.addEventListener('click', function () {
+                    copyPlainText('chrome://settings/security', function () {
+                        copyBtn.textContent = '✅ 已複製！請貼至 Chrome 網址列';
+                    });
+                });
                 var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.style.cssText = 'padding:12px 22px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-size:1rem;font-weight:800;cursor:pointer;';
@@ -134,6 +173,8 @@
                 });
                 box.appendChild(title);
                 box.appendChild(desc);
+                box.appendChild(dnsTip);
+                box.appendChild(copyBtn);
                 box.appendChild(btn);
                 (document.body || document.documentElement).appendChild(box);
             }
@@ -325,6 +366,17 @@
                 🔠 <b>調整字體：</b>點上方字體圖示可切換大小（標準／大字／超大）。<br>
                 🔊 <b>調整語速：</b>點上方儀表板圖示可切換朗讀速度（慢／一般／正常）。
             </p>
+            <div class="dns-help-box">
+                <div class="dns-help-title">🌐 手機 Chrome 若白屏或無法開啟？</div>
+                <div class="dns-help-steps">
+                    1. 複製下方設定頁網址並貼到 Chrome 網址列<br>
+                    2. 點選「使用安全 DNS」→ 改選 <b>Google (Public DNS)</b><br>
+                    3. 重新開啟本站即可順暢載入
+                </div>
+                <button type="button" id="btn-copy-dns-url" class="dns-copy-btn">
+                    📋 複製 chrome://settings/security
+                </button>
+            </div>
             <button type="button" id="btn-clear-all-modal" class="clear-cache-btn modal-clear-btn">
                 🧹 卸除全部本機舊資料並強制重新載入
             </button>
@@ -333,9 +385,9 @@
 
     <div id="app-toast" role="status" aria-live="polite"></div>
 
-    <script defer src="assets/csv.js?v=2.8.1"></script>
-    <script defer src="assets/srs.js?v=2.8.1"></script>
-    <script defer src="assets/storage.js?v=2.8.1"></script>
-    <script defer src="assets/app.js?v=2.8.1"></script>
+    <script defer src="assets/csv.js?v=2.8.2"></script>
+    <script defer src="assets/srs.js?v=2.8.2"></script>
+    <script defer src="assets/storage.js?v=2.8.2"></script>
+    <script defer src="assets/app.js?v=2.8.2"></script>
 </body>
 </html>

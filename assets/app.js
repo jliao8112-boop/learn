@@ -892,6 +892,46 @@
         if (clearHomeBtn) clearHomeBtn.addEventListener('click', () => handleClearAllLocalData(clearHomeBtn));
         const clearModalBtn = document.getElementById('btn-clear-all-modal');
         if (clearModalBtn) clearModalBtn.addEventListener('click', () => handleClearAllLocalData(clearModalBtn));
+        const copyDnsBtn = document.getElementById('btn-copy-dns-url');
+        if (copyDnsBtn) {
+            copyDnsBtn.addEventListener('click', () => {
+                const dnsUrl = 'chrome://settings/security';
+                const onCopied = () => {
+                    const orig = copyDnsBtn.dataset.origText || copyDnsBtn.textContent;
+                    copyDnsBtn.dataset.origText = orig;
+                    copyDnsBtn.textContent = '✅ 已複製！請貼至 Chrome 網址列';
+                    showToast('✅ 已複製 chrome://settings/security，請貼到 Chrome 網址列切換 Google (Public DNS)');
+                    setTimeout(() => { copyDnsBtn.textContent = orig; }, 3200);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(dnsUrl).then(onCopied).catch(() => {
+                        try {
+                            const ta = document.createElement('textarea');
+                            ta.value = dnsUrl;
+                            ta.setAttribute('readonly', '');
+                            ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+                            document.body.appendChild(ta);
+                            ta.select();
+                            document.execCommand('copy');
+                            ta.remove();
+                        } catch (e) {}
+                        onCopied();
+                    });
+                } else {
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = dnsUrl;
+                        ta.setAttribute('readonly', '');
+                        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        ta.remove();
+                    } catch (e) {}
+                    onCopied();
+                }
+            });
+        }
         document.getElementById('btn-finish-home').addEventListener('click', goHome);
         document.getElementById('btn-finish-restart').addEventListener('click', restartCurrentDeck);
 
