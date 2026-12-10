@@ -1,0 +1,70 @@
+﻿word,audio_url,image_url,pos,zh,forms,example_en,example_zh,phonics,fake_pron,mnemonic
+in,,,prep.,在...裡面,inside|在裡面,The cat is in the box.,貓咪在盒子裡面。,短母音 i 發「ㄧ」,ㄧ-ㄣ,in 表示在空間或容器「裡面」，例如在盒子裡 (in the box)。
+on,,,prep.,在...上面,on the chair|在椅子上,The schoolbag is on the chair.,書包在椅子上面。,短母音 o 發「ㄚ」,ㄚ-ㄣ,on 表示在物體的表面「上面」，例如在書桌上 (on the desk)。
+under,,,prep.,在...下面,under the desk|在書桌下,"Jello, get under the desk.",Jello，快躲到書桌底下。,"u 發「ㄚ」, er 發「ㄦ」",ㄤ-ㄉ-ㄦ,under 表示在物體的「正下方/底下」，地震時要躲在桌子下 (under the desk)。
+box,,,n.,盒子/箱子,boxes|盒子(複數),Where's the box? It's on the desk.,盒子在哪裡？它在書桌上面。,"o 發「ㄚ」, x 發「ㄎ-ㄙ」",ㄅ-ㄚ-ㄎ-ㄙ,單音節字 box (盒子)，複數加 es 變成 boxes。
+chair,,,n.,椅子,chairs|椅子(複數),It's under the chair.,它在椅子下面。,"ch 發「ㄑ」, air 發「ㄝ-ㄦ」",ㄑ-ㄝ-ㄦ,上課坐的椅子是 chair，下課把書包放在椅子上 (on the chair)。
+desk,,,n.,書桌/辦公桌,desks|書桌(複數),Get under the desk.,到書桌底下躲好。,"e 發「ㄝ」, sk 發「ㄙ-ㄎ」",ㄉ-ㄝ-ㄙ-ㄎ,學校有抽屜的書桌是 desk，地震時最堅固的掩護處。
+schoolbag,,,n.,書包,schoolbags|書包(複數),Where's my schoolbag?,我的書包在哪裡？,school (學校) + bag (袋子),ㄙ-ㄍ-u-ㄌ ㄅ-ㄞ-ㄍ,上學背的書包是 schoolbag，複合字 school + bag 好記又好拼！
+earthquake drill,,,n. phr.,地震演習,earthquake|地震;drill|演習,We have an earthquake drill today.,我們今天有地震演習。,"ea 發「ㄦ」, th 咬舌音, i 發「ㄧ」",ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ ㄉ-ㄖ-ㄧ-ㄌ,earthquake (地震) + drill (操練/演習)，學校演練防災的重要活動。
+earthquake,,,n.,地震,earthquakes|地震(複數),Earthquake! Please take cover.,地震！請迅速就地掩護。,earth (地球) + quake (搖晃),ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ,大地在搖晃就是地震 (earthquake)，保持冷靜不慌張！
+take cover,,,v. phr.,尋找掩護/躲避,cover|掩護,Earthquake! Please take cover.,地震來了！請迅速尋找掩護。,"a_e 發「ㄟ」, o 發「ㄚ」",ㄊ-ㄟ-ㄎ ㄎ-ㄚ-v-ㄦ,take cover 是地震發生時最重要的自救動作：就地尋找堅固掩護。
+drop,,,v.,趴下/落下,drops|趴下(單三),"Drop, cover, and hold on!",趴下、掩護、穩住！,"dr 發「ㄉㄖ」, o 發「ㄚ」",ㄉ-ㄖ-ㄚ-ㄆ,地震避難三步驟之第一步：Drop (迅速壓低重心趴下)。
+cover,,,v./n.,掩護/遮蓋,covers|掩護(單三),Cover your head and neck.,掩護住你的頭部與頸部。,"o 發「ㄚ」, er 發「ㄦ」",ㄎ-ㄚ-v-ㄦ,地震避難三步驟之第二步：Cover (躲進桌下保護頭頸)。
+hold on,,,v. phr.,穩住/抓緊,hold|抓住,Hold on to the desk legs.,緊緊抓住桌腳。,o 發「ㄡ」,ㄏ-ㄡ-ㄌ-ㄉ ㄚ-ㄣ,地震避難三步驟之第三步：Hold on (抓住桌腳隨桌移動維持掩護)。
+go bag,,,n. phr.,緊急避難包/防災包,emergency bag|急難包,What's in the go bag?,緊急避難包裡面有什麼？,go (走) + bag (袋子),ㄍ-ㄡ ㄅ-ㄞ-ㄍ,發生災害準備逃生時拿了就走 (go) 的防災後背包就是 go bag。
+first aid kit,,,n. phr.,急救包/醫藥箱,aid|救援;kit|工具包,The first aid kit is in the go bag.,急救包在避難背包裡。,"ir 發「ㄦ」, ai 發「ㄟ」, i 發「ㄧ」",ㄈ-ㄦ-ㄙ-ㄊ ㄟ-ㄉ ㄎ-ㄧ-ㄊ,first (第一時間) + aid (救助) + kit (工具包)，內含優碘、繃帶與紗布。
+flashlight,,,n.,手電筒,flashlights|手電筒(複數),Turn on the flashlight.,打開手電筒。,flash (閃光) + light (光線),ㄈ-ㄌ-ㄞ-ㄒ-ㄌ-ㄞ-ㄊ,停電時必備的照明工具 flashlight，flash (閃光) + light (燈)！
+radio,,,n.,收音機,radios|收音機(複數),Listen to the news on the radio.,用收音機收聽災情與廣播新聞。,"a 發「ㄟ」, i-o 發「ㄧ-ㄡ」",ㄖ-ㄟ-ㄉ-ㄧ-ㄡ,斷訊斷電時接收政府警報最可靠的收音機 (radio)。
+food,,,n.,食物/乾糧,foods|食物(複數),We have canned food in the bag.,我們避難包裡有罐頭乾糧。,oo 發長母音「u」,ㄈ-u-ㄉ,維持生命能量的食物 (food)，防災時需準備不易腐壞的乾糧。
+water,,,n.,飲用水,bottled water|瓶裝水,Drink some water.,喝一點水。,"a 發「ㄛ」, er 發「ㄦ」",ㄨ-ㄛ-ㄊ-ㄦ,避難包最重要的物資之一：乾淨的瓶裝飲用水 (water)。
+get out,,,v. phr.,出去/撤離,leave|離開,Time to get out.,該出去/該撤離了。,"e 發「ㄝ」, ou 發「ㄠ」",ㄍ-ㄝ-ㄊ ㄠ-ㄊ,地震停止搖晃後，老師指揮同學迅速疏散：Time to get out！
+look for,,,v. phr.,尋找,search for|搜尋,What's Kevin looking for?,Kevin 正在找什麼？,"oo 發短母音「u」, or 發「ㄛ」",ㄌ-u-ㄎ ㄈ-ㄛ,東西不見了在到處尋找叫做 look for。
+Watch out!,,,Daily English,小心！/當心！,Be careful!|小心！,Watch out! A ball is coming.,小心！有一顆球飛過來了。,"ch 發「ㄑ」, ou 發「ㄠ」",ㄨ-ㄚ-ㄑ ㄠ-ㄊ,課本核心生活美語：提醒別人有突發危險時大喊 Watch out！
+"Give me a hand, please.",,,Daily English,請幫我一把。,"Help me, please.|請幫我","I'm here. Give me a hand, please.",我在這裡，請拉我一把/幫幫我。,hand 原意為手，借指「幫忙」,ㄍ-ㄧ-v ㄇ-ㄧ ㄜ ㄏ-ㄞ-ㄣ-ㄉ ㄆ-ㄌ-ㄧ-ㄗ,需要同儕伸出援手拉一把或搬東西時超道地的禮貌用語！
+I'm sorry.,,,Daily English,抱歉/對不起。,Sorry|抱歉,I'm sorry. I didn't see you.,對不起，我剛才沒看到你。,o 發「ㄚ」,ㄞ-ㄇ ㄙ-ㄚ-ㄖ-ㄧ,不小心撞到人或做錯事時真誠道歉的禮貌金句。
+here,,,adv.,在這裡,there|在那裡,I'm here.,我在這裡。,ere 發「ㄧ-ㄦ」,ㄏ-ㄧ-ㄦ,回答自己的位置或報到時說：I'm here (我在這裡)。
+cub,,,n.,幼獸(幼熊/幼獅/幼虎),cubs|幼獸(複數),The bear cub is cute.,這隻小熊幼獸好可愛。,短母音 u 發「ㄚ」,ㄎ-ㄚ-ㄅ,短母音 u 發 ㄚ，cub 是毛茸茸的動物寶寶幼獸。
+cube,,,n.,立方體/方塊/魔術方塊,cubes|方塊(複數),A duck is on the cube.,一隻鴨子在立方體方塊上面。,長母音 u_e 發「ㄧu」,ㄎ-ㄧu-ㄅ,cub 加上魔法 e 變成 cube，母音拉長發「ㄎ-ㄧu-ㄅ」！
+cut,,,v.,剪/切,cuts|剪切(單三),Cut the paper with scissors.,用剪刀剪紙。,短母音 u 發「ㄚ」,ㄎ-ㄚ-ㄊ,短母音 u 發 ㄚ，拿剪刀切一切、剪一剪 (cut)。
+cute,,,adj.,可愛的,cuter|更可愛,The puppy is so cute.,這隻小狗好可愛喔。,長母音 u_e 發「ㄧu」,ㄎ-ㄧu-ㄊ,cut 加上魔法 e 變成 cute (可愛的)，小朋友最喜歡的字！
+duck,,,n.,鴨子,ducks|鴨子(複數),A duck sings a tune.,一隻鴨子唱著美妙旋律。,"短母音 u 發「ㄚ」, ck 發「ㄎ」",ㄉ-ㄚ-ㄎ,短母音 u 發 ㄚ，呱呱叫的小鴨子 (duck)。
+duke,,,n.,公爵,dukes|公爵(複數),The duck sings for the duke.,鴨子為公爵唱歌。,長母音 u_e 發「ㄧu」,ㄉ-ㄧu-ㄎ,duck 變形為 duke (貴族公爵)，u_e 發長母音「ㄉ-ㄧu-ㄎ」。
+tub,,,n.,浴缸/盆子,tubs|浴缸(複數),Take a bath in the tub.,在浴缸裡面泡澡。,短母音 u 發「ㄚ」,ㄊ-ㄚ-ㄅ,短母音 u 發 ㄚ，洗澡玩水的大澡盆浴缸 (tub)。
+tube,,,n.,管子/軟管/試管,tubes|管子(複數),A tube of toothpaste.,一條牙膏/塑膠軟管。,長母音 u_e 發「u」,ㄊ-u-ㄅ,tub 加魔法 e 變 tube (管子/試管)，發長母音「ㄊ-u-ㄅ」。
+tune,,,n.,曲調/旋律,tunes|旋律(複數),A duck sings a tune.,一隻鴨子唱出一首優美的旋律。,長母音 u_e 發「u」,ㄊ-u-ㄣ,音樂課吹出好聽的曲調與旋律就是 tune。
+mute,,,adj./v.,靜音的/使靜音,muted|已靜音,Please mute your microphone.,請將你的麥克風靜音。,長母音 u_e 發「ㄧu」,ㄇ-ㄧu-ㄊ,電視遙控器上的靜音按鈕就是 mute。
+mule,,,n.,騾子,mules|騾子(複數),The mule is carrying boxes.,騾子正馱著箱子前進。,長母音 u_e 發「ㄧu」,ㄇ-ㄧu-ㄌ,長得像驢子又能耐勞馱重物的就是騾子 (mule)。
+ghost,,,n.,鬼/幽靈,ghosts|幽靈(複數),Look! A white ghost.,看！一隻白色的幽靈。,"gh 發「ㄍ」, o 發「ㄡ」",ㄍ-ㄡ-ㄙ-ㄊ,萬聖節常裝扮的飄飄幽靈 ghost，注意 gh 發 ㄍ 的音！
+jack-o'-lantern,,,n.,南瓜燈,jack-o'-lanterns|南瓜燈(複數),Make a scary jack-o'-lantern.,做一個鬼臉南瓜燈。,Jack + of + the + lantern,ㄐ-ㄞ-ㄎ ㄜ ㄌ-ㄞ-ㄣ-ㄊ-ㄦ-ㄣ,萬聖節最具代表性的刻面南瓜燈 jack-o'-lantern！
+mummy,,,n.,木乃伊,mummies|木乃伊(複數),Wrap up like a mummy.,用繃帶把自己包得像木乃伊一樣。,"u 發「ㄚ」, y 發「ㄧ」",ㄇ-ㄚ-ㄇ-ㄧ,全身纏滿白色繃帶的萬聖節角色木乃伊 (mummy)。
+vampire,,,n.,吸血鬼,vampires|吸血鬼(複數),Count Dracula is a vampire.,德古拉伯爵是一位吸血鬼。,"a 發「ㄞ」, i_e 發「ㄞ」",v-ㄞ-ㄣ-ㄆ-ㄞ-ㄦ,披著黑色紅裡斗篷、長著尖尖虎牙的吸血鬼 vampire。
+witch,,,n.,女巫/巫婆,witches|女巫(複數),The witch flies on a broom.,女巫騎著掃帚在夜空中飛翔。,"i 發「ㄧ」, tch 發「ㄑ」",ㄨ-ㄧ-ㄑ,戴著尖尖黑帽子、煮著魔法藥水的神奇女巫 (witch)。
+Where's the eraser?,,,sentence,橡皮擦在哪裡？,Where is|完整寫法,Where's the eraser? It's under the chair.,橡皮擦在哪裡？它在椅子下面。,Where's 發「ㄨ-ㄝ-ㄦ-ㄗ」,ㄨ-ㄝ-ㄦ-ㄗ ㄗ ㄧ-ㄖ-ㄟ-ㄙ-ㄦ,Where's 是 Where is 的縮寫，用來詢問單數人事物在哪裡。
+It's under the chair.,,,sentence,它在椅子下面。,under|在...下面,Where's the eraser? It's under the chair.,橡皮擦在哪裡？它在椅子底下。,under 發「ㄤ-ㄉ-ㄦ」,ㄧ-ㄊ-ㄙ ㄤ-ㄉ-ㄦ ㄗ ㄑ-ㄝ-ㄦ,回答物品位置：It's + 介系詞 + the + 地點/家具。
+Where's my schoolbag?,,,sentence,我的書包在哪裡？,my|我的,Where's my schoolbag? It's on the chair.,我的書包在哪裡？它在椅子上面。,Where's = Where is,ㄨ-ㄝ-ㄦ-ㄗ ㄇ-ㄞ ㄙ-ㄍ-u-ㄌ ㄅ-ㄞ-ㄍ,收拾書包準備撤離時的重要詢問句。
+It's on the chair.,,,sentence,它在椅子上面。,on|在...上面,Where's my schoolbag? It's on the chair.,我的書包在哪裡？它在椅子上。,on 發「ㄚ-ㄣ」,ㄧ-ㄊ-ㄙ ㄚ-ㄣ ㄗ ㄑ-ㄝ-ㄦ,介系詞 on 表表面接觸之上。
+Where's the cat?,,,sentence,貓咪在哪裡？,cat|貓,Where's the cat? It's in the box.,貓咪在哪裡？它在盒子裡面。,課本歌謠主句,ㄨ-ㄝ-ㄦ-ㄗ ㄗ ㄎ-ㄞ-ㄊ,課本改編倫敦鐵橋歌謠的核心問句。
+It's in the box.,,,sentence,它在盒子裡面。,in|在...裡面,"Where's the cat? It's in the box, my dear mommy.",貓咪在哪裡？它在盒子裡，親愛的媽咪。,in 發「ㄧ-ㄣ」,ㄧ-ㄊ-ㄙ ㄧ-ㄣ ㄗ ㄅ-ㄚ-ㄎ-ㄙ,介系詞 in 表空間內部。
+Where's the box?,,,sentence,盒子在哪裡？,box|盒子,Where's the box? It's on the desk.,盒子在哪裡？它在書桌上面。,連鎖位置問答,ㄨ-ㄝ-ㄦ-ㄗ ㄗ ㄅ-ㄚ-ㄎ-ㄙ,貓在盒子裡，那盒子又在哪裡呢？就在書桌上！
+Where's Boka?,,,sentence,Boka 在哪裡？,Boka|課本人名吉祥物,"Where's Boka? I'm here. Give me a hand, please.",Boka 在哪裡？我在這裡，請拉我一把。,詢問人物位置,ㄨ-ㄝ-ㄦ-ㄗ ㄅ-ㄡ-ㄎ-ㄚ,詢問人名時直接加在 Where's 後面，不加 the！
+Drop! Cover! Hold on!,,,sentence,趴下！掩護！穩住！,防震三大黃金準則,Drop! Cover! Hold on! Stay safe.,趴下！掩護！穩住！確保安全。,三個動作依序執行,ㄉ-ㄖ-ㄚ-ㄆ ㄎ-ㄚ-v-ㄦ ㄏ-ㄡ-ㄌ-ㄉ ㄚ-ㄣ,教育部與消防署防震宣導第一口訣，全體師生必背自救心法。
+Earthquake! Please take cover.,,,sentence,地震！請迅速找掩護。,take cover|找掩護,Earthquake! Please take cover under the desk.,地震！請迅速到書桌下找掩護。,警報應變金句,ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ ㄆ-ㄌ-ㄧ-ㄗ ㄊ-ㄟ-ㄎ ㄎ-ㄚ-v-ㄦ,警報響起時老師的第一道廣播指令。
+Time to get out.,,,sentence,該出去了/該撤離了。,Time to|該做...的時候了,Earthquake stopped. Time to get out.,地震停了，該迅速撤離到操場了。,疏散指令,ㄊ-ㄞ-ㄇ ㄊ-u ㄍ-ㄝ-ㄊ ㄠ-ㄊ,搖晃結束後遵照「不推、不跑、不語」迅速疏散到安全空曠處。
+"【觀念分析】空間介系詞三劍客：in, on, under",,,analysis,位置關係比較：in (裡) vs on (上) vs under (下),in|裡面;on|上面;under|底下,"The cat is in the box, on the chair, and under the desk.",貓咪在盒子裡、在椅子上、在書桌下。,空間方位掌握,ㄧ-ㄣ / ㄚ-ㄣ / ㄤ-ㄉ-ㄦ,in 代表在封閉或半封閉容器「裡面」；on 代表與平面接觸的「上方」；under 代表在物體正下方遮蔽處。
+【句型結構】Where's... 的問答縮寫與規則,,,analysis,Where is 縮寫為 Where's，答句主詞用 It's,Where's|Where is 縮寫;It's|It is 縮寫,Where's the cat? -> It's in the box. (不可回答 It in the box),貓咪在哪裡？-> 它在盒子裡。,be 動詞不可省略,ㄨ-ㄝ-ㄦ-ㄗ ... ㄧ-ㄊ-ㄙ,問句 Where's = Where is。回答單數物品或動物時，主詞統一用代名詞 It's (It is)，後方必須緊接介系詞片語！
+【發音規則】Magic e：短母音 u vs 長母音 u_e,,,analysis,短母音 /ʌ/ (ㄚ) 遇到魔法 e 變長母音 /juː/ (ㄧu) 或 /uː/ (u),cub 變 cube;cut 變 cute;tub 變 tube,A cute cub cuts a cube.,一隻可愛的幼獸切開一個立方體。,魔法 e 不發音但讓前面母音唱名,ㄚ 變成 ㄧu 或 u,"沒有 e 時 u 發短音「ㄚ」(如 cut, cub, tub, duck)；加上魔法 e 後發長音「ㄧu」或「u」(如 cute, cube, tube, tune)！"
+【語言常識】音節（Syllable）與母音判斷法,,,analysis,一個母音發音代表一個音節 (拍手節奏法),"1音節:box,desk;2音節:under,marker;3音節:octopus,umbrella",box has 1 syllable; under has 2 syllables; octopus has 3 syllables.,box 是單音節，under 是雙音節，octopus 是三音節。,聽聽看單字有幾拍,音節拍手法,課本 Learn with Boka 重點：跟著拍手數數看！母音發音次數就是音節數。例：box (1拍)、un-der (2拍)、oc-to-pus (3拍)。
+"【生活安全】地震避難三步驟：Drop, Cover, Hold on",,,analysis,黃金避難守則：趴下、掩護、穩住,Drop|趴下;Cover|掩護;Hold on|穩住,"Drop to the ground, take cover under a sturdy desk, and hold on tight.",壓低趴在地上，在堅固桌下找掩護，緊緊抓穩桌腳。,防災素養落實,保命三部曲,地震來襲切記不要慌亂奔跑！先趴下 (Drop)，保護頭部找掩護 (Cover)，並抓住桌腳穩住身體 (Hold on)，等搖晃停止。
+【急難準備】緊急避難包 (Go Bag) 必備五寶,,,analysis,Go Bag 必備物資：食物、水、手電筒、收音機、急救包,food|水;water|水;flashlight|手電筒;radio|收音機;first aid kit|急救包,"A go bag should have food, water, a flashlight, a radio, and a first aid kit.",緊急避難包內應備妥食物、飲水、手電筒、收音機與急救醫藥箱。,防災常識記憶,救命五寶,平時將 Go Bag 放在玄關或隨手可拿之處，每半年檢查一次水與食物的有效期限！
+【位置問答練習】Where's the cat? (在盒子裡),,,practice,情境問答：請回答「它在盒子裡面。」,It's in the box.|標準回答,Q: Where's the cat? -> A: It's in the box.,問：貓咪在哪裡？-> 答：它在盒子裡面。,介系詞 in 的應用,ㄧ-ㄊ-ㄙ ㄧ-ㄣ ㄗ ㄅ-ㄚ-ㄎ-ㄙ,翻面大聲回答：It's in the box！
+【位置問答練習】Where's my schoolbag? (在椅子上),,,practice,情境問答：請回答「它在椅子上面。」,It's on the chair.|標準回答,Q: Where's my schoolbag? -> A: It's on the chair.,問：我的書包在哪裡？-> 答：它在椅子上面。,介系詞 on 的應用,ㄧ-ㄊ-ㄙ ㄚ-ㄣ ㄗ ㄑ-ㄝ-ㄦ,翻面大聲回答：It's on the chair！
+【位置問答練習】Where's the eraser? (在椅子下),,,practice,情境問答：請回答「它在椅子下面。」,It's under the chair.|標準回答,Q: Where's the eraser? -> A: It's under the chair.,問：橡皮擦在哪裡？-> 答：它在椅子下面。,介系詞 under 的應用,ㄧ-ㄊ-ㄙ ㄤ-ㄉ-ㄦ ㄗ ㄑ-ㄝ-ㄦ,翻面大聲回答：It's under the chair！
+【聽力辨析】cub (幼獸) vs cube (立方體),,,practice,母音辨析：短母音 /ʌ/ vs 長母音 /juː/,cub|幼獸;cube|立方體,The cub plays with a wooden cube.,小幼獸正在玩一個木製立方體。,cub 發「ㄎ-ㄚ-ㄅ」; cube 發「ㄎ-ㄧu-ㄅ」,ㄎ-ㄚ-ㄅ v.s. ㄎ-ㄧu-ㄅ,注意嘴型！短音 cub 嘴巴放鬆發「ㄚ」，長音 cube 帶有 y 的滑音發「ㄧu」。
+【聽力辨析】cut (剪切) vs cute (可愛的),,,practice,母音辨析：短母音 /ʌ/ vs 長母音 /juː/,cut|剪/切;cute|可愛的,Cut out the picture of the cute duck.,把這隻可愛小鴨的圖片剪下來。,cut 發「ㄎ-ㄚ-ㄊ」; cute 發「ㄎ-ㄧu-ㄊ」,ㄎ-ㄚ-ㄊ v.s. ㄎ-ㄧu-ㄊ,短音 cut 是剪切，字尾加上魔法 e 變成讚美別人好可愛的 cute！
+【聽力辨析】tub (浴缸) vs tube (軟管/管子),,,practice,母音辨析：短母音 /ʌ/ vs 長母音 /uː/,tub|浴缸;tube|管子,There is a tube in the bathtub.,大浴缸裡放著一條塑膠軟管。,tub 發「ㄊ-ㄚ-ㄅ」; tube 發「ㄊ-u-ㄅ」,ㄊ-ㄚ-ㄅ v.s. ㄊ-u-ㄅ,短音 tub 嘴巴張開是浴缸；長音 tube 嘴唇收圓嘟起發「u」是管子。
+【發音魔術轉換】hug (擁抱) -> ?,,,practice,規則應用：加上魔法 e 會變成什麼單字與發音？,huge|巨大的,hug (/hʌɡ/) + e -> huge (/hjuːdʒ/),擁抱 (hug) 加上魔法 e 會變成龐大/巨大的 (huge)。,字尾加 e 母音變長音，g 轉發軟音 /dʒ/,ㄏ-ㄚ-ㄍ 變成 ㄏ-ㄧu-ㄐ,思考題：hug 加上不發音的 e 後，母音變長音，發音會變成 huge (巨大的)！
+【避難步驟排序】地震發生時的三大保命動作順序？,,,practice,安全準則：依序排列三大英文指令,Drop -> Cover -> Hold on,1. Drop (趴下) -> 2. Cover (掩護) -> 3. Hold on (穩住),第一趴下，第二掩護，第三穩住！,動作口訣排序,ㄉ-ㄖ-ㄚ-ㄆ -> ㄎ-ㄚ-v-ㄦ -> ㄏ-ㄡ-ㄌ-ㄉ ㄚ-ㄣ,翻面檢驗：順序是 Drop (趴下) -> Cover (找掩護) -> Hold on (抓穩桌腳)！
+【音節數挑戰】octopus 有幾個音節？,,,practice,節奏拍手：octopus 的音節數是？,3 個音節|oc-to-pus,oc-to-pus has 3 syllables.,章魚 octopus 共有 3 個音節。,跟著拍手打 3 拍,ㄚ-ㄎ - ㄊ-ㄡ - ㄆ-ㄚ-ㄙ,答案是 3 個音節！oc(1)-to(2)-pus(3)，課本音節分類代表單字！
+【情境應用】看到朋友快撞到桌角或有球飛來時,,,practice,生活美語應用：提醒他人注意危險,Watch out!|小心/當心,Watch out! The floor is wet.,小心！地板是濕的。,警示金句,ㄨ-ㄚ-ㄑ ㄠ-ㄊ,這時候要大聲喊出課本生活美語：Watch out！（小心！/當心！）
+【情境應用】看到同學搬重物跌倒需要拉他一把時,,,practice,生活美語應用：向人求助或提供援手,"Give me a hand, please.|請幫我一把","Give me a hand, please. The box is heavy.",請拉我一把/幫個忙，這個箱子好重。,求援與互助金句,ㄍ-ㄧ-v ㄇ-ㄧ ㄜ ㄏ-ㄞ-ㄣ-ㄉ,"在故事中 Boka 被壓住時喊的話：Give me a hand, please.（請幫我一把）"

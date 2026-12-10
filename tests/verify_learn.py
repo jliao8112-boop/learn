@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""
+learn 專案自動化防回歸守門測試（零第三方套件依賴）。
+執行方式：python3 tests/verify_learn.py
+"""
+
+import csv
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+INDEX_HTML = ROOT_DIR / "index.html"
+ASSETS_DIR = ROOT_DIR / "assets"
+MANIFEST_PATH = ROOT_DIR / "decks.json"
+
+REQUIRED_ASSETS = [
+    "app.css",
+    "csv.js",
+    "srs.js",
+    "storage.js",
+    "app.js",
+]
+
+EXPECTED_CSV_HEADERS = [
+    "word", "audio_url", "image_url", "pos", "zh",
+    "forms", "example_en", "example_zh", "phonics", "fake_pron", "mnemonic",
+]
+
+
+def assert_true(cond: bool, msg: str):
+    if not cond:
+        print(f"❌ 測試失敗：{msg}", file=sys.stderr)
+        sys.exit(1)
+    print(f"  ✓ {msg}")
+
+
+def main():
+    print("🔍 開始執行 learn 專案自動化驗證...")
+
+    # 1. 檢查 decks.json 與 decks/*.csv 同步及 11 欄結構
+    res = subprocess.run(
+        [sys.executable, str(ROOT_DIR / "scripts" / "build_manifest.py"), "--check"],
+        capture_output=True,
+        text=True,
+    )
+    assert_true(res.returncode == 0, f"decks.json 與 decks/ 題庫同步驗證通過（{res.stdout.strip() or res.stderr.strip()}）")
+
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    decks = manifest.get("decks", [])
+    assert_true(len(decks) > 0, f"至少包含 1 份有效題庫（目前 {len(decks)} 份）")
+
+    seen_ids = set()
+    for d in decks:
+        assert_true(d["id"] not in seen_ids, f"題庫 ID 唯一：{d['id']}（{d['title']}）")
+        seen_ids.add(d["id"])
+        csv_file = ROOT_DIR / d["file"]
+        assert_true(csv_file.exists(), f"題庫檔案存在：{d['file']}")
+        with csv_file.open("r", encoding="utf-8-sig", newline="") as f:
+            header = [c.strip() for c in next(csv.reader(f), [])]
+        assert_true(header[:11] == EXPECTED_CSV_HEADERS, f"題庫標題列符合 11 欄規範：{d['file']}")
+
+    # 2. 檢查前端主程式與模組檔案存在
+    assert_true(INDEX_HTML.exists(), "主程式 index.html 存在")
+    html = INDEX_HTML.read_text(encoding="utf-8")
+
+    asset_texts = {}
+    asset_versions = set()
+    for name in REQUIRED_ASSETS:
+        asset_path = ASSETS_DIR / name
+        assert_true(asset_path.exists(), f"前端靜態模組存在：assets/{name}")
+        asset_texts[name] = asset_path.read_text(encoding="utf-8")
+        ver_match = re.search(rf"assets/{re.escape(name)}\?v=([0-9A-Za-z._-]+)", html)
+        assert_true(ver_match is not None, f"index.html 已正確引入 assets/{name} 並附帶快取版本參數 ?v=")
+        asset_versions.add(ver_match.group(1))
+    assert_true(len(asset_versions) == 1, f"所有靜態資產快取版本號一致：{sorted(asset_versions)}")
+
+    css_text = asset_texts["app.css"]
+    csv_js = asset_texts["csv.js"]
+    srs_js = asset_texts["srs.js"]
+    storage_js = asset_texts["storage.js"]
+    app_js = asset_texts["app.js"]
+    all_js = "\n".join([csv_js, srs_js, storage_js, app_js])
+    all_frontend = "\n".join([html, css_text, all_js])
+
+    # 3. 檢查不可妥協紅線（掃描全部前端檔案）
+    assert_true(".card-image { display: none !important; }" in css_text, "維持隱藏上方配圖（單頁完整顯示）")
+    assert_true("encodeURI(item.file)" in app_js, "CSV 讀取具備 encodeURI() 支援中文資料夾與檔名")
+    assert_true("ai_flashcard_progress_map_v3" in storage_js, "保留各課獨立存檔鍵名 ai_flashcard_progress_map_v3")
+    assert_true("ai_flashcard_font_size_v3" in storage_js, "保留字體大小記憶鍵名 ai_flashcard_font_size_v3")
+    assert_true('accept=".csv"' not in all_frontend and "accept='.csv'" not in all_frontend, "未加上 accept=.csv（確保 iOS Safari 可選檔）")
+    assert_true("alert(" not in all_frontend and "confirm(" not in all_frontend and "prompt(" not in all_frontend, "未使用原生 alert/confirm/prompt 阻斷視窗")
+    assert_true("新手" not in all_frontend, "介面不含「新手」字眼")
+
+    # 4. 檢查 RWD 與資料渲染防回歸守門
+    assert_true("box-sizing: border-box;" in css_text and ".icon-btn {" in css_text, "頂欄按鈕具備 box-sizing: border-box 防高度不一致")
+    assert_true("@media (min-width: 900px) and (orientation: landscape), (min-width: 1080px)" in css_text and "flex: 0 0 28%;" in css_text, "保留桌機／橫向翻面 28%/72% 左右雙欄斷點")
+    assert_true("@media (max-width: 899px) and (min-width: 601px)" in css_text, "保留平板直立斷點（601px–899px）")
+    assert_true("@media (max-width: 600px)" in css_text and ".srs-main { flex-direction: column;" in css_text, "保留手機斷點（<=600px）與底部 SRS 上圖下字防折行")
+    assert_true("white-space: nowrap; flex-shrink: 0;" in css_text, "頂欄標籤與統計膠囊保留 nowrap 防直排折行")
+    assert_true("parseRelatedForms(" in csv_js and "normalizeOptionalField(" in csv_js, "具備關聯詞雙格式解析與「無」字過濾")
+    assert_true(".innerHTML" not in all_js, "所有前端 JS 已全面改用 textContent 與 DOM API（零 innerHTML 拼接防 XSS）")
+    assert_true("onclick=" not in html, "index.html 已清除 inline onclick（改由事件監聽統一管理）")
+
+    # 5. 檢查架構優化守門（存檔瘦身、SRS 模組、音檔降級、部署邊界、年級自然排序）
+    assert_true("applyRating(" in srs_js and "LearnSRS" in srs_js, "SRS 四段排程已抽離為獨立純邏輯模組 assets/srs.js")
+    assert_true("remainingKeys" in storage_js and "reconstructDeckFromSaved(" in storage_js and "hasActiveProgress(" in storage_js, "內建題庫採用 remainingKeys 精簡存檔並具備一致進度判斷")
+    assert_true("QuotaExceededError" in storage_js, "localStorage 具備配額不足容錯與提示機制")
+    assert_true("currentCard.audio_url" in app_js and "pickEnglishVoice(" in app_js, "發音引擎支援 audio_url 優先播放與 en-US 語音降級")
+
+    deploy_yml = (ROOT_DIR / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+    assert_true('path: "_site"' in deploy_yml and 'path: "."' not in deploy_yml and "assets" in deploy_yml and "manifest.json" in deploy_yml, "GitHub Pages 僅發佈 _site/ 公開檔並包含 assets/ 與 manifest.json（隔離開發與備份檔）")
+
+    gitignore_text = (ROOT_DIR / ".gitignore").read_text(encoding="utf-8")
+    assert_true("_site/" in gitignore_text and "backups/restore_points/" in gitignore_text, ".gitignore 已排除 _site/ 與 backups/restore_points/")
+
+    sys.path.insert(0, str(ROOT_DIR / "scripts"))
+    import build_manifest
+    sample_groups = ["六上英語", "四上英語", "三下英語", "五上英語", "三上英語", "四下英語"]
+    sorted_groups = sorted(sample_groups, key=build_manifest.group_sort_key)
+    expected_groups = ["三上英語", "三下英語", "四上英語", "四下英語", "五上英語", "六上英語"]
+    assert_true(sorted_groups == expected_groups, f"中文年級／學期自然排序正確：{sorted_groups}")
+
+    # 6. 檢查操作手冊與無快取測試伺服器
+    readme_path = ROOT_DIR / "README.md"
+    assert_true(readme_path.exists(), "專案操作與加課手冊 README.md 存在")
+    assert_true("新手" not in readme_path.read_text(encoding="utf-8"), "README.md 不含「新手」字眼")
+
+    dev_server_path = ROOT_DIR / "scripts" / "dev_server.py"
+    assert_true(dev_server_path.exists(), "本機無快取預覽腳本 scripts/dev_server.py 存在")
+    assert_true("no-store" in dev_server_path.read_text(encoding="utf-8"), "scripts/dev_server.py 強制輸出 Cache-Control: no-store")
+
+    assert_true(callable(getattr(build_manifest, "lint_all_decks", None)), "build_manifest.py 具備 CSV 內容品質稽核函式 lint_all_decks()")
+
+    # 7. 檢查零外部 CDN 依賴（內聯 SVG 圖示）與 PWA 桌面捷徑設定
+    assert_true("cdnjs.cloudflare.com" not in html and "font-awesome" not in html, "零外部 CDN 依賴（已全面改用內聯 SVG 圖示，校園內網／離線不破圖）")
+    assert_true('id="ic-house"' in html and 'id="ic-volume-high"' in html and 'createIconSvg(' in app_js, "具備完整內聯 SVG 圖示 Sprite 與動態 DOM 建立函式")
+
+    pwa_manifest_path = ROOT_DIR / "manifest.json"
+    assert_true(pwa_manifest_path.exists() and 'rel="manifest"' in html, "PWA manifest.json 存在且已於 index.html 引入")
+    pwa_data = json.loads(pwa_manifest_path.read_text(encoding="utf-8"))
+    assert_true(bool(pwa_data.get("name")) and bool(pwa_data.get("icons")), "PWA manifest.json 結構合法且包含名稱與圖示")
+
+    icon_svg_path = ASSETS_DIR / "icon.svg"
+    assert_true(icon_svg_path.exists() and "<svg" in icon_svg_path.read_text(encoding="utf-8"), "PWA 向量圖示 assets/icon.svg 存在且合法")
+
+    print("🎉 所有自動化守門測試全部通過！")
+
+
+if __name__ == "__main__":
+    main()

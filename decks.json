@@ -1,0 +1,61 @@
+{
+  "version": "2.0",
+  "generated_by": "scripts/build_manifest.py",
+  "decks": [
+    {
+      "id": "d_72b968c0",
+      "group": "四上英語",
+      "title": "四上 第一課",
+      "subtitle": "天氣與教室用語",
+      "file": "decks/四上英語/01_第一課_天氣與教室用語.csv",
+      "count": 91,
+      "emoji": "☀️",
+      "theme": "theme-l1",
+      "span": 1
+    },
+    {
+      "id": "d_e59d199f",
+      "group": "四上英語",
+      "title": "四上 第二課",
+      "subtitle": "時間與日常作息",
+      "file": "decks/四上英語/02_第二課_時間與日常作息.csv",
+      "count": 69,
+      "emoji": "⏰",
+      "theme": "theme-l2",
+      "span": 1
+    },
+    {
+      "id": "d_5e136518",
+      "group": "四上英語",
+      "title": "四上 第三課",
+      "subtitle": "文具與失物招領",
+      "file": "decks/四上英語/03_第三課_文具與失物招領.csv",
+      "count": 65,
+      "emoji": "✏️",
+      "theme": "theme-l3",
+      "span": 1
+    },
+    {
+      "id": "d_cf023ca0",
+      "group": "四上英語",
+      "title": "四上 第四課",
+      "subtitle": "位置與防災避難",
+      "file": "decks/四上英語/04_第四課_位置與防災避難.csv",
+      "count": 69,
+      "emoji": "🧭",
+      "theme": "theme-l4",
+      "span": 1
+    },
+    {
+      "id": "d_daf75e91",
+      "group": "四上英語",
+      "title": "四上 全冊總複習",
+      "subtitle": "完整重點反覆練",
+      "file": "decks/四上英語/05_全冊總複習_完整重點反覆練.csv",
+      "count": 141,
+      "emoji": "🏆",
+      "theme": "theme-all",
+      "span": 2
+    }
+  ]
+}

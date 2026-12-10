@@ -1,0 +1,92 @@
+﻿word,audio_url,image_url,pos,zh,forms,example_en,example_zh,phonics,fake_pron,mnemonic
+sunny,,,adj.,晴朗的,sun|太陽,It is sunny today.,今天天氣晴朗。,y 發「ㄧ」,ㄙ-ㄢ-ㄋ-ㄧ,晴朗的 (sunny) 天空有大太陽 (sun)。
+rainy,,,adj.,下雨的,rain|雨,It is rainy today.,今天下雨了。,ay 發「ㄟ」,ㄖ-ㄟ-ㄋ-ㄧ,下雨的 (rainy) 天氣出門要帶傘。
+cloudy,,,adj.,多雲的/陰天的,cloud|雲,It's cloudy in Taichung.,台中的天氣是多雲的。,ou 發「ㄠ」,ㄎ-ㄌ-ㄠ-ㄉ-ㄧ,多雲的 (cloudy) 天空有很多白雲 (cloud)。
+windy,,,adj.,風大的,wind|風,It is windy today.,今天風很大。,y 發「ㄧ」,ㄨ-ㄧ-n-ㄉ-ㄧ,風大的 (windy) 天氣有強風 (wind) 吹過。
+hot,,,adj.,炎熱的,熱|中文,It's sunny and hot.,天氣晴朗且炎熱。,o 發「ㄚ」,ㄏ-ㄚ-ㄊ,炎熱的 (hot) 夏天想吃冰淇淋。
+cold,,,adj.,寒冷的,冷|中文,It's cold today.,今天天氣很冷。,o 發「ㄡ」,ㄎ-ㄡ-ㄌ-ㄉ,寒冷的 (cold) 冬天要穿厚大衣。
+weather forecast,,,n.,天氣預報,無,Look at the weather forecast.,看那段天氣預報。,"ea 發「ㄝ」, or 發「ㄛ」",ㄨ-ㄝ-ㄗ-ㄦ ㄈ-ㄛ-ㄎ-ㄞ-ㄙ-ㄊ,看天氣預報 (weather forecast) 決定穿什麼衣物。
+sun,,,n.,太陽,sunny|晴朗的,The sun is hot.,太陽很熱。,u 發「ㄚ」,ㄙ-ㄢ,太陽 (sun) 公公照耀大地。
+rain,,,n.,雨/下雨,rainy|下雨的,It rains in Yilan.,宜蘭下雨了。,ai 發「ㄟ」,ㄖ-ㄟ-ㄣ,雨 (rain) 水滴滴答答落下來。
+cloud,,,n.,雲,cloudy|多雲的,Look at the white cloud.,看那朵白雲。,ou 發「ㄠ」,ㄎ-ㄌ-ㄠ-ㄉ,白雲 (cloud) 漂浮在藍天。
+wind,,,n.,風,windy|風大的,The wind is blowing.,風正在吹著。,i 發「ㄧ」,ㄨ-ㄧ-ㄣ-ㄉ,大風 (wind) 吹走了鴨舌帽。
+How's the weather?,,,sentence,天氣如何？,How's|How is 縮寫,How's the weather? It's sunny.,天氣如何？天氣晴朗。,ow 發「ㄠ」,ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ,How's 是 How is 的縮寫，用來詢問天氣。
+How's the weather in Taipei?,,,sentence,台北的天氣如何？,Taipei|臺北,How's the weather in Taipei? It's sunny.,台北的天氣如何？天氣晴朗。,無,ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ ㄧ-ㄣ ㄊ-ㄞ-ㄅ-ㄟ,詢問特定城市天氣時加 in [地點]。
+How's the weather in Taichung?,,,sentence,台中的天氣如何？,Taichung|臺中,How's the weather in Taichung? It's cloudy.,台中的天氣如何？台中的天氣是多雲的。,無,ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ ㄧ-ㄣ ㄊ-ㄞ-ㄑ-ㄨ-ㄥ,課本以台中多雲為天氣預報例句。
+It's sunny and hot.,,,sentence,天氣晴朗且炎熱。,sunny and hot|晴朗又熱,It's sunny and hot in Tainan.,台南天氣晴朗且炎熱。,無,ㄧ-ㄊ-ㄙ ㄙ-ㄢ-ㄋ-ㄧ ㄢ-ㄉ ㄏ-ㄚ-ㄊ,結合天氣與溫度狀態的進階答法。
+Taipei,,,n./city,臺北,Taipei|臺北,How's the weather in Taipei?,台北的天氣如何？,無,ㄊ-ㄞ-ㄅ-ㄟ,台灣北部大都市臺北 (Taipei)。
+Yilan,,,n./city,宜蘭,Yilan|宜蘭,It's rainy in Yilan.,宜蘭天氣是下雨的。,無,ㄧ-ㄌ-ㄢ,台灣東部美麗的宜蘭 (Yilan)。
+Taichung,,,n./city,臺中,Taichung|臺中,It's cloudy in Taichung.,台中的天氣是多雲的。,無,ㄊ-ㄞ-ㄑ-ㄨ-ㄥ,台灣中部核心城市臺中 (Taichung)。
+Tainan,,,n./city,臺南,Tainan|臺南,It's 30°C in Tainan.,台南氣溫是 30 度。,無,ㄊ-ㄞ-ㄋ-ㄢ,台灣南部古都臺南 (Tainan)。
+Chiayi,,,n./city,嘉義,Chiayi|嘉義,How's the weather in Chiayi?,嘉義的天氣如何？,無,ㄐ-ㄧ-ㄚ-ㄧ,阿里山所在地的嘉義 (Chiayi)。
+Kaohsiung,,,n./city,高雄,Kaohsiung|高雄,It's hot in Kaohsiung.,高雄天氣很熱。,無,ㄍ-ㄠ-ㄒ-ㄧ-ㄨ-ㄥ,南部熱情的港都高雄 (Kaohsiung)。
+Taitung,,,n./city,臺東,Taitung|臺東,How's the weather in Taitung?,台東的天氣如何？,無,ㄊ-ㄞ-ㄉ-ㄨ-ㄥ,東部有海岸美景的臺東 (Taitung)。
+wake up,,,phrase,起床/醒來,wake|醒來,"Kevin, wake up!",Kevin，起床！,a_e 發「ㄟ」,ㄨ-ㄟ-g ㄚ-ㄆ,早上醒來 (wake up) 睜開雙眼。
+park,,,n.,公園,parks|公園(複數),Let's go to the park.,我們去公園吧。,ar 發「ㄚ」,ㄆ-ㄚ-ㄎ,公園 (park) 裡有綠地可以玩。
+cap,,,n.,便帽/鴨舌帽,caps|便帽(複數),"Oh, no! My cap!",喔，不！我的鴨舌帽！,a 發「ㄞ」,ㄎ-ㄞ-ㄆ,鴨舌帽 (cap) 被大風吹走了。
+How come?,,,daily sentence,怎麼會這樣？,無,How come? It's rainy now!,怎麼會這樣？現在下雨了！,ow 發「ㄠ」,ㄏ-ㄠ ㄎ-ㄚ-ㄇ,遇到意外狀況時問 How come?（怎麼會這樣？）。
+What's going on?,,,daily sentence,發生什麼事？,What's|What is 縮寫,What's going on? It's windy!,發生什麼事？風好大！,無,ㄨ-ㄚ-ㄊ-ㄙ ㄍ-ㄡ-ㄧ-n ㄚ-n,看見混亂或怪事時問 What's going on?。
+"Line up, please.",,,daily sentence,請排隊。,line up|排隊,"Line up, please. Let's go.",請排隊。我們出發吧。,i_e 發「ㄞ」,ㄌ-ㄞ-n ㄚ-ㄆ ㄆ-ㄌ-ㄧ-ㄗ,"集合出發前老師會說 Line up, please.。"
+Let's go.,,,daily sentence,我們走吧。,Let's|Let us 縮寫,Let's go to the park.,我們去公園吧。,e 發「ㄝ」,ㄌ-ㄝ-ㄊ-ㄙ ㄍ-ㄡ,準備出發時說 Let's go.。
+I can't wait.,,,daily sentence,我等不及了。,can't|cannot 縮寫,I can't wait. Let me see!,我等不及了。讓我看看！,a 發「ㄞ」,ㄞ ㄎ-ㄞ-n-ㄊ ㄨ-ㄟ-ㄊ,心情很期待時說 I can't wait.。
+Be quiet.,,,classroom sentence,請安靜。,quiet|安靜的,"Be quiet, please.",請保持安靜。,e 發「ㄧ」,ㄅ-ㄧ ㄎ-ㄨ-ㄞ-ㄜ-ㄊ,上課中要保持安靜 (Be quiet)。
+Repeat after me.,,,classroom sentence,跟我唸。,repeat|重複,"Repeat after me, class.",同學們，跟我唸。,ea 發「ㄧ」,ㄖ-ㄧ-ㄆ-ㄧ-ㄊ ㄚ-ㄈ-ㄊ-ㄦ ㄇ-ㄧ,老師帶讀時說 Repeat after me.。
+Please turn to page 12.,,,classroom sentence,請翻到第 12 頁。,turn to|翻到,Please turn to page 12.,請翻到第 12 頁。,ur 發「ㄦ」,ㄆ-ㄌ-ㄧ-ㄗ ㄊ-ㄦ-n ㄊ-ㄨ ㄆ-ㄟ-ㄐ ㄊ-u-ㄝ-ㄌ-v,打開課本時說 Please turn to page...。
+"Louder, please.",,,classroom sentence,請大聲一點。,louder|更大聲的,"Louder, please. I can't hear you.",請大聲一點，我聽不見。,ou 發「ㄠ」,ㄌ-ㄠ-ㄉ-ㄦ ㄆ-ㄌ-ㄧ-ㄗ,"請學生回答大聲一點時說 Louder, please.。"
+Raise your hand.,,,classroom sentence,舉手。,hand|手,Raise your hand if you know.,如果你知道就請舉手。,ai 發「ㄟ」,ㄖ-ㄟ-ㄗ ㄧ-ㄨ-ㄦ ㄏ-ㄞ-ㄣ-ㄉ,發言前要舉手 (Raise your hand)。
+Put down your hand.,,,classroom sentence,放下手。,hand|手,"Put down your hand, thank you.",請把手放下，謝謝。,u 發「u」,ㄆ-u-ㄊ ㄉ-ㄠ-n ㄧ-ㄨ-ㄦ ㄏ-ㄞ-ㄣ-ㄉ,舉完手後 Put down your hand.。
+Go back to your seat.,,,classroom sentence,回座位。,seat|座位,"Go back to your seat, please.",請回座位。,ea 發「ㄧ」,ㄍ-ㄡ ㄅ-ㄞ-ㄎ ㄊ-ㄨ ㄧ-ㄨ-ㄦ ㄙ-ㄧ-ㄊ,活動結束後 Go back to your seat.。
+Show me your homework.,,,classroom sentence,出示作業。,homework|作業,Show me your homework.,給我看你的作業。,ow 發「ㄡ」,ㄕ-ㄡ ㄇ-ㄧ ㄧ-ㄨ-ㄦ ㄏ-ㄡ-ㄇ-ㄨ-ㄦ-ㄎ,檢查作業時說 Show me your homework.。
+eleven,,,number,十一,11|數字,I have eleven apples.,我有十一顆蘋果。,e 發「ㄝ」,ㄧ-ㄌ-ㄝ-v-ㄣ,時鐘指著十一 (eleven) 點了。
+twelve,,,number,十二,12|數字,Jack is twelve years old.,Jack 今年十二歲。,e 發「ㄝ」,ㄊ-u-ㄝ-ㄌ-v,時鐘有十二 (twelve) 個數字。
+thirteen,,,number,十三,13|數字,There are thirteen chickens.,有十三隻雞。,"ir 發「ㄦ」, ee 發「ㄧ」",ㄙ-ㄦ-ㄊ-ㄧ-n,十三 (thirteen) 隻小雞在地上啄米。
+fourteen,,,number,十四,14|數字,I have fourteen marbles.,我有十四顆彈珠。,"ou 發「ㄛ」, ee 發「ㄧ」",ㄈ-ㄛ-ㄊ-ㄧ-n,我有十四 (fourteen) 本故事書。
+fifteen,,,number,十五,15|數字,There are fifteen cakes.,有十五個蛋糕。,ee 發「ㄧ」,ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n,今天是我十五 (fifteen) 歲生日。
+sixteen,,,number,十六,16|數字,I see sixteen birds.,我看到十六隻小鳥。,ee 發「ㄧ」,ㄙ-ㄧ-ㄍ-ㄙ-ㄊ-ㄧ-n,十六 (sixteen) 顆星星閃閃發光。
+seventeen,,,number,十七,17|數字,He is seventeen years old.,他十七歲了。,ee 發「ㄧ」,ㄙ-ㄝ-v-ㄣ-ㄊ-ㄧ-n,十七 (seventeen) 歲青春洋溢。
+eighteen,,,number,十八,18|數字,There are eighteen books on the desk.,桌上有十八本書。,ee 發「ㄧ」,ㄟ-ㄉ-ㄧ-n,桌上共有十八 (eighteen) 本書。
+nineteen,,,number,十九,19|數字,I have nineteen crayons.,我有十九支蠟筆。,ee 發「ㄧ」,ㄋ-ㄞ-n-ㄊ-ㄧ-n,我有十九 (nineteen) 支彩色筆。
+twenty,,,number,二十,20|數字,There are twenty students.,這裡有二十個學生。,y 發「ㄧ」,ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ,二十 (twenty) 個學生在操場上玩耍。
+bird,,,n.,小鳥,birds|小鳥(複數),Look at the birds.,看那些小鳥。,ir 發「ㄦ」,ㄅ-ㄦ-ㄉ,小鳥 (bird) 在樹上唱歌。
+cat,,,n.,貓,cats|貓(複數),This is my cat.,這是我的貓。,a 發「ㄞ」,ㄎ-ㄞ-ㄊ,貓咪 (cat) 喵喵叫。
+dog,,,n.,狗,dogs|狗(複數),Look at the dog.,看這隻狗。,o 發「ㄚ」,ㄉ-ㄚ-ㄍ,狗狗 (dog) 在看門。
+frog,,,n.,青蛙,frogs|青蛙(複數),The frog can jump.,青蛙會跳。,o 發「ㄚ」,ㄈ-ㄖ-ㄚ-ㄍ,青蛙 (frog) 呱呱叫。
+rabbit,,,n.,兔子,rabbits|兔子(複數),The rabbit has long ears.,兔子有長長的耳朵。,a 發「ㄞ」,ㄖ-ㄞ-ㄅ-ㄧ-ㄊ,兔子 (rabbit) 蹦蹦跳。
+ox,,,n.,公牛,oxen|公牛(複數),The ox is working.,公牛正在工作。,o 發「ㄚ」,ㄚ-ㄍ-ㄙ,強壯的公牛 (ox) 在耕田。
+dance,,,v.,跳舞,dances|跳舞(單三),They like to dance.,他們喜歡跳舞。,a 發「ㄢ」,ㄉ-ㄢ-ㄙ,隨著音樂開心地跳起舞 (dance)。
+draw,,,v.,畫畫,draws|畫畫(單三),Draw a beautiful flower.,畫一朵美麗的花。,aw 發「ㄛ」,ㄉ-ㄖ-ㄛ,畫畫 (draw) 筆動一動，美麗圖畫跑出來。
+sing,,,v.,唱歌,sings|唱歌(單三),Let's sing a song.,我們一起唱首歌吧。,i 發「ㄧ」,ㄙ-ㄧ-n,唱歌 (sing) 張大嘴巴哼唱美妙旋律。
+swim,,,v.,游泳,swims|游泳(單三),Can you swim?,你會游泳嗎？,i 發「ㄧ」,ㄙ-u-ㄧ-ㄇ,游泳 (swim) 夏天去水裡真舒服。
+fly a kite,,,phrase,放風箏,kite|風箏,Can you fly a kite?,你會放風箏嗎？,y 發「ㄞ」,ㄈ-ㄌ-ㄞ ㄜ ㄎ-ㄞ-ㄊ,放風箏 (fly a kite) 需要風大一點。
+ride a bike,,,phrase,騎腳踏車,bike|腳踏車,I can ride a bike.,我會騎腳踏車。,i_e 發「ㄞ」,ㄖ-ㄞ-ㄉ ㄜ ㄅ-ㄞ-ㄎ,騎腳踏車 (ride a bike) 去公園玩。
+grandfather,,,n.,爺爺/外公,grandpa|簡稱,This is my grandfather.,這是我的爺爺。,a 發「ㄞ」/「ㄚ」,ㄍ-ㄖ-ㄞ-ㄣ ㄈ-ㄚ-ㄗ-ㄦ,爺爺 (grandfather) 牽著我的手。
+grandmother,,,n.,奶奶/外婆,grandma|簡稱,"It's me, Grandma.",是我，奶奶。,a 發「ㄞ」/「ㄚ」,ㄍ-ㄖ-ㄞ-ㄣ ㄇ-ㄚ-ㄗ-ㄦ,奶奶 (grandmother) 慈祥地微笑。
+father,,,n.,父親/爸爸,fathers|複數,He is my father.,他是我的父親。,"a 發「ㄚ」, er 發「ㄦ」",ㄈ-ㄚ-ㄗ-ㄦ,父親 (father) 工作很辛苦。
+mother,,,n.,母親/媽媽,mothers|複數,This is my mother.,這是我的母親。,"o 發「ㄚ」, er 發「ㄦ」",ㄇ-ㄚ-ㄗ-ㄦ,母親 (mother) 溫柔地對我笑。
+brother,,,n.,兄弟/哥哥/弟弟,brothers|複數,He is my brother.,他是我的兄弟。,"o 發「ㄚ」, er 發「ㄦ」",ㄅ-ㄖ-ㄚ-ㄗ-ㄦ,我的兄弟 (brother) 喜歡打籃球。
+sister,,,n.,姊妹/姊姊/妹妹,sisters|複數,She is my sister.,她是我的姊妹。,er 發「ㄦ」,ㄙ-ㄧ-ㄙ-ㄊ-ㄦ,姊妹 (sister) 一起看故事書。
+me,,,pron.,我(受格),I|主格,Look at me.,看著我。,e 發「ㄧ」,ㄇ-ㄧ,看著我 (me)，跟我一起做。
+cook,,,n./v.,廚師/煮飯,cooks|複數,My dad is a cook.,我爸爸是廚師。,oo 發「u」,ㄎ-u-g,廚師 (cook) 煮出香噴噴的食物。
+doctor,,,n.,醫生,doctors|複數,Is she a doctor?,她是醫生嗎？,or 發「ㄦ」,ㄉ-ㄚ-ㄎ-ㄉ-ㄦ,醫生 (doctor) 幫病人看病。
+nurse,,,n.,護理師,nurses|複數,The nurse is kind.,護理師很親切。,ur 發「ㄦ」,ㄋ-ㄦ-ㄙ,護理師 (nurse) 照顧病人。
+student,,,n.,學生,students|複數,I am a student.,我是一名學生。,u 發「ㄧu」,ㄙ-ㄉ-u-ㄉ-ㄣ-ㄊ,學生 (student) 在學校認真上課。
+teacher,,,n.,老師,teachers|複數,She is my teacher.,她是我的老師。,"ea 發「ㄧ」, er 發「ㄦ」",ㄊ-ㄧ-ㄑ-ㄦ,老師 (teacher) 教我們很多知識。
+cake,,,n./phonics,蛋糕,cakes|複數,I take a cap and a cake for Dave.,我拿了一個帽子和一個蛋糕給 Dave。,a_e 發「ㄟ」,ㄎ-ㄟ-g,好吃的生日蛋糕 (cake)。
+tape,,,n./phonics,膠帶,tapes|複數,"Hand me the tape, please.",請把膠帶遞給我。,a_e 發「ㄟ」,ㄊ-ㄟ-ㄆ,用膠帶 (tape) 把紙張黏好。
+cape,,,n./phonics,披風,capes|複數,Super Dave wears a cape.,超級 Dave 穿著披風。,a_e 發「ㄟ」,ㄎ-ㄟ-ㄆ,帥氣的披風 (cape)。
+mat,,,n./phonics,墊子/蓆子,mats|複數,Sit on the mat.,坐在墊子上。,a 發「ㄞ」,ㄇ-ㄞ-ㄊ,客廳地上鋪著腳踏墊 (mat)。
+tap,,,n./v./phonics,輕拍/水頭,taps|複數,Tap your shoulders.,拍拍你的肩膀。,a 發「ㄞ」,ㄊ-ㄞ-ㄆ,輕拍 (tap) 節奏好歡樂。
+hate,,,v./phonics,討厭,hates|單三,I hate bad weather.,我討厭壞天氣。,a_e 發「ㄟ」,ㄏ-ㄟ-ㄊ,討厭 (hate) 下雨天出門。
+hat,,,n./phonics,帽子,hats|複數,Put on your hat.,戴上你的帽子。,a 發「ㄞ」,ㄏ-ㄞ-ㄊ,戴上一頂漂亮的帽子 (hat)。
+pet,,,n./phonics,寵物,pets|複數,I see Ted's pet.,我看見 Ted 的寵物。,e 發「ㄝ」,ㄆ-ㄝ-ㄊ,可愛的寵物 (pet) 狗。
+jet,,,n./phonics,噴射機,jets|複數,A jet is in the sky.,天空有一架噴射機。,e 發「ㄝ」,ㄐ-ㄝ-ㄊ,噴射機 (jet) 飛得好快。
+Pete,,,n./phonics,Pete(人名),無,Pete is my friend.,Pete 是我的朋友。,e_e 發「ㄧ」,ㄆ-ㄧ-ㄊ,人名 Pete 的 e_e 發長母音 ㄧ。
+Eve,,,n./phonics,Eve(人名),無,I see Eve at the sea.,我在海邊看見 Eve。,e_e 發「ㄧ」,ㄧ-v,人名 Eve 的 e_e 發長母音 ㄧ。
+theme park,,,n./phonics,主題樂園,theme|主題,Let's go to the theme park.,我們去主題樂園吧。,e_e 發「ㄧ」,ㄙ-ㄧ-ㄇ ㄆ-ㄚ-ㄎ,主題樂園 (theme park) 好玩又刺激。
+sea,,,n./phonics,海洋/海邊,seas|複數,I see Eve at the sea.,我在海邊看見 Eve。,ea 發「ㄧ」,ㄙ-ㄧ,美麗的大海 (sea)。
+these,,,pron./phonics,這些,this|單數,These are my books.,這些是我的書。,e_e 發「ㄧ」,ㄗ-ㄧ-ㄗ,指著近處的複數物品說 these。
+Is it a cat?,,,sentence,它是一隻貓嗎？,Is it|疑問句,"Is it a cat? No, it's not. It's a dog.",它是一隻貓嗎？不，它不是。它是一隻狗。,無,ㄧ-ㄗ ㄧ-ㄊ ㄜ ㄎ-ㄞ-ㄊ,詢問動物名稱的標準句型。
+Can you dance?,,,sentence,你會跳舞嗎？,Can you|你會...嗎,"Can you dance? Yes, I can.",你會跳舞嗎？是的，我會。,無,ㄎ-ㄞ-ㄣ ㄧ-ㄨ ㄉ-ㄢ-ㄙ,詢問個人能力的標準句型。
+Who's she?,,,sentence,她是誰？,Who's|Who is 縮寫,Who's she? She's my mother.,她是誰？她是我的母親。,無,ㄏ-ㄨ-ㄙ ㄕ-ㄧ,詢問女性身分的句型。
+Is she a doctor?,,,sentence,她是醫生嗎？,Is she|她是...嗎,"Is she a doctor? Yes, she is.",她是醫生嗎？是的，她是。,無,ㄧ-ㄗ ㄕ-ㄧ ㄜ ㄉ-ㄚ-ㄎ-ㄉ-ㄦ,詢問職業的句型。
+I take a cap and a cake for Dave.,,,sentence,我拿了一個帽子和一個蛋糕給 Dave。,cake|蛋糕,I take a cap and a cake for Dave.,我拿了一個帽子和一個蛋糕給 Dave。,a_e 發「ㄟ」,ㄞ ㄊ-ㄟ-g ㄜ ㄎ-ㄞ-ㄆ ㄢ-ㄉ ㄜ ㄎ-ㄟ-g ㄈ-ㄛ ㄉ-ㄟ-v,Get Ready 發音節奏朗讀句。

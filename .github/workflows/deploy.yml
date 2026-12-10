@@ -1,0 +1,66 @@
+name: 自動更新題庫並部署 GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-deploy"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 簽出專案程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 自動掃描 decks/ 並更新 decks.json
+        run: python3 scripts/build_manifest.py
+
+      - name: 執行自動化驗證守門
+        run: python3 tests/verify_learn.py
+
+      - name: 若 decks.json 有變動則自動回寫至 main
+        run: |
+          if ! git diff --quiet decks.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add decks.json
+            git commit -m "chore: 自動更新 decks.json 題庫清單 [skip ci]"
+            git push
+          fi
+
+      - name: 組裝公開靜態網站目錄（排除開發與備份檔）
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html decks.json manifest.json _site/
+          cp -r decks _site/
+          if [ -d assets ]; then cp -r assets _site/; fi
+
+      - name: 設定 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 打包靜態網站檔案
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: 部署至 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

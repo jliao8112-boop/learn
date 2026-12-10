@@ -1,0 +1,70 @@
+﻿word,audio_url,image_url,pos,zh,forms,example_en,example_zh,phonics,fake_pron,mnemonic
+fifteen,,,n.,十五 / 15,15|數字,It's four fifteen.,現在是四點十五分。,ee 發「ㄧ」,ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n,13-19 字尾都是 -teen，重音在後面。
+twenty,,,n.,二十 / 20,20|數字,It's ten twenty.,現在是十點二十分。,y 發「ㄧ」,ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ,"20, 30... 90 十位數整數字尾都是 -ty。"
+twenty-five,,,n.,二十五 / 25,25|數字,It's 10:25 AM.,現在是上午 10 點 25 分。,y 發「ㄧ」,ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ ㄈ-ㄞ-v,二十五 (twenty-five) 十位數與個位數中間要加連字號 -。
+thirty,,,n.,三十 / 30,30|數字,It's five thirty.,現在是五點三十分。,ir 發「ㄦ」,ㄙ-ㄦ-ㄉ-ㄧ,30 是 thirty (thir- 開頭，-ty 結尾)。
+forty,,,n.,四十 / 40,40|數字,It's two forty.,現在是兩點四十。,or 發「ㄛ」,ㄈ-ㄛ-ㄉ-ㄧ,🔥必考防錯重點：forty 沒有 u！（14 fourteen 有 u）
+fifty,,,n.,五十 / 50,50|數字,It's four fifty!,四點五十分了！,i 發「ㄧ」,ㄈ-ㄧ-ㄈ-ㄉ-ㄧ,50 是 fifty (fif- 字根，與 15 fifteen 相同)。
+sixty,,,n.,六十 / 60,60|數字,There are sixty minutes in an hour.,一小時有六十分鐘。,i 發「ㄧ」,ㄙ-ㄧ-ㄍ-ㄙ-ㄉ-ㄧ,six + ty = sixty。
+seventy,,,n.,七十 / 70,70|數字,Seventy comes after sixty.,七十在六十之後。,e 發「ㄝ」,ㄙ-ㄝ-v-ㄣ-ㄉ-ㄧ,seven + ty = seventy。
+eighty,,,n.,八十 / 80,80|數字,Eighty is 80.,八十是 80。,eigh 發「ㄟ」,ㄟ-ㄉ-ㄧ,eight + y = eighty (只加 y，不重複 t)。
+ninety,,,n.,九十 / 90,90|數字,Ninety comes before one hundred.,九十在一百之前。,i_e 發「ㄞ」,ㄋ-ㄞ-n-ㄉ-ㄧ,nine + ty = ninety (保留字尾 e)。
+go back home,,,phrase,回家,go home|回家(簡稱),We must go back home.,我們必須回家了。,"a_e 發「ㄟ」, o_e 發「ㄡ」",ㄍ-ㄡ ㄅ-ㄞ-ㄎ ㄏ-ㄡ-ㄇ,放學或時間到了要 go back home。
+must,,,v. aux.,必須,無,We must go home.,我們必須回家。,u 發「ㄚ」,ㄇ-ㄚ-ㄙ-ㄊ,must 是助動詞，表示一定要做的事情。
+back,,,adv./adj.,回到原處/後面的,We're back.|我們回來了,We're back.,我們回來了。,"a 發「ㄞ」, ck 發「ㄎ」",ㄅ-ㄞ-ㄎ,back 有回到原地或背部的意思。
+bell,,,n.,鐘聲/鈴聲,school bell|校鐘/下課鐘,It's the school bell.,那是下課/放學鐘聲。,e 發「ㄝ」,ㄅ-ㄝ-ㄌ,鐘聲叮叮噹 (bell)。
+late,,,adj.,遲到的/晚的,無,"Sorry, I'm late, Mom.",媽媽，對不起，我遲到了。,a_e 發「ㄟ」,ㄌ-ㄟ-t,遲到 (late) 記得要開口說 sorry。
+routine,,,n.,日常作息/常規,routines|作息(複數),Which routine is better?,哪一種作息比較好？,"ou 發「u」, i_e 發「ㄧ」",ㄖ-u-ㄊ-ㄧ-n,良好的日常作息 (routine) 讓你學習更專注。
+AM,,,n./abbr.,上午,a.m.|縮寫寫法,It's 10:25 AM.,現在是上午 10:25。,字母唸 A-M,ㄟ-ㄝ-ㄇ,AM 代表從半夜 12:00 到中午 11:59。
+PM,,,n./abbr.,下午/晚上,p.m.|縮寫寫法,It's 3:50 PM.,現在是下午 3:50。,字母唸 P-M,ㄆ-ㄧ-ㄝ-ㄇ,PM 代表從中午 12:00 到半夜 11:59。
+cuckoo,,,n.,布穀鳥/咕咕鐘,cuckoos|布穀鳥(複數),The cuckoo in the clock.,時鐘裡的布穀鳥。,oo 發「u」,ㄎ-u-ㄎ-u,布穀鳥 (cuckoo) 叫聲咕咕咕。
+London,,,n./city,倫敦,London|倫敦,It's 12:00 PM in London.,倫敦現在是中午 12 點。,"o 發「ㄚ」, o 發「ㄣ」",ㄌ-ㄚ-n-ㄉ-ㄣ,英國首都倫敦 (London)。
+Tokyo,,,n./city,東京,Tokyo|東京,What time is it in Tokyo?,東京現在幾點？,o 發「ㄡ」,ㄊ-ㄡ-ㄎ-ㄧ-ㄡ,日本首都東京 (Tokyo)。
+Taipei,,,n./city,臺北,Taipei|臺北,It's 4:00 PM in Taipei.,台北現在是下午 4 點。,"ai 發「ㄞ」, ei 發「ㄟ」",ㄊ-ㄞ-ㄅ-ㄟ,台灣北部大都市臺北 (Taipei)。
+kit,,,n.,工具包/急救箱,kits|工具包(複數),Where is the first aid kit?,急救箱在哪裡？,短母音 i 發「ㄧ」,ㄎ-ㄧ-ㄊ,短母音 i 發 ㄧ，kit 是工具包。
+kite,,,n.,風箏,kites|風箏(複數),Tim can fly a kite.,Tim 會放風箏。,長母音 i_e 發「ㄞ」,ㄎ-ㄞ-ㄊ,字尾加上魔法 e，i 發本音「ㄞ」，kite 是風箏。
+pin,,,n.,大頭針/大頭釘,pins|大頭針(複數),I need a pin.,我需要一支大頭針。,短母音 i 發「ㄧ」,ㄆ-ㄧ-n,短母音 i 發 ㄧ，pin 是大頭針。
+pine,,,n.,松樹,pines|松樹(複數),Ride a bike to the pine.,騎腳踏車到松樹那裡。,長母音 i_e 發「ㄞ」,ㄆ-ㄞ-n,字尾加上魔法 e，i 發本音「ㄞ」，pine 是松樹。
+win,,,v.,獲勝/贏,wins|獲勝(單三),We win the game!,我們贏了比賽！,短母音 i 發「ㄧ」,ㄨ-ㄧ-n,短母音 i 發 ㄧ，win 是獲勝。
+wine,,,n.,葡萄酒/紅酒,wines|葡萄酒(複數),Red wine is made from grapes.,紅酒是由葡萄製成的。,長母音 i_e 發「ㄞ」,ㄨ-ㄞ-n,字尾加上魔法 e，i 發本音「ㄞ」，wine 是葡萄酒。
+Tim,,,n.,人名 Tim,無,Tim is my classmate.,Tim 是我的同班同學。,短母音 i 發「ㄧ」,ㄊ-ㄧ-ㄇ,短母音 i 發 ㄧ，人名 Tim。
+time,,,n.,時間/幾點,times|次數,What time is it?,幾點了？,長母音 i_e 發「ㄞ」,ㄊ-ㄞ-ㄇ,字尾加上魔法 e，i 發本音「ㄞ」，time 是時間。
+bit,,,n./v.,一點點/咬(過去式),bits|小碎片,Just a little bit.,只要一點點。,短母音 i 發「ㄧ」,ㄅ-ㄧ-ㄊ,短母音 i 發 ㄧ，bit 是一點點。
+bite,,,v.,咬,bites|咬(單三),Don't bite your nails.,不要咬指甲。,長母音 i_e 發「ㄞ」,ㄅ-ㄞ-ㄊ,字尾加上魔法 e，i 發本音「ㄞ」，bite 是咬。
+fin,,,n.,魚鰭,fins|魚鰭(複數),The shark has a big fin.,這隻鯊魚有很大的魚鰭。,短母音 i 發「ㄧ」,ㄈ-ㄧ-n,短母音 i 發 ㄧ，fin 是魚鰭。
+fine,,,adj.,很好的/晴朗的,無,"I'm fine, thank you.",我很好，謝謝你。,長母音 i_e 發「ㄞ」,ㄈ-ㄞ-n,字尾加上魔法 e，i 發本音「ㄞ」，fine 是很好的。
+rid,,,v.,擺脫,rids|擺脫(單三),Get rid of the trash.,把垃圾扔掉/擺脫。,短母音 i 發「ㄧ」,ㄖ-ㄧ-ㄉ,短母音 i 發 ㄧ，rid 是擺脫。
+ride,,,v.,騎(車/馬),rides|騎(單三),I can ride a bike.,我會騎腳踏車。,長母音 i_e 發「ㄞ」,ㄖ-ㄞ-ㄉ,字尾加上魔法 e，i 發本音「ㄞ」，ride 是騎車。
+What time is it?,,,sentence,現在幾點了？,What time|問時間,What time is it? It's four o'clock.,幾點了？四點了。,無,ㄨ-ㄚ-ㄊ ㄊ-ㄞ-ㄇ ㄧ-ㄗ ㄧ-ㄊ,詢問時間的最核心句型，字尾發音簡化連讀。
+It's four o'clock.,,,sentence,現在是四點鐘。,o'clock|整點,"Oh, it's four o'clock. Time to go home.",噢，四點了。該回家了。,o'clock 發「ㄜ-ㄎ-ㄌ-ㄚ-ㄎ」,ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄜ-ㄎ-ㄌ-ㄚ-ㄎ,整點時間後面加 o'clock。
+It's four fifteen.,,,sentence,現在是四點十五分。,fifteen|15,It's four fifteen. We must go home.,四點十五分了。我們必須回家。,無,ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n,表達非整點：直接說「小時 + 分鐘」。
+It's four fifty.,,,sentence,現在是四點五十分。,fifty|50,It's four fifty! We are late!,四點五十分了！我們遲到了！,無,ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄈ-ㄧ-ㄈ-ㄉ-ㄧ,注意：fifty (50) 重音在前，fifteen (15) 重音在後。
+Time to go home.,,,sentence,該回家了。,Time to|該做...的時間到了,It's four o'clock. Time to go home.,四點了。該回家了。,無,ㄊ-ㄞ-ㄇ ㄊ-u ㄍ-ㄡ ㄏ-ㄡ-ㄇ,Time to + 原形動詞 表示「該做某事的時間到了」。
+We must go home.,,,sentence,我們必須回家。,must|必須,It's four fifteen. We must go home.,四點十五分了。我們必須回家。,無,ㄨ-ㄧ ㄇ-ㄚ-ㄙ-ㄊ ㄍ-ㄡ ㄏ-ㄡ-ㄇ,時間太晚了，我們必須回家。
+"Sorry, I'm late.",,,sentence,抱歉，我遲到了。,late|遲到的,"Sorry, I'm late, Mom.",媽媽，抱歉我遲到了。,無,ㄙ-ㄚ-ㄖ-ㄧ ㄞ-ㄇ ㄌ-ㄟ-ㄊ,遲到時有禮貌的致歉句型。
+What time is it in Tokyo?,,,sentence,東京現在幾點？,in [City]|在某城市,What time is it in Tokyo? It's nine o'clock.,東京現在幾點？九點了。,無,ㄨ-ㄚ-ㄊ ㄊ-ㄞ-ㄇ ㄧ-ㄗ ㄧ-ㄊ ㄧ-ㄣ ㄊ-ㄡ-ㄎ-ㄧ-ㄡ,詢問不同城市/時區時間的句型：in + 城市名稱。
+What time is it in London?,,,sentence,倫敦現在幾點？,London|倫敦,What time is it in London? It's twelve o'clock.,倫敦現在幾點？十二點了。,無,ㄨ-ㄚ-ㄊ ㄊ-ㄞ-ㄇ ㄧ-ㄗ ㄧ-ㄊ ㄧ-ㄣ ㄌ-ㄚ-n-ㄉ-ㄣ,詢問倫敦時區時間。
+It's 10:25 AM.,,,sentence,現在是上午 10 點 25 分。,AM|上午,It's 10:25 AM. Time for class.,現在是上午 10:25。該上課了。,無,ㄧ-ㄊ-ㄙ ㄊ-ㄝ-n ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ ㄈ-ㄞ-v ㄟ-ㄝ-ㄇ,結合 AM 表達上午時間。
+It's 3:50 PM.,,,sentence,現在是下午 3 點 50 分。,PM|下午,It's 3:50 PM. Almost time to go home.,現在是下午 3:50。快要放學回家了。,無,ㄧ-ㄊ-ㄙ ㄙ-ㄖ-ㄧ ㄈ-ㄧ-ㄈ-ㄉ-ㄧ ㄆ-ㄧ-ㄝ-ㄇ,結合 PM 表達下午時間。
+Watch Your Time!,,,sentence,注意你的時間！,Watch|注意/觀看,Watch Your Time! Don't be late.,注意你的時間！不要遲到了。,無,ㄨ-ㄚ-ㄑ ㄧ-ㄨ-ㄦ ㄊ-ㄞ-ㄇ,第二課單元標題：叮嚀要好好的管理時間。
+Listen!,,,Daily English,聽！/注意聽！,Listen|聽,Listen! It's the school bell.,聽！那是下課鐘聲。,t 不發音,ㄌ-ㄧ-ㄙ-ㄣ,提醒大家專心聽聲音（Listen 中的 t 不發音）。
+Great!,,,Daily English,太棒了！/很好！,Great|棒極了,Great! Time to go home.,太棒了！該回家了。,ea 發「ㄟ」,ㄍ-ㄖ-ㄟ-ㄊ,讚美與高興時的常用感嘆詞。
+【觀念分析】13~19 (-teen) vs 20~90 (-ty) 差別,,,Rule Analysis,數字後綴與重音分析,-teen vs -ty|數字後綴,fifteen (15) vs fifty (50),15 (重音在後) vs 50 (重音在前),分析解說,ㄊ-ㄧ-n vs ㄉ-ㄧ,"1. 13-19 字尾是 -teen，音拉長且重音在【後面】；2. 20, 30..90 字尾是 -ty，音較短且重音在【前面】。"
+【拼寫防錯】forty (40) vs fourteen (14),,,Rule Analysis,40 與 14 拼寫陷阱分析,forty/fourteen|防錯,14 is fourteen; 40 is forty.,14 有 u，40 沒有 u！,分析解說,ㄈ-ㄛ-ㄉ-ㄧ,🔥考試最常考：four (4) 與 fourteen (14) 都有 u，但 forty (40) 必須【去掉 u】！
+【字根分析】fifteen (15) 與 fifty (50),,,Rule Analysis,15 與 50 的 fif- 變音字根,fif- 字根|變化,"5 is five, but 15 is fifteen and 50 is fifty.",5 是 five，但 15 與 50 字根都變成 fif-！,分析解說,ㄈ-ㄧ-ㄈ,數字 5 是 five (長母音)，但變成 15 (fifteen) 和 50 (fifty) 時，字根都要改寫為【fif-】(短母音)。
+【發音規則】魔法 e (Magic e / Silent e),,,Phonics Analysis,短母音 i 變長母音 i_e 規則,i vs i_e|發音魔術,kit (短音) + e -> kite (長音),kit (工具包) 加上 e 變成 kite (風箏)。,分析解說,i 發「ㄧ」 -> i_e 發「ㄞ」,當單字字尾出現不發音的魔法 e (Magic e) 時，前面的母音 i 會被『魔術施法』發出字母本音「ㄞ」/aɪ/。
+【句型分析】What time is it? 的結構,,,Sentence Analysis,問時間與答時間句型解析,What time + is it?|句型,Q: What time is it? A: It's [時間].,問：現在幾點了？ 答：現在是 [時間]。,分析解說,What time (幾點) + is it (倒裝),1. 問時間用 What time 起頭；2. 回答一律用代名詞 It's (It is) 開頭，後面直接放「小時 + 分鐘」。
+【時間常識】AM 與 PM 的區分,,,Concept Analysis,十二小時制 AM 與 PM 觀念,AM / PM|時區常識,AM = Morning/Before noon; PM = Afternoon/Evening.,AM 是半夜到中午；PM 是中午到半夜。,分析解說,AM (上午) / PM (下午),AM 來自拉丁文 Ante Meridiem (中午之前)；PM 來自 Post Meridiem (中午之後)。中午 12:00 是 12:00 PM。
+【數字聽力辨析】15 (fifteen) vs 50 (fifty),,,Drill,聽音分辨 15 或 50,15 or 50|測驗,Is it fifteen or fifty?,是 15 還是 50？,聽力技巧,重音在後=15; 重音在前=50,【練習】聽到重音拉長在後面 (fif-TEEN) -> 選 15；聽到重音在前面快速收尾 (FIF-ty) -> 選 50。
+【數字拼寫填空】f _ f t _ e n (15),,,Drill,填空練習：15 的英文拼寫,fifteen|填空,f _ f t _ e n -> fifteen,補全字母：i 與 e (fifteen)。,拼寫提示,fif + teen,【練習】15 的字根是 fif，字尾是 -teen，合起來是 fifteen。
+【數字拼寫填空】f _ r t y (40),,,Drill,填空練習：40 的英文拼寫,forty|填空,f _ r t y -> forty,補全字母：o (forty 沒有 u！),拼寫提示,f-o-r-t-y,【練習】注意！40 沒有 u，寫作 f-o-r-t-y！
+【看圖問答練習】時間點 4:00,,,Drill,時間問答：4點整,4:00|問答,Q: What time is it? A: It's four o'clock.,問：現在幾點？ 答：現在是四點鐘。,句型練習,It's + 四 + o'clock,【練習】整點回答要記得在數字後面加上 o'clock！
+【看圖問答練習】時間點 4:15,,,Drill,時間問答：4點15分,4:15|問答,Q: What time is it? A: It's four fifteen.,問：現在幾點？ 答：現在是四點十五分。,句型練習,It's + four + fifteen,【練習】非整點回答直接講小時 (four) 再講分鐘 (fifteen)！
+【看圖問答練習】時間點 4:50,,,Drill,時間問答：4點50分,4:50|問答,Q: What time is it? A: It's four fifty.,問：現在幾點？ 答：現在是四點五十分。,句型練習,It's + four + fifty,【練習】50 是 fifty，所以 4:50 說 It's four fifty.
+【時區問答練習】Tokyo (9:00),,,Drill,城市時區問答：東京 9點,Tokyo 9:00|問答,Q: What time is it in Tokyo? A: It's nine o'clock.,問：東京現在幾點？ 答：九點了。,句型練習,What time is it in [城市]?,【練習】詢問特定城市時間要用 in + 城市名稱！
+【句子填空練習】_ _ _ t time is it?,,,Drill,句型填空：疑問詞 What,What|填空,What time is it?,現在幾點了？,句型提示,W-h-a-t,【練習】詢問「幾點」要用疑問詞 What time 起頭！
+【句子填空練習】Time _ _ go home.,,,Drill,句型填空：片語 Time to,to|填空,Time to go home.,該回家了。,片語提示,t-o,【練習】「該做某事的時間到了」用 Time to + 動詞！
+【句子填空練習】We _ _ _ t go home.,,,Drill,句型填空：助動詞 must,must|填空,We must go home.,我們必須回家。,單字提示,m-u-s-t,【練習】「必須」的英文助動詞是 must！
+【發音魔術轉換】pin (大頭針) -> ?,,,Drill,發音轉換：pin 加上魔法 e,pin -> pine|發音,pin (大頭針) + e = pine (松樹),pin 變成了 pine！,發音提示,i 發「ㄧ」 -> i_e 發「ㄞ」,【練習】pin (ㄆ-ㄧ-n) 加上魔法 e 之後，發音變成 pine (ㄆ-ㄞ-n)！
+【發音魔術轉換】kit (工具包) -> ?,,,Drill,發音轉換：kit 加上魔法 e,kit -> kite|發音,kit (工具包) + e = kite (風箏),kit 變成了 kite！,發音提示,i 發「ㄧ」 -> i_e 發「ㄞ」,【練習】kit (ㄎ-ㄧ-ㄊ) 加上魔法 e 之後，發音變成 kite (ㄎ-ㄞ-ㄊ)！
+【發音魔術轉換】win (獲勝) -> ?,,,Drill,發音轉換：win 加上魔法 e,win -> wine|發音,win (獲勝) + e = wine (葡萄酒),win 變成了 wine！,發音提示,i 發「ㄧ」 -> i_e 發「ㄞ」,【練習】win (ㄨ-ㄧ-n) 加上魔法 e 之後，發音變成 wine (ㄨ-ㄞ-n)！

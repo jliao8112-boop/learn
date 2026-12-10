@@ -1,0 +1,20 @@
+{
+  "name": "AI 科學單字記憶教練",
+  "short_name": "單字教練",
+  "description": "免安裝、零註冊的國小英語科學單字卡與間隔重複練習工具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fffdf4",
+  "theme_color": "#3b82f6",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
