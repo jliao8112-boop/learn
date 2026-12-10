@@ -171,6 +171,21 @@ def main():
     icon_svg_path = ASSETS_DIR / "icon.svg"
     assert_true(icon_svg_path.exists() and "<svg" in icon_svg_path.read_text(encoding="utf-8"), "PWA 向量圖示 assets/icon.svg 存在且合法")
 
+    og_card_path = ASSETS_DIR / "og-card.jpg"
+    assert_true(og_card_path.exists() and og_card_path.read_bytes().startswith(b"\xff\xd8\xff") and og_card_path.stat().st_size < 500 * 1024, "LINE／Open Graph 分享預覽圖 assets/og-card.jpg 存在、格式合法且輕量（<500KB）")
+
+    apple_icon_path = ASSETS_DIR / "apple-touch-icon.png"
+    assert_true(apple_icon_path.exists() and apple_icon_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), "平板／iOS 桌面圖示 assets/apple-touch-icon.png 存在且為合法 PNG")
+
+    assert_true(
+        'property="og:title"' in html
+        and 'property="og:description"' in html
+        and 'property="og:image" content="https://jliao8112-boop.github.io/learn/assets/og-card.jpg"' in html
+        and 'name="twitter:card"' in html
+        and 'rel="apple-touch-icon"' in html,
+        "index.html 具備完整 Open Graph、絕對 HTTPS og:image 與 apple-touch-icon（防 LINE 預覽框空白）",
+    )
+
     # 8. 檢查一鍵發佈腳本 publish_decks.bat 紅線守門
     bat_path = ROOT_DIR / "publish_decks.bat"
     assert_true(bat_path.exists(), "一鍵發佈腳本 publish_decks.bat 存在")
