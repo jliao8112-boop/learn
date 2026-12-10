@@ -146,6 +146,15 @@ def main():
     icon_svg_path = ASSETS_DIR / "icon.svg"
     assert_true(icon_svg_path.exists() and "<svg" in icon_svg_path.read_text(encoding="utf-8"), "PWA 向量圖示 assets/icon.svg 存在且合法")
 
+    # 8. 檢查一鍵發佈腳本 publish_decks.bat 紅線守門
+    bat_path = ROOT_DIR / "publish_decks.bat"
+    assert_true(bat_path.exists(), "一鍵發佈腳本 publish_decks.bat 存在")
+    bat_text = bat_path.read_text(encoding="utf-8")
+    assert_true("chcp 65001" in bat_text, "publish_decks.bat 保留 chcp 65001 防中文亂碼")
+    assert_true("--dry-run" in bat_text, "publish_decks.bat 支援 --dry-run 預覽模式")
+    assert_true("git add -A" not in bat_text and "git add ." not in bat_text, "publish_decks.bat 禁止盲目 git add -A（僅精準加入 decks/ 與 decks.json）")
+    assert_true("C:\\Users\\" not in bat_text and "RELAX2021" not in bat_text, "publish_decks.bat 不含硬編碼個人本機絕對路徑")
+
     print("🎉 所有自動化守門測試全部通過！")
 
 

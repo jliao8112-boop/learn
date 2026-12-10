@@ -48,12 +48,16 @@ word,audio_url,image_url,pos,zh,forms,example_en,example_zh,phonics,fake_pron,mn
 | `mnemonic` | 聯想記憶秘訣 |
 
 ### 3. 更新與發佈流程
-- **方式 A（本機更新後推送）**：
+- **方式 A（本機點兩下一鍵發佈，最推薦）**：
+  1. 將新的 CSV 放入 `decks/<年級學期>/`。
+  2. 直接雙擊根目錄的 **`publish_decks.bat`**（會自動同步遠端、更新 `decks.json`、執行全套自動化守門測試，全部通過才精準提交並推送至 `main`；測試未過自動中止不傷線上網站）。
+  3. 如需先預覽不推送，可於終端機執行 `publish_decks.bat --dry-run`。
+- **方式 B（本機指令手動推送）**：
   1. 放入或修改 `decks/` 內的 CSV。
   2. 執行 `python scripts/build_manifest.py` 自動更新 `decks.json`。
   3. 執行 `python tests/verify_learn.py` 確認所有守門測試通過。
   4. 推送至 GitHub `main` 分支，GitHub Actions 會自動驗證並於約 30 秒內部署上線。
-- **方式 B（GitHub 網頁直接上傳）**：
+- **方式 C（GitHub 網頁直接上傳）**：
   - 於 GitHub 網頁進入 `decks/<年級學期>/` 拖曳上傳 CSV 並提交至 `main`，GitHub Actions 會自動重產 `decks.json`、驗證並部署。
 
 > **注意**：`decks.json` 為自動產出檔，請勿手動編輯。
