@@ -147,6 +147,18 @@
       "span": 1
     },
     {
+      "id": "d_4366fc57",
+      "group": "國中英文",
+      "subgroup": "核心單字",
+      "title": "口語實戰核心與例句練習",
+      "subtitle": "",
+      "file": "decks/國中英文/口語實戰核心與例句練習.csv",
+      "count": 45,
+      "emoji": "🧭",
+      "theme": "theme-l4",
+      "span": 1
+    },
+    {
       "id": "d_192a816a",
       "group": "國中英文",
       "subgroup": "核心單字",
@@ -154,8 +166,8 @@
       "subtitle": "",
       "file": "decks/國中英文/容易混淆.csv",
       "count": 32,
-      "emoji": "🧭",
-      "theme": "theme-l4",
+      "emoji": "📘",
+      "theme": "theme-l1",
       "span": 1
     },
     {
