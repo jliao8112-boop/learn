@@ -3,6 +3,17 @@
   "generated_by": "scripts/build_manifest.py",
   "decks": [
     {
+      "id": "d_0ea53e9f",
+      "group": "三年級",
+      "title": "三年級",
+      "subtitle": "",
+      "file": "decks/三年級/三年級.csv",
+      "count": 128,
+      "emoji": "☀️",
+      "theme": "theme-l1",
+      "span": 1
+    },
+    {
       "id": "d_72b968c0",
       "group": "四上英語",
       "title": "四上 第一課",
@@ -53,6 +64,39 @@
       "subtitle": "完整重點反覆練",
       "file": "decks/四上英語/05_全冊總複習_完整重點反覆練.csv",
       "count": 141,
+      "emoji": "🏆",
+      "theme": "theme-all",
+      "span": 2
+    },
+    {
+      "id": "d_f2a0a15a",
+      "group": "五年級",
+      "title": "五年級",
+      "subtitle": "",
+      "file": "decks/五年級/五年級.csv",
+      "count": 110,
+      "emoji": "☀️",
+      "theme": "theme-l1",
+      "span": 1
+    },
+    {
+      "id": "d_15c00969",
+      "group": "六年級",
+      "title": "六年級",
+      "subtitle": "",
+      "file": "decks/六年級/六年級.csv",
+      "count": 126,
+      "emoji": "☀️",
+      "theme": "theme-l1",
+      "span": 1
+    },
+    {
+      "id": "d_877182bd",
+      "group": "總複習",
+      "title": "國小英語總複習",
+      "subtitle": "3_6年級",
+      "file": "decks/總複習/國小英語總複習_3_6年級.csv",
+      "count": 483,
       "emoji": "🏆",
       "theme": "theme-all",
       "span": 2
