@@ -9,7 +9,7 @@
     <title>AI 科學單字記憶教練</title>
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="assets/app.css?v=2.8">
+    <link rel="stylesheet" href="assets/app.css?v=2.8.1">
     <script>
         (function () {
             var PROGRESS_KEY = 'ai_flashcard_progress_map_v3';
@@ -29,17 +29,21 @@
                     }
                 } catch (e) {}
                 try {
-                    if ('caches' in window && caches.keys) {
+                    if ('caches' in window && caches && typeof caches.keys === 'function') {
                         caches.keys().then(function (names) {
-                            for (var c = 0; c < names.length; c++) caches.delete(names[c]);
-                        });
+                            for (var c = 0; c < names.length; c++) {
+                                caches.delete(names[c]).catch(function () {});
+                            }
+                        }).catch(function () {});
                     }
                 } catch (e) {}
                 try {
-                    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                    if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
                         navigator.serviceWorker.getRegistrations().then(function (regs) {
-                            for (var r = 0; r < regs.length; r++) regs[r].unregister();
-                        });
+                            for (var r = 0; r < regs.length; r++) {
+                                regs[r].unregister().catch(function () {});
+                            }
+                        }).catch(function () {});
                     }
                 } catch (e) {}
             }
@@ -83,6 +87,10 @@
 
             function triggerAutoRecover(reason) {
                 purgeAllOldData();
+                if (/[?&]recover=/.test(window.location.search || '')) {
+                    showEmergencyPanel(reason);
+                    return;
+                }
                 var now = Date.now();
                 var lastTs = 0;
                 try { lastTs = parseInt(sessionStorage.getItem(RECOVER_MARK) || '0', 10) || 0; } catch (e) {}
@@ -100,6 +108,10 @@
             }
 
             function showEmergencyPanel(reason) {
+                if (!document.body) {
+                    document.addEventListener('DOMContentLoaded', function () { showEmergencyPanel(reason); });
+                    return;
+                }
                 if (document.getElementById('emergency-recover-box')) return;
                 var box = document.createElement('div');
                 box.id = 'emergency-recover-box';
@@ -321,9 +333,9 @@
 
     <div id="app-toast" role="status" aria-live="polite"></div>
 
-    <script defer src="assets/csv.js?v=2.8"></script>
-    <script defer src="assets/srs.js?v=2.8"></script>
-    <script defer src="assets/storage.js?v=2.8"></script>
-    <script defer src="assets/app.js?v=2.8"></script>
+    <script defer src="assets/csv.js?v=2.8.1"></script>
+    <script defer src="assets/srs.js?v=2.8.1"></script>
+    <script defer src="assets/storage.js?v=2.8.1"></script>
+    <script defer src="assets/app.js?v=2.8.1"></script>
 </body>
 </html>
