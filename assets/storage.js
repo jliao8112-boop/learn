@@ -150,6 +150,22 @@
         } catch (e) {}
     }
 
+    function clearAllAppData() {
+        try {
+            const keysToRemove = [PROGRESS_STORE_KEY, FONT_SIZE_KEY];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.indexOf('ai_flashcard_') === 0 && !keysToRemove.includes(k)) {
+                    keysToRemove.push(k);
+                }
+            }
+            keysToRemove.forEach(k => localStorage.removeItem(k));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
     global.LearnStorage = {
         FONT_SIZE_KEY,
         PROGRESS_STORE_KEY,
@@ -162,6 +178,7 @@
         saveProgressMap,
         saveDeckProgress,
         clearDeckProgress,
+        clearAllAppData,
         loadFontSize,
         saveFontSize
     };

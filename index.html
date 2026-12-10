@@ -9,7 +9,7 @@
     <title>AI 科學單字記憶教練</title>
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="assets/app.css?v=2.6">
+    <link rel="stylesheet" href="assets/app.css?v=2.7">
 </head>
 <body>
 
@@ -71,6 +71,7 @@
                 <button type="button" id="btn-restart" class="start-btn restart">
                     <svg class="ui-icon" aria-hidden="true"><use href="#ic-rotate-left"></use></svg> 本課從頭練習
                 </button>
+                <button type="button" id="btn-dismiss-resume" class="resume-dismiss-btn" title="移除這筆舊進度紀錄">🗑️ 移除此紀錄</button>
             </div>
         </div>
 
@@ -90,6 +91,10 @@
             <svg class="ui-icon" aria-hidden="true"><use href="#ic-upload"></use></svg> 從裝置自行選取 CSV 檔案
         </label>
         <input type="file" id="csv-upload-main" style="display: none;">
+
+        <button type="button" id="btn-clear-all-home" class="clear-cache-btn">
+            🧹 點選無效或畫面異常？點此卸除舊資料並重整
+        </button>
     </div>
 
     <div id="card-container">
@@ -172,14 +177,17 @@
                 🔠 <b>調整字體：</b>點上方字體圖示可切換大小（標準／大字／超大）。<br>
                 🔊 <b>調整語速：</b>點上方儀表板圖示可切換朗讀速度（慢／一般／正常）。
             </p>
+            <button type="button" id="btn-clear-all-modal" class="clear-cache-btn modal-clear-btn">
+                🧹 卸除全部本機舊資料並強制重新載入
+            </button>
         </div>
     </div>
 
     <div id="app-toast" role="status" aria-live="polite"></div>
 
-    <script defer src="assets/csv.js?v=2.6"></script>
-    <script defer src="assets/srs.js?v=2.6"></script>
-    <script defer src="assets/storage.js?v=2.6"></script>
-    <script defer src="assets/app.js?v=2.6"></script>
+    <script defer src="assets/csv.js?v=2.7"></script>
+    <script defer src="assets/srs.js?v=2.7"></script>
+    <script defer src="assets/storage.js?v=2.7"></script>
+    <script defer src="assets/app.js?v=2.7"></script>
 </body>
 </html>

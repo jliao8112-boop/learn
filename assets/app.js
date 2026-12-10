@@ -429,6 +429,33 @@
         });
     }
 
+    function reconcileSavedProgressWithManifest() {
+        if (!Array.isArray(manifestDecks) || manifestDecks.length === 0) return;
+        const map = Storage.loadProgressMap();
+        const validIds = new Set(manifestDecks.map(d => d.id));
+        const byTitle = new Map();
+        manifestDecks.forEach(d => {
+            if (d.title && !byTitle.has(d.title)) byTitle.set(d.title, d);
+        });
+        let changed = false;
+        Object.keys(map).forEach(id => {
+            if (validIds.has(id) || Storage.isCustomDeckId(id)) return;
+            const entry = map[id];
+            const matched = entry && entry.deckTitle ? byTitle.get(entry.deckTitle) : null;
+            if (matched && !map[matched.id]) {
+                map[matched.id] = Object.assign({}, entry, { deckId: matched.id, deckTitle: matched.title });
+                delete map[id];
+                changed = true;
+            } else if (!entry || !Array.isArray(entry.deck) || entry.deck.length === 0) {
+                delete map[id];
+                changed = true;
+            }
+        });
+        if (changed) {
+            Storage.saveProgressMap(map, '');
+        }
+    }
+
     async function fetchManifest() {
         const statusBox = document.getElementById('deck-status-box');
         try {
@@ -442,6 +469,8 @@
                 return;
             }
             statusBox.style.display = 'none';
+            reconcileSavedProgressWithManifest();
+            refreshResumeBanner();
             renderGroupTabs();
             renderLessonMenu();
             handleUrlParams();
@@ -538,29 +567,88 @@
 
     function resumeLatestProgress() {
         if (!latestDeckId) return;
-        const found = manifestDecks.find(d => d.id === latestDeckId);
+        const saved = Storage.loadProgressMap()[latestDeckId];
+        const found = manifestDecks.find(d => d.id === latestDeckId)
+            || (saved && saved.deckTitle ? manifestDecks.find(d => d.title === saved.deckTitle) : null);
         if (found) {
+            if (found.id !== latestDeckId && saved) {
+                const map = Storage.loadProgressMap();
+                map[found.id] = Object.assign({}, saved, { deckId: found.id, deckTitle: found.title });
+                delete map[latestDeckId];
+                Storage.saveProgressMap(map, found.id);
+                latestDeckId = found.id;
+            }
             openDeckFromManifest(found, false);
             return;
         }
-        const saved = Storage.loadProgressMap()[latestDeckId];
         if (saved && Array.isArray(saved.deck) && saved.deck.length > 0) {
             startPracticeSession(saved.deckId, saved.deckTitle, saved.deck, saved.fullDeck || saved.deck, saved.totalCards, saved.stats);
+            return;
         }
+        Storage.clearDeckProgress(latestDeckId);
+        refreshResumeBanner();
+        renderLessonMenu();
+        showToast('🧹 已自動清除失效的舊課進度，請直接選擇下方題庫');
     }
 
     function restartLatestProgress() {
         if (!latestDeckId) return;
-        const found = manifestDecks.find(d => d.id === latestDeckId);
+        const saved = Storage.loadProgressMap()[latestDeckId];
+        const found = manifestDecks.find(d => d.id === latestDeckId)
+            || (saved && saved.deckTitle ? manifestDecks.find(d => d.title === saved.deckTitle) : null);
         if (found) {
+            if (found.id !== latestDeckId) Storage.clearDeckProgress(latestDeckId);
             openDeckFromManifest(found, true);
             return;
         }
-        const saved = Storage.loadProgressMap()[latestDeckId];
         if (saved && saved.fullDeck && saved.fullDeck.length > 0) {
             startPracticeSession(saved.deckId, saved.deckTitle, saved.fullDeck, saved.fullDeck, saved.fullDeck.length, { again: 0, hard: 0, good: 0, easy: 0 });
             saveCurrentDeckProgress();
+            return;
         }
+        Storage.clearDeckProgress(latestDeckId);
+        refreshResumeBanner();
+        renderLessonMenu();
+        showToast('🧹 已自動清除失效的舊課進度，請直接選擇下方題庫');
+    }
+
+    function dismissLatestProgress() {
+        if (!latestDeckId) return;
+        Storage.clearDeckProgress(latestDeckId);
+        refreshResumeBanner();
+        renderLessonMenu();
+        showToast('🗑️ 已移除該筆未完成紀錄');
+    }
+
+    let clearConfirmTimer = null;
+    function handleClearAllLocalData(btnEl) {
+        if (!btnEl) return;
+        if (!btnEl.dataset.confirming) {
+            btnEl.dataset.confirming = '1';
+            btnEl.dataset.origText = btnEl.textContent;
+            btnEl.classList.add('confirming');
+            btnEl.textContent = '⚠️ 再點一次確認卸除全部舊資料並重整';
+            showToast('⚠️ 請於 4 秒內再點一次按鈕確認清除本機舊資料');
+            clearTimeout(clearConfirmTimer);
+            clearConfirmTimer = setTimeout(() => {
+                delete btnEl.dataset.confirming;
+                btnEl.classList.remove('confirming');
+                if (btnEl.dataset.origText) btnEl.textContent = btnEl.dataset.origText;
+            }, 4000);
+            return;
+        }
+        clearTimeout(clearConfirmTimer);
+        Storage.clearAllAppData();
+        showToast('🧹 已卸除全部本機舊資料，正在重新載入最新版...');
+        setTimeout(() => {
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('reset', String(Date.now()));
+                window.location.replace(url.toString());
+            } catch (e) {
+                window.location.reload();
+            }
+        }, 350);
     }
 
     function restartCurrentDeck() {
@@ -795,6 +883,12 @@
 
         document.getElementById('btn-resume').addEventListener('click', resumeLatestProgress);
         document.getElementById('btn-restart').addEventListener('click', restartLatestProgress);
+        const dismissBtn = document.getElementById('btn-dismiss-resume');
+        if (dismissBtn) dismissBtn.addEventListener('click', dismissLatestProgress);
+        const clearHomeBtn = document.getElementById('btn-clear-all-home');
+        if (clearHomeBtn) clearHomeBtn.addEventListener('click', () => handleClearAllLocalData(clearHomeBtn));
+        const clearModalBtn = document.getElementById('btn-clear-all-modal');
+        if (clearModalBtn) clearModalBtn.addEventListener('click', () => handleClearAllLocalData(clearModalBtn));
         document.getElementById('btn-finish-home').addEventListener('click', goHome);
         document.getElementById('btn-finish-restart').addEventListener('click', restartCurrentDeck);
 
