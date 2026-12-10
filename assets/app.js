@@ -11,6 +11,7 @@
 
     let manifestDecks = [];
     let activeGroup = 'ALL';
+    let searchQuery = '';
     let latestDeckId = null;
 
     let deck = [];
@@ -168,7 +169,8 @@
     function playAudio(type) {
         if (deck.length === 0) return;
         const currentCard = deck[0];
-        const textToSpeak = (type === 'word') ? currentCard.word : currentCard.example_en;
+        const rawText = (type === 'word') ? currentCard.word : currentCard.example_en;
+        const textToSpeak = (type === 'word') ? CSV.cleanTextForTTS(rawText) : rawText;
         if (type === 'word' && currentCard.audio_url) {
             stopAllAudio();
             try {
@@ -213,8 +215,20 @@
         }
     }
 
+    function getGroupTabLabel(g, count) {
+        if (g === 'ALL') return '📚 全部 (' + count + ')';
+        if (g.includes('國小')) return '🎒 ' + g + ' (' + count + ')';
+        if (g.includes('國中')) return '🎓 ' + g + ' (' + count + ')';
+        if (g.includes('高中')) return '🏛️ ' + g + ' (' + count + ')';
+        return g + ' (' + count + ')';
+    }
+
     function renderGroupTabs() {
         const tabsEl = document.getElementById('group-tabs');
+        const searchWrap = document.getElementById('deck-search-wrap');
+        if (searchWrap) {
+            searchWrap.style.display = manifestDecks.length >= 8 ? 'flex' : 'none';
+        }
         const groups = [];
         manifestDecks.forEach(d => {
             if (d.group && !groups.includes(d.group)) groups.push(d.group);
@@ -228,10 +242,13 @@
         tabsEl.textContent = '';
         const allGroups = ['ALL', ...groups];
         allGroups.forEach(g => {
+            const cnt = g === 'ALL'
+                ? manifestDecks.length
+                : manifestDecks.filter(d => d.group === g).length;
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'group-tab' + (activeGroup === g ? ' active' : '');
-            btn.textContent = g === 'ALL' ? '📚 全部題庫' : g;
+            btn.textContent = getGroupTabLabel(g, cnt);
             btn.addEventListener('click', () => {
                 activeGroup = g;
                 renderGroupTabs();
@@ -241,104 +258,174 @@
         });
     }
 
+    function buildLessonCardElement(item, progressMap) {
+        const wrap = document.createElement('div');
+        wrap.className = 'lesson-card-wrap' + (item.span === 2 ? ' span-2' : '');
+
+        const saved = progressMap[item.id];
+        const remainCount = Storage.getSavedRemainingCount(saved);
+        const total = (item.count && item.count > 0) ? item.count : ((saved && saved.totalCards) ? saved.totalCards : 0);
+        const isCompleted = !!(saved && saved.completed);
+        const isInProg = Storage.hasActiveProgress(saved, total);
+        const masteredCount = isCompleted ? total : (isInProg ? Math.max(0, total - remainCount) : 0);
+        const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+        let badgeText = total > 0 ? (total + ' 題') : '開始練習';
+        let badgeClass = 'lesson-count';
+        if (isCompleted) {
+            badgeText = '🏆 已通關';
+            badgeClass += ' done';
+        } else if (isInProg) {
+            badgeText = '剩 ' + remainCount + ' 題';
+            badgeClass += ' in-prog';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lesson-btn ' + (item.theme || 'theme-l1');
+
+        const topRow = document.createElement('div');
+        topRow.className = 'lesson-top-row';
+
+        const left = document.createElement('div');
+        left.className = 'lesson-left';
+        const emojiSpan = document.createElement('span');
+        emojiSpan.className = 'lesson-emoji';
+        emojiSpan.textContent = item.emoji || '📘';
+        const textBox = document.createElement('div');
+        textBox.style.minWidth = '0';
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'lesson-title';
+        titleSpan.textContent = item.title || '';
+        const subSpan = document.createElement('span');
+        subSpan.className = 'lesson-sub';
+        subSpan.textContent = item.subtitle || '';
+        textBox.appendChild(titleSpan);
+        if (item.subtitle) textBox.appendChild(subSpan);
+        left.appendChild(emojiSpan);
+        left.appendChild(textBox);
+
+        const right = document.createElement('div');
+        right.className = 'lesson-right';
+        const countSpan = document.createElement('span');
+        countSpan.className = badgeClass;
+        countSpan.textContent = badgeText;
+        right.appendChild(countSpan);
+
+        topRow.appendChild(left);
+        topRow.appendChild(right);
+        btn.appendChild(topRow);
+
+        if (isInProg || isCompleted) {
+            const progRow = document.createElement('div');
+            progRow.className = 'lesson-prog-row';
+            const track = document.createElement('div');
+            track.className = 'lesson-prog-track';
+            const fill = document.createElement('div');
+            fill.className = 'lesson-prog-fill';
+            fill.style.width = pct + '%';
+            track.appendChild(fill);
+            const resetSpan = document.createElement('span');
+            resetSpan.className = 'lesson-reset-mini';
+            resetSpan.dataset.resetId = item.id;
+            resetSpan.textContent = '↻ 重練';
+            progRow.appendChild(track);
+            progRow.appendChild(resetSpan);
+            btn.appendChild(progRow);
+        }
+
+        btn.addEventListener('click', (e) => {
+            const resetEl = e.target.closest('.lesson-reset-mini');
+            if (resetEl) {
+                e.stopPropagation();
+                Storage.clearDeckProgress(item.id);
+                refreshResumeBanner();
+                renderLessonMenu();
+                showToast('↻ 已重置「' + item.title + '」進度');
+                return;
+            }
+            openDeckFromManifest(item, false);
+        });
+
+        wrap.appendChild(btn);
+        return wrap;
+    }
+
     function renderLessonMenu() {
-        const grid = document.getElementById('lesson-grid');
-        grid.textContent = '';
+        const container = document.getElementById('lesson-grid');
+        container.textContent = '';
         const progressMap = Storage.loadProgressMap();
-        const list = activeGroup === 'ALL'
-            ? manifestDecks
-            : manifestDecks.filter(d => d.group === activeGroup);
+        const kw = searchQuery.trim().toLowerCase();
 
-        list.forEach(item => {
-            const wrap = document.createElement('div');
-            wrap.className = 'lesson-card-wrap' + (item.span === 2 ? ' span-2' : '');
+        const list = manifestDecks.filter(d => {
+            if (activeGroup !== 'ALL' && d.group !== activeGroup) return false;
+            if (!kw) return true;
+            const hay = [d.group, d.subgroup, d.title, d.subtitle].join(' ').toLowerCase();
+            return hay.includes(kw);
+        });
 
-            const saved = progressMap[item.id];
-            const remainCount = Storage.getSavedRemainingCount(saved);
-            const total = (item.count && item.count > 0) ? item.count : ((saved && saved.totalCards) ? saved.totalCards : 0);
-            const isCompleted = !!(saved && saved.completed);
-            const isInProg = Storage.hasActiveProgress(saved, total);
-            const masteredCount = isCompleted ? total : (isInProg ? Math.max(0, total - remainCount) : 0);
-            const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
-
-            let badgeText = total > 0 ? (total + ' 題') : '開始練習';
-            let badgeClass = 'lesson-count';
-            if (isCompleted) {
-                badgeText = '🏆 已通關';
-                badgeClass += ' done';
-            } else if (isInProg) {
-                badgeText = '剩 ' + remainCount + ' 題';
-                badgeClass += ' in-prog';
-            }
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'lesson-btn ' + (item.theme || 'theme-l1');
-
-            const topRow = document.createElement('div');
-            topRow.className = 'lesson-top-row';
-
-            const left = document.createElement('div');
-            left.className = 'lesson-left';
-            const emojiSpan = document.createElement('span');
-            emojiSpan.className = 'lesson-emoji';
-            emojiSpan.textContent = item.emoji || '📘';
-            const textBox = document.createElement('div');
-            const titleSpan = document.createElement('span');
-            titleSpan.className = 'lesson-title';
-            titleSpan.textContent = item.title || '';
-            const subSpan = document.createElement('span');
-            subSpan.className = 'lesson-sub';
-            subSpan.textContent = item.subtitle || '';
-            textBox.appendChild(titleSpan);
-            textBox.appendChild(subSpan);
-            left.appendChild(emojiSpan);
-            left.appendChild(textBox);
-
-            const right = document.createElement('div');
-            right.className = 'lesson-right';
-            const countSpan = document.createElement('span');
-            countSpan.className = badgeClass;
-            countSpan.textContent = badgeText;
-            right.appendChild(countSpan);
-
-            topRow.appendChild(left);
-            topRow.appendChild(right);
-            btn.appendChild(topRow);
-
-            if (isInProg || isCompleted) {
-                const progRow = document.createElement('div');
-                progRow.className = 'lesson-prog-row';
-                const track = document.createElement('div');
-                track.className = 'lesson-prog-track';
-                const fill = document.createElement('div');
-                fill.className = 'lesson-prog-fill';
-                fill.style.width = pct + '%';
-                track.appendChild(fill);
-                const resetSpan = document.createElement('span');
-                resetSpan.className = 'lesson-reset-mini';
-                resetSpan.dataset.resetId = item.id;
-                resetSpan.textContent = '↻ 重練';
-                progRow.appendChild(track);
-                progRow.appendChild(resetSpan);
-                btn.appendChild(progRow);
-            }
-
-            btn.addEventListener('click', (e) => {
-                const resetEl = e.target.closest('.lesson-reset-mini');
-                if (resetEl) {
-                    e.stopPropagation();
-                    Storage.clearDeckProgress(item.id);
-                    refreshResumeBanner();
-                    renderLessonMenu();
-                    showToast('↻ 已重置「' + item.title + '」進度');
-                    return;
-                }
-                openDeckFromManifest(item, false);
+        if (list.length === 0) {
+            const emptyBox = document.createElement('div');
+            emptyBox.className = 'search-empty-box';
+            const msg = document.createElement('div');
+            msg.textContent = '找不到符合「' + searchQuery.trim() + '」的題庫，試試看其他關鍵字吧！';
+            const resetBtn = document.createElement('button');
+            resetBtn.type = 'button';
+            resetBtn.className = 'group-tab active';
+            resetBtn.textContent = '顯示全部題庫';
+            resetBtn.addEventListener('click', () => {
+                searchQuery = '';
+                const input = document.getElementById('deck-search-input');
+                const clr = document.getElementById('btn-clear-search');
+                if (input) input.value = '';
+                if (clr) clr.style.display = 'none';
+                activeGroup = 'ALL';
+                renderGroupTabs();
+                renderLessonMenu();
             });
+            emptyBox.appendChild(msg);
+            emptyBox.appendChild(resetBtn);
+            container.appendChild(emptyBox);
+            return;
+        }
 
-            wrap.appendChild(btn);
-            grid.appendChild(wrap);
+        // 依「大分類 / 子分類」建立分區，讓大量題庫條理分明
+        const sectionMap = new Map();
+        list.forEach(item => {
+            const secTitle = activeGroup === 'ALL'
+                ? (item.subgroup ? (item.group + ' · ' + item.subgroup) : item.group)
+                : (item.subgroup || item.group);
+            if (!sectionMap.has(secTitle)) sectionMap.set(secTitle, []);
+            sectionMap.get(secTitle).push(item);
+        });
+
+        const showHeaders = sectionMap.size > 1 || list.some(d => d.subgroup);
+        sectionMap.forEach((items, secTitle) => {
+            const block = document.createElement('section');
+            block.className = 'subgroup-block';
+
+            if (showHeaders && secTitle) {
+                const header = document.createElement('div');
+                header.className = 'subgroup-header';
+                const titleEl = document.createElement('span');
+                titleEl.className = 'subgroup-title';
+                titleEl.textContent = secTitle;
+                const totalQ = items.reduce((acc, it) => acc + (it.count || 0), 0);
+                const metaEl = document.createElement('span');
+                metaEl.className = 'subgroup-meta';
+                metaEl.textContent = items.length + ' 份 · ' + totalQ + ' 題';
+                header.appendChild(titleEl);
+                header.appendChild(metaEl);
+                block.appendChild(header);
+            }
+
+            const grid = document.createElement('div');
+            grid.className = 'lesson-grid';
+            items.forEach(item => {
+                grid.appendChild(buildLessonCardElement(item, progressMap));
+            });
+            block.appendChild(grid);
+            container.appendChild(block);
         });
     }
 
@@ -539,7 +626,33 @@
         document.getElementById('srs-controls').style.display = 'none';
 
         const current = deck[0];
-        document.getElementById('word-text').textContent = current.word;
+        const wordStr = String(current.word || '');
+        const wordLen = wordStr.length;
+        cardEl.dataset.wordLen = wordLen > 55 ? 'xlarge' : (wordLen > 28 ? 'long' : (wordLen > 14 ? 'medium' : 'short'));
+
+        const wordTextEl = document.getElementById('word-text');
+        wordTextEl.textContent = '';
+        const contrast = CSV.splitGrammarContrast(wordStr);
+        if (contrast) {
+            const box = document.createElement('div');
+            box.className = 'word-contrast';
+            const beforeEl = document.createElement('span');
+            beforeEl.className = 'word-contrast-before';
+            beforeEl.textContent = contrast.before;
+            const arrowEl = document.createElement('span');
+            arrowEl.className = 'word-contrast-arrow';
+            arrowEl.textContent = '⬇️ 正確說法';
+            const afterEl = document.createElement('span');
+            afterEl.className = 'word-contrast-after';
+            afterEl.textContent = contrast.after;
+            box.appendChild(beforeEl);
+            box.appendChild(arrowEl);
+            box.appendChild(afterEl);
+            wordTextEl.appendChild(box);
+        } else {
+            wordTextEl.textContent = wordStr;
+        }
+
         document.getElementById('word-zh').textContent = current.zh;
         document.getElementById('word-pos').textContent = current.pos ? '(' + current.pos + ')' : '';
 
@@ -562,10 +675,13 @@
             mnemonicBox.style.display = 'none';
         }
 
+        const synTitleEl = document.getElementById('syn-section-title');
         const formsContainer = document.getElementById('word-forms-container');
         formsContainer.textContent = '';
         const relatedForms = CSV.parseRelatedForms(current.forms);
         if (relatedForms.length > 0) {
+            if (synTitleEl) synTitleEl.style.display = 'inline-flex';
+            formsContainer.style.display = 'flex';
             relatedForms.forEach(({ enPart, zhPart }) => {
                 const div = document.createElement('div');
                 div.className = 'synonym-item';
@@ -592,10 +708,8 @@
                 formsContainer.appendChild(div);
             });
         } else {
-            const emptySpan = document.createElement('span');
-            emptySpan.style.color = '#94a3b8';
-            emptySpan.textContent = '無相關詞彙';
-            formsContainer.appendChild(emptySpan);
+            if (synTitleEl) synTitleEl.style.display = 'none';
+            formsContainer.style.display = 'none';
         }
 
         document.getElementById('word-example-en').textContent = current.example_en;
@@ -729,7 +843,26 @@
             event.target.value = '';
         });
 
+        const searchInput = document.getElementById('deck-search-input');
+        const clearSearchBtn = document.getElementById('btn-clear-search');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value || '';
+                if (clearSearchBtn) clearSearchBtn.style.display = searchQuery ? 'inline-flex' : 'none';
+                renderLessonMenu();
+            });
+        }
+        if (clearSearchBtn) {
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                if (searchInput) searchInput.value = '';
+                clearSearchBtn.style.display = 'none';
+                renderLessonMenu();
+            });
+        }
+
         document.addEventListener('keydown', (event) => {
+            if (event.target && (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA')) return;
             if (deck.length === 0 || isAutoPlaying) return;
             if (event.code === 'Space' || event.code === 'Enter') {
                 event.preventDefault();

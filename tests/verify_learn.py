@@ -110,6 +110,9 @@ def main():
     assert_true("@media (max-width: 600px)" in css_text and ".srs-main { flex-direction: column;" in css_text, "保留手機斷點（<=600px）與底部 SRS 上圖下字防折行")
     assert_true("white-space: nowrap; flex-shrink: 0;" in css_text, "頂欄標籤與統計膠囊保留 nowrap 防直排折行")
     assert_true("parseRelatedForms(" in csv_js and "normalizeOptionalField(" in csv_js, "具備關聯詞雙格式解析與「無」字過濾")
+    assert_true("cleanTextForTTS(" in csv_js and "splitGrammarContrast(" in csv_js, "具備文法對照題上下拆分與 TTS 朗讀清理")
+    assert_true("data-word-len" in css_text and "dataset.wordLen" in app_js, "具備長句與文法題自適應字級縮放防爆版")
+    assert_true("deck-search-input" in html and "subgroup-header" in app_js, "首頁具備子分類分區與即時搜尋列")
     assert_true(".innerHTML" not in all_js, "所有前端 JS 已全面改用 textContent 與 DOM API（零 innerHTML 拼接防 XSS）")
     assert_true("onclick=" not in html, "index.html 已清除 inline onclick（改由事件監聽統一管理）")
 
@@ -131,6 +134,13 @@ def main():
     sorted_groups = sorted(sample_groups, key=build_manifest.group_sort_key)
     expected_groups = ["三上英語", "三下英語", "四上英語", "四下英語", "五上英語", "六上英語"]
     assert_true(sorted_groups == expected_groups, f"中文年級／學期自然排序正確：{sorted_groups}")
+
+    stage_groups = ["國中英文", "高中英文", "國小英語"]
+    assert_true(sorted(stage_groups, key=build_manifest.group_sort_key) == ["國小英語", "國中英文", "高中英文"], "學齡大分類自然排序正確（國小 < 國中 < 高中）")
+
+    sample_stages = [(999, "第三階段-a", "第三階段"), (999, "第一階段-b", "第一階段"), (999, "第四階段-c", "第四階段"), (999, "第二階段-d", "第二階段")]
+    sorted_stages = [x[2] for x in sorted(sample_stages, key=lambda x: build_manifest.item_natural_sort_key(*x))]
+    assert_true(sorted_stages == ["第一階段", "第二階段", "第三階段", "第四階段"], f"中文序數階段自然排序正確：{sorted_stages}")
 
     # 6. 檢查操作手冊與無快取測試伺服器
     readme_path = ROOT_DIR / "README.md"
@@ -162,7 +172,7 @@ def main():
     assert_true("chcp 65001" in bat_text, "publish_decks.bat 保留 chcp 65001 防中文亂碼")
     assert_true("--dry-run" in bat_text, "publish_decks.bat 支援 --dry-run 預覽模式")
     assert_true("git add -A" not in bat_text and "git add ." not in bat_text, "publish_decks.bat 禁止盲目 git add -A（僅精準加入 decks/ 與 decks.json）")
-    assert_true("C:\\Users\\" not in bat_text and "RELAX2021" not in bat_text, "publish_decks.bat 不含硬編碼個人本機絕對路徑")
+    assert_true(re.search(r"[A-Za-z]:\\", bat_text) is None, "publish_decks.bat 不含硬編碼本機磁碟絕對路徑")
 
     print("🎉 所有自動化守門測試全部通過！")
 

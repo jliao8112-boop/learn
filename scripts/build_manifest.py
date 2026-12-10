@@ -36,33 +36,76 @@ ZH_GRADE_MAP = {
     "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6,
     "七": 7, "八": 8, "九": 9, "十": 10,
 }
+STAGE_ORDER_KEYWORDS = [
+    ("國小", 1), ("小學", 1),
+    ("國中", 2), ("會考", 2),
+    ("高中", 3), ("學測", 3),
+]
 
 
 def group_sort_key(group: str):
-    """自然排序年級／學期分組（支援編號前綴與中文年級如 三上 < 三下 < 四上 < 五上 < 六上）"""
+    """自然排序大分類／年級／學期分組（支援學齡階段、編號前綴與中文年級如 三上 < 三下 < 四上 < 五上 < 六上）"""
+    if not group or group == "核心單字":
+        return (0, 0, 0, group or "")
     m_num = re.match(r"^(\d+)[_\-\s]+(.+)$", group)
     if m_num:
         return (0, int(m_num.group(1)), 0, m_num.group(2))
+    if "總複習" in group or group.endswith("複習"):
+        return (4, 999, 9, group)
     m_zh = re.match(r"^([一二三四五六七八九十])(年級)?([上下])?", group)
     if m_zh:
         grade_num = ZH_GRADE_MAP.get(m_zh.group(1), 99)
         term_num = 0 if m_zh.group(3) == "上" else (1 if m_zh.group(3) == "下" else 2)
-        return (1, grade_num, term_num, group)
-    return (2, 999, 9, group)
+        return (2, grade_num, term_num, group)
+    for kw, rank in STAGE_ORDER_KEYWORDS:
+        if kw in group:
+            return (1, rank, 0, group)
+    return (3, 999, 9, group)
+
+
+def item_natural_sort_key(order: int, stem: str, title: str):
+    """依檔名前綴編號、中文序數（第一階段 < 第二階段 < 第三階段）、數字前綴（7年級 < 8年級 < 9年級）自然排序"""
+    if order < 999:
+        return (0, order, stem)
+    if "總複習" in title:
+        return (5, 999, stem)
+    m_stage = re.match(r"^第([一二三四五六七八九十])", stem)
+    if m_stage:
+        return (1, ZH_GRADE_MAP.get(m_stage.group(1), 99), stem)
+    m_digit = re.match(r"^(\d+)", stem)
+    if m_digit:
+        return (2, int(m_digit.group(1)), stem)
+    return (3, 999, stem)
 
 
 def parse_filename(stem: str):
-    """解析 '01_第一課_天氣與教室用語' -> (sort_key, title, subtitle)"""
+    """智慧解析檔名為 (sort_key, title, subtitle)，兼顧 NN_課名_副標題 與 連字號長檔名"""
     order = 999
     rest = stem
     m = re.match(r"^(\d+)[_\-\s]+(.+)$", stem)
     if m:
         order = int(m.group(1))
         rest = m.group(2).strip()
-    parts = rest.split("_", 1)
-    title = parts[0].strip()
-    subtitle = parts[1].strip() if len(parts) > 1 else ""
-    return order, title, subtitle
+
+    if "_" in rest:
+        parts = rest.split("_", 1)
+        title = parts[0].strip()
+        subtitle = parts[1].strip().replace("_", "–")
+        return order, title, subtitle
+
+    if "-" in rest:
+        segs = [s.strip() for s in rest.split("-") if s.strip()]
+        if len(segs) >= 2:
+            if re.fullmatch(r"v\d+(\.\d+)*", segs[-1], re.I):
+                title = " ".join(segs[:-1])
+                return order, title, "完整核心字庫"
+            if re.fullmatch(r"\d+", segs[-1]):
+                return order, " ".join(segs), ""
+            title = segs[0]
+            subtitle = " · ".join(segs[1:])
+            return order, title, subtitle
+
+    return order, rest, ""
 
 
 def count_valid_csv_cards(csv_path: Path) -> int:
@@ -99,15 +142,33 @@ def build_manifest_data() -> dict:
         raise FileNotFoundError(f"找不到題庫目錄：{DECKS_DIR}")
 
     discovered = []
+    # 先檢查各第一層大分類底下是否含有子資料夾，以決定直屬檔案的子分類名稱
+    groups_with_subfolders = set()
+    for csv_path in DECKS_DIR.rglob("*.csv"):
+        parts = csv_path.relative_to(DECKS_DIR).parts
+        if len(parts) >= 3:
+            groups_with_subfolders.add(parts[0])
+
     for csv_path in sorted(DECKS_DIR.rglob("*.csv")):
         rel = csv_path.relative_to(ROOT_DIR).as_posix()
         rel_in_decks = csv_path.relative_to(DECKS_DIR)
-        group = rel_in_decks.parts[0] if len(rel_in_decks.parts) > 1 else "預設題庫"
+        parts = rel_in_decks.parts
+        if len(parts) >= 3:
+            group = parts[0]
+            subgroup = " / ".join(parts[1:-1])
+        elif len(parts) == 2:
+            group = parts[0]
+            subgroup = "核心單字" if group in groups_with_subfolders else ""
+        else:
+            group = "預設題庫"
+            subgroup = ""
+
         order, short_title, subtitle = parse_filename(csv_path.stem)
         count = count_valid_csv_cards(csv_path)
 
-        # 若資料夾名包含「四上」等簡稱且課名未重複前綴，可自動補上簡潔前綴
-        prefix_match = re.match(r"^([一二三四五六][上下])", group)
+        # 若子資料夾或資料夾名包含「四上」等簡稱且課名未重複前綴，自動補上簡潔前綴
+        prefix_source = subgroup or group
+        prefix_match = re.match(r"^([一二三四五六][上下])", prefix_source)
         if prefix_match and not short_title.startswith(prefix_match.group(1)):
             display_title = f"{prefix_match.group(1)} {short_title}"
         else:
@@ -115,6 +176,7 @@ def build_manifest_data() -> dict:
 
         discovered.append({
             "group": group,
+            "subgroup": subgroup,
             "order": order,
             "stem": csv_path.stem,
             "id": make_stable_id(rel),
@@ -124,15 +186,23 @@ def build_manifest_data() -> dict:
             "count": count,
         })
 
-    # 依中文年級／學期自然順序、編號、檔名穩定排序
-    discovered.sort(key=lambda x: (group_sort_key(x["group"]), x["order"], x["stem"]))
+    # 依大分類、子分類與課名自然順序穩定排序
+    discovered.sort(
+        key=lambda x: (
+            group_sort_key(x["group"]),
+            group_sort_key(x["subgroup"]),
+            item_natural_sort_key(x["order"], x["stem"], x["title"]),
+        )
+    )
 
     decks = []
     group_counter = {}
     for item in discovered:
         g = item["group"]
-        idx = group_counter.get(g, 0)
-        group_counter[g] = idx + 1
+        sg = item["subgroup"]
+        counter_key = f"{g}::{sg}"
+        idx = group_counter.get(counter_key, 0)
+        group_counter[counter_key] = idx + 1
 
         is_review = ("總複習" in item["title"]) or ("複習" in item["title"])
         theme = "theme-all" if is_review else THEMES[idx % len(THEMES)]
@@ -142,6 +212,7 @@ def build_manifest_data() -> dict:
         decks.append({
             "id": item["id"],
             "group": g,
+            "subgroup": sg,
             "title": item["title"],
             "subtitle": item["subtitle"],
             "file": item["file"],

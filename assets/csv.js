@@ -11,7 +11,7 @@
     }
 
     function parseRelatedForms(raw) {
-        const cleaned = normalizeOptionalField(raw);
+        const cleaned = normalizeOptionalField(raw).replace(/\\\|/g, '|');
         if (!cleaned) return [];
         const usesPipeFormat = cleaned.includes('|') || cleaned.includes(';');
         const segments = usesPipeFormat ? cleaned.split(';') : cleaned.split('/');
@@ -37,6 +37,37 @@
             }
         });
         return results;
+    }
+
+    function splitGrammarContrast(word) {
+        const text = String(word || '').trim();
+        if (!text.includes('➡️')) return null;
+        const parts = text.split('➡️');
+        if (parts.length < 2) return null;
+        const before = parts[0].trim();
+        const after = parts.slice(1).join('➡️').trim();
+        if (!before || !after) return null;
+        return { before, after };
+    }
+
+    function cleanTextForTTS(raw) {
+        let text = String(raw || '').trim();
+        if (!text) return '';
+        const contrast = splitGrammarContrast(text);
+        if (contrast) {
+            // 文法對照題優先朗讀正確句（含 ✅ 的那側，預設為右側）
+            const preferred = contrast.before.includes('✅') && !contrast.after.includes('✅')
+                ? contrast.before
+                : contrast.after;
+            text = /[A-Za-z]/.test(preferred) ? preferred : contrast.before;
+        }
+        // 移除常見表情符號、箭頭與純中文【標籤】避免英文 TTS 唸出怪聲
+        text = text
+            .replace(/【[^】]*】/g, ' ')
+            .replace(/[❌✅➡️⬅️👤👥💡🔥📌🎯✨⭐🌟🏆🔄💪👍]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        return text;
     }
 
     // 穩健 RFC-4180 CSV 解析器（支援引號內逗號與換行）
@@ -113,6 +144,8 @@
     global.LearnCSV = {
         normalizeOptionalField,
         parseRelatedForms,
+        splitGrammarContrast,
+        cleanTextForTTS,
         parseCSVText
     };
 })(window);

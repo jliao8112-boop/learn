@@ -9,7 +9,7 @@
     <title>AI 科學單字記憶教練</title>
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="assets/app.css?v=2.5">
+    <link rel="stylesheet" href="assets/app.css?v=2.6">
 </head>
 <body>
 
@@ -76,9 +76,14 @@
 
         <div id="group-tabs" role="tablist" aria-label="年級與學期篩選"></div>
 
+        <div id="deck-search-wrap" class="deck-search-wrap">
+            <input type="search" id="deck-search-input" class="deck-search-input" placeholder="🔍 搜尋題庫（如：文法、7年級、總複習、生活美語）" aria-label="搜尋題庫">
+            <button type="button" id="btn-clear-search" class="deck-search-clear" title="清除搜尋" style="display:none;">✕</button>
+        </div>
+
         <div class="lesson-section-label"><svg class="ui-icon" aria-hidden="true"><use href="#ic-book-open"></use></svg> 選擇題庫關卡（各課獨立存檔，點一下直接開始）</div>
         <div id="deck-status-box">⏳ 正在載入題庫清單...</div>
-        <div class="lesson-grid" id="lesson-grid"></div>
+        <div id="lesson-grid"></div>
 
         <div class="lesson-section-label" style="margin-top:4px;"><svg class="ui-icon" aria-hidden="true"><use href="#ic-folder-open"></use></svg> 想練習其他自訂題庫？</div>
         <label for="csv-upload-main" class="start-btn upload-btn-secondary">
@@ -109,7 +114,7 @@
                     <div class="fake-pron" id="word-fake-pron"></div>
                     <div class="mnemonic-text" id="word-mnemonic"></div>
                 </div>
-                <div class="section-title syn-tag">🔗 關聯詞彙</div>
+                <div class="section-title syn-tag" id="syn-section-title">🔗 關聯詞彙</div>
                 <div class="synonyms-wrapper" id="word-forms-container"></div>
                 <div class="section-title ex-tag">💬 情境例句</div>
                 <div class="example-en">
@@ -172,9 +177,9 @@
 
     <div id="app-toast" role="status" aria-live="polite"></div>
 
-    <script defer src="assets/csv.js?v=2.5"></script>
-    <script defer src="assets/srs.js?v=2.5"></script>
-    <script defer src="assets/storage.js?v=2.5"></script>
-    <script defer src="assets/app.js?v=2.5"></script>
+    <script defer src="assets/csv.js?v=2.6"></script>
+    <script defer src="assets/srs.js?v=2.6"></script>
+    <script defer src="assets/storage.js?v=2.6"></script>
+    <script defer src="assets/app.js?v=2.6"></script>
 </body>
 </html>
