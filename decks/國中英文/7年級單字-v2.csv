@@ -1,0 +1,422 @@
+word,audio_url,image_url,pos,zh,forms,example_en,example_zh,phonics,fake_pron,mnemonic
+I,,,pron.,我,me|我(受格);my|我的;mine|我的所有物,I am a junior high school student.,我是一名國中生。,I (單音節，字母發本音長母音 /aɪ/),[aɪ] 愛,字母單獨大寫，代表頂天立地的「我」。
+you,,,pron.,你、你們,your|你的;yours|你的所有物,You are my best friend.,你是我最好的朋友。,you (y 發半母音 /j/ + ou 發長母音 /uː/),[juː] 優,無論單數或複數皆為 you。
+he,,,pron.,他,him|他(受格);his|他的,He likes playing basketball.,他喜歡打籃球。,he (h 發擦音 /h/ + e 在開音節發長母音 /iː/),[hiː] 希,指稱男性單數。
+she,,,pron.,她,her|她(受格/所有格);hers|她的所有物,She is our English teacher.,她是我們的英文老師。,she (sh 發擦音 /ʃ/ + e 在開音節發長母音 /iː/),[ʃiː] 詩,sh- 發擦音 /ʃ/，指稱女性單數。
+it,,,pron.,它、牠,its|它的,It is a cute little dog.,牠是一隻可愛的小狗。,it (短母音 /ɪ/ + t 無聲塞音 /t/),[ɪt] 意特,代指非人事物或不知性別之動植物。
+we,,,pron.,我們,us|我們(受格);our|我們的;ours|我們的所有物,We are in the same class.,我們在同一個班級。,we (w 雙唇軟顎音 /w/ + e 開音節發長母音 /iː/),[wiː] 威,包含說話者的第一人稱複數。
+they,,,pron.,他們、牠們、它們,them|他們(受格);their|他們的;theirs|他們的所有物,They are playing in the park.,他們正在公園裡玩耍。,they (th 發有聲齒間音 /ð/ + ey 發長母音 /eɪ/),[ðeɪ] 雷,th- 濁音 /ð/，第三人稱複數代名詞。
+who,,,pron.,誰,whose|誰的;whom|誰(受格),Who is that tall boy?,那個高個子男孩是誰？,who (wh 特殊發 /h/ + o 發長母音 /uː/),[huː] 呼,詢問人物身分的疑問代名詞。
+what,,,pron.,什麼,whatever|無論什麼,What is your favorite color?,你最喜歡的顏色是什麼？,what (wh 發 /w/ + a 發短母音 /ɑ/ + t 塞音 /t/),[wɑːt] 襪特,詢問事物、名稱或內容的核心疑問詞。
+where,,,adv.,哪裡,everywhere|到處,Where is my pencil box?,我的鉛筆盒在哪裡？,where (wh 發 /w/ + ere 發雙母音 /eər/),[wer] 惠爾,詢問地點與空間位置。
+when,,,adv.,何時,whenever|無論何時,When does the class begin?,課程什麼時候開始？,when (wh 發 /w/ + e 發短母音 /ɛ/ + n 鼻音 /n/),[wen] 溫,詢問時間點與日程。
+why,,,adv.,為什麼,because|因為,Why are you late today?,你今天為什麼遲到了？,why (wh 發 /w/ + y 字尾發長母音 /aɪ/),[waɪ] 外,探詢原因與理由，常以 because 回答。
+how,,,adv.,如何、多麼,however|然而,How do you go to school?,你怎麼去學校上學？,how (h 發 /h/ + ow 發雙母音 /aʊ/),[haʊ] 號,詢問方式、程度或問候狀況 (How are you?)。
+which,,,pron./adj.,哪一個,無,Which apple do you want?,你想要哪一顆蘋果？,which (wh 發 /w/ + 短母音 /ɪ/ + ch 發塞擦音 /tʃ/),[wɪtʃ] 惠七,在特定有限選項中進行選擇。
+this,,,pron./adj.,這、這個,these|這些(複數),This is my new bicycle.,這是我的新腳踏車。,this (th 發有聲咬舌 /ð/ + 短母音 /ɪ/ + s 擦音 /s/),[ðɪs] 勒斯,指距離近的人或事物。
+that,,,pron./adj.,那、那個,those|那些(複數),That building is our school.,那棟建築物是我們的學校。,that (th 發有聲咬舌 /ð/ + 短母音 /æ/ + t 塞音 /t/),[ðæt] 賴特,指距離遠的人或事物。
+these,,,pron./adj.,這些,this|這個(單數),These books are very interesting.,這些書非常有趣。,these (th 發有聲咬舌 /ð/ + e_e 魔術e發長母音 /iː/ + se 濁音 /z/),[ðiːz] 勒斯,this 的複數形。
+those,,,pron./adj.,那些,that|那個(單數),Those birds are flying high.,那些鳥正飛得很高。,those (th 發有聲咬舌 /ð/ + o_e 魔術e發長母音 /oʊ/ + se 濁音 /z/),[ðoʊz] 漏斯,that 的複數形。
+hello,,,int.,你好,hi|嗨,"Hello, nice to meet you.",你好，很高興認識你。,hel/lo (e 發短母音 /ɛ/ + o 字尾發長母音 /oʊ/),[həˈloʊ] 荷漏,最通用的見面問候語。
+hi,,,int.,嗨,hello|你好,"Hi, how is everything going?",嗨，最近一切都好嗎？,hi (h 發 /h/ + i 開音節發長母音 /aɪ/),[haɪ] 嗨,輕鬆隨和的口語打招呼。
+goodbye,,,int./n.,再見,bye|再見,"Goodbye, see you tomorrow!",再見，明天見！,good/bye (oo 發短母音 /ʊ/ + bye 發長母音 /aɪ/),[ˌɡʊdˈbaɪ] 固拜,離別時的標準祝福用語。
+please,,,adv./v.,請、取悅,pleased|高興的;pleasure|榮幸,Please open your book to page ten.,請將書翻到第十頁。,please (pl 子音群 + ea 發長母音 /iː/ + se 發濁音 /z/),[pliːz] 普里斯,展現禮貌的核心請求用語。
+thank,,,v./n.,感謝,thanks|謝謝;thankful|感謝的,I want to thank you for your help.,我想謝謝你的幫忙。,thank (th 發無聲咬舌 /θ/ + a 發短母音 /æ/ + nk 鼻音 /ŋk/),[θæŋk] 山克,常用片語 thank you 或表示名詞複數 thanks。
+welcome,,,adj./v./n.,受歡迎的、歡迎,無,You are always welcome here.,你在這裡隨時都受歡迎。,wel/come (wel 短母音 /ɛ/ + come 弱讀短母音 /ʌ/),[ˈwelkəm] 威爾康,常回答禮貌回覆 You're welcome (不客氣)。
+sorry,,,adj.,抱歉的、遺憾的,無,I am sorry for making noise.,很抱歉製造了噪音。,sor/ry (or 發 /ɔːr/ + y 字尾發短母音 /i/),[ˈsɑːri] 縮瑞,表達歉意與關切的必備詞。
+excuse,,,v./n.,原諒、藉口,無,"Excuse me, where is the library?",不好意思，請問圖書館在哪裡？,ex/cuse (ex 發 /ɪk/ + cuse 發 /skjuːz/，u_e 發長音 /juː/),[ɪkˈskjuːz] 易克斯扣斯,常用禮貌問句起頭 Excuse me。
+pardon,,,v./n.,原諒、請再說一次,無,"Pardon me, could you repeat that?",不好意思，您可以再說一次嗎？,par/don (ar 發捲舌長母音 /ɑːr/ + don 弱讀 /ən/),[ˈpɑːrdn] 怕爾登,沒聽清楚他人說話時的禮貌請教。
+one,,,num./pron.,一、一個,first|第一,I have one brother and two sisters.,我有一個哥哥和兩個妹妹。,one (特殊發音：w音 /w/ + 短母音 /ʌ/ + n 鼻音),[wʌn] 萬,基數詞第一位。
+two,,,num.,二,second|第二;twice|兩次,There are two cats under the tree.,樹下有兩隻貓。,two (t 發 /t/ + wo 特殊發長母音 /uː/),[tuː] 兔,基數詞第二位。
+three,,,num.,三,third|第三,She has three English classes a week.,她一週有三堂英文課。,three (thr 子音群咬舌無聲 /θr/ + ee 發長母音 /iː/),[θriː] 斯瑞,th- 發無聲音 /θ/。
+four,,,num.,四,fourth|第四;fourteen|十四;forty|四十,A dog has four legs.,狗有四條腿。,four (f 發 /f/ + our 發圓唇捲舌長母音 /ɔːr/),[fɔːr] 佛爾,基數詞第四位。
+five,,,num.,五,fifth|第五;fifteen|十五;fifty|五十,Give me five minutes to get ready.,給我五分鐘準備一下。,five (f 發 /f/ + i_e 魔術e發長母音 /aɪ/ + ve 發 /v/),[faɪv] 法衣芙,基數詞第五位。
+six,,,num.,六,sixth|第六;sixteen|十六;sixty|六十,School finishes at six in the evening.,傍晚六點放學。,six (s 發 /s/ + 短母音 /ɪ/ + x 發複合子音 /ks/),[sɪks] 西克斯,基數詞第六位。
+seven,,,num.,七,seventh|第七;seventeen|十七;seventy|七十,There are seven days in a week.,一星期有七天。,sev/en (sev 短母音 /ɛ/ + en 弱讀音 /ən/),[ˈsevn] 賽問,基數詞第七位。
+eight,,,num.,八,eighth|第八;eighteen|十八;eighty|八十,He sleeps eight hours every day.,他每天睡八個小時。,eight (eigh 特殊發長母音 /eɪ/ + t 塞音 /t/),[eɪt] 欸特,字尾 -ght 不發音。
+nine,,,num.,九,ninth|第九;nineteen|十九;ninety|九十,The store opens at nine o'clock.,商店九點開門。,nine (n 發 /n/ + i_e 魔術e發長母音 /aɪ/ + n 鼻音),[naɪn] 奈恩,基數詞第九位。
+ten,,,num.,十,tenth|第十,Can you count from one to ten?,你能從一數到十嗎？,ten (t 發 /t/ + e 發短母音 /ɛ/ + n 鼻音 /n/),[ten] 天,基數詞第十位。
+eleven,,,num.,十一,eleventh|第十一,My sister is eleven years old.,我妹妹十一歲。,e/lev/en (e 弱讀 /ɪ/ + lev 短母音 /ɛ/ + en 弱讀 /ən/),[ɪˈlevn] 意來問,十之後的不規則數字。
+twelve,,,num.,十二,twelfth|第十二,There are twelve months in a year.,一年有十二個月。,twelve (tw 子音群 + e 短母音 /ɛ/ + lve 尾音 /lv/),[twelv] 特威爾芙,一打的數量。
+thirteen,,,num.,十三,thirteenth|第十三,A teenager can be thirteen years old.,十三歲就算是青少年了。,thir/teen (thir 捲舌音 /θɜːr/ + teen 長母音 /tiːn/),[ˌθɜːrˈtiːn] 色爾廳,字尾 -teen 表青少年年代開始。
+fourteen,,,num.,十四,fourteenth|第十四,Valentine's Day is on February fourteenth.,情人節在二月十四日。,four/teen (four 發 /fɔːr/ + teen 長母音 /tiːn/),[ˌfɔːrˈtiːn] 佛爾廳,four 加上 -teen。
+fifteen,,,num.,十五,fifteenth|第十五,The break is fifteen minutes long.,下課休息十五分鐘。,fif/teen (fif 短母音 /fɪf/ + teen 長母音 /tiːn/),[ˌfɪfˈtiːn] 飛夫廳,注意 five 變形為 fif-。
+twenty,,,num.,二十,twentieth|第二十,There are twenty students in the club.,社團裡有二十個學生。,twen/ty (tw 子音群 + en 短母音 /ɛn/ + ty 輕讀 /ti/),[ˈtwenti] 特問梯,字尾 -ty 代表十進位整數。
+thirty,,,num.,三十,thirtieth|第三十,He has thirty storybooks.,他有三十本故事書。,thir/ty (thir 捲舌音 /θɜːr/ + ty 輕讀 /ti/),[ˈθɜːrti] 色爾梯,三的整十倍數。
+forty,,,num.,四十,fortieth|第四十,Note: forty has no letter 'u'.,四十的英文不含字母 u。,for/ty (for 發 /fɔːr/ + ty 輕讀 /ti/),[ˈfɔːrti] 佛爾梯,拼法注意沒有 u。
+fifty,,,num.,五十,fiftieth|第五十,The bus ticket costs fifty dollars.,公車票價五十元。,fif/ty (fif 短母音 /fɪf/ + ty 輕讀 /ti/),[ˈfɪfti] 飛夫梯,五的整十倍數。
+hundred,,,num./n.,百,hundreds|數以百計,There are one hundred cents in a dollar.,一美元等於一百分。,hun/dred (hun 短母音 /hʌn/ + dred 子音群 dr- /drɪd/),[ˈhʌndrəd] 漢德瑞德,百位數量詞。
+thousand,,,num./n.,千,thousands|數以千計,Over a thousand people attended the concert.,有一千多人參加了音樂會。,thou/sand (thou 咬舌雙母音 /θaʊ/ + sand 弱讀 /zənd/),[ˈθaʊznd] 騷森德,千位數量詞。
+first,,,ord./adv./adj.,第一,one|一,He won the first prize in English.,他贏得了英文第一名。,first (f 發 /f/ + ir 捲舌母音 /ɜːr/ + st 子音群 /st/),[fɜːrst] 佛爾斯特,第一位序數詞。
+second,,,ord./n.,第二、秒,two|二,This is my second time visiting Taipei.,這是我第二次造訪台北。,sec/ond (sec 短母音 /sɛk/ + ond 弱讀 /ənd/),[ˈsekənd] 賽肯德,第二位序數詞，亦可作「秒」。
+third,,,ord.,第三,three|三,Our classroom is on the third floor.,我們的教室在三樓。,third (th 咬舌無聲 /θ/ + ir 捲舌母音 /ɜːr/ + d 塞音),[θɜːrd] 色爾德,第三位序數詞。
+many,,,adj./pron.,許多的(可數),more|更多;most|最多,She has many colorful pens.,她有許多彩色筆。,man/y (a 不規則發短母音 /ɛ/ + y 發短音 /i/),[ˈmeni] 妹逆,修飾可數名詞複數。
+much,,,adj./adv./pron.,許多的(不可數)、非常,more|更多;most|最多,How much water do you drink a day?,你一天喝多少水？,much (m 發 /m/ + u 發短母音 /ʌ/ + ch 塞擦音 /tʃ/),[mʌtʃ] 馬七,修飾不可數名詞或動詞程度。
+few,,,adj./pron.,很少的(可數),fewer|更少;a few|一些,He has few friends here.,他在這裡幾乎沒有朋友。,few (f 發 /f/ + ew 發雙母音 /juː/),[fjuː] 飛優,表示幾乎沒有（否定意味）。
+little,,,adj./adv.,很少的(不可數)、小的,less|更少;a little|一點點,There is little milk left in the bottle.,瓶子裡幾乎沒有牛奶了。,lit/tle (lit 短母音 /lɪt/ + tle 舌側塞音 /l/),[ˈlɪtl] 里透,表示不可數的極少量或幼小可愛。
+some,,,adj./pron.,一些,somebody|某人;something|某事,Would you like some cookies?,你想吃點餅乾嗎？,some (s 發 /s/ + o_e 不規則發短母音 /ʌ/ + m 鼻音),[sʌm] 桑,肯定句或表示邀請的疑問句。
+any,,,adj./pron.,任何、一些,anybody|任何人;anything|任何事,Do you have any questions?,你有任何問題嗎？,an/y (a 不規則發短母音 /ɛ/ + y 發短音 /i/),[ˈeni] 愛逆,常見於否定句與疑問句。
+all,,,adj./pron./adv.,全部的,無,All the students are studying hard.,所有學生都在努力用功。,all (a 在 ll 前發長母音 /ɔː/ + l 舌側音),[ɔːl] 奧爾,涵蓋三者以上的全體。
+both,,,adj./pron.,兩者都,both...and|既...又...,Both of my parents are teachers.,我父母兩位都是老師。,both (b 發 /b/ + o 發長母音 /oʊ/ + th 咬舌無聲 /θ/),[boʊθ] 玻斯,專指兩者皆是。
+every,,,adj.,每一,everyone|每個人;everyday|每天的,Every student must wear a uniform.,每個學生都必須穿制服。,ev/er/y (ev 短母音 /ɛv/ + er 弱讀 /r/ + y 發短音 /i/),[ˈevri] 愛夫瑞,強調整體中的每一個個體（接單數）。
+each,,,adj./pron.,個別的、每個,無,Each child received a gift.,每個孩子都收到了一份禮物。,each (ea 發長母音 /iː/ + ch 發塞擦音 /tʃ/),[iːtʃ] 意七,著重於個別單位的檢視。
+family,,,n.,家庭、家人,families|家庭(複數);familiar|熟悉的,There are five people in my family.,我家有五口人。,fam/i/ly (a 發短母音 /æ/ + i 弱讀 /ə/ + y 發短音 /i/),[ˈfæməli] 費米里,Father And Mother I Love You，字首結合即 family。
+father,,,n.,父親、爸爸,dad|爸爸,My father drives me to school every morning.,我爸爸每天早晨開車送我上學。,fa/ther (a 發深喉長母音 /ɑː/ + ther 咬舌濁音 /ðər/),[ˈfɑːðər] 發樂,尊稱家庭中的父親。
+mother,,,n.,母親、媽媽,mom|媽媽,Her mother cooks delicious meals.,她的母親煮得一手好菜。,moth/er (o 發短母音 /ʌ/ + ther 咬舌濁音 /ðər/),[ˈmʌðər] 媽樂,慈愛的母親。
+parent,,,n.,雙親之一,parents|雙親,Both of my parents love reading.,我的父母都熱愛閱讀。,par/ent (ar 發雙母音 /er/ + ent 弱讀 /ənt/),[ˈperənt] 佩任特,單數指父親或母親一人，常用複數 parents。
+brother,,,n.,兄弟,brotherly|親如兄弟的,My older brother goes to high school.,我的哥哥讀高中。,broth/er (br 子音群 + o 發短母音 /ʌ/ + ther 發 /ðər/),[ˈbrʌðər] 不拉樂,指兄或弟。
+sister,,,n.,姊妹,sisterly|姊妹般的,Her sister plays the piano well.,她的姊姊鋼琴彈得很好。,sis/ter (sis 短母音 /sɪs/ + ter 捲舌音 /tər/),[ˈsɪstər] 西斯特,指姊或妹。
+son,,,n.,兒子,daughter|女兒,Mr. Lin has a smart son.,林先生有一個聰明的兒子。,son (s 發 /s/ + o 發短母音 /ʌ/ + n 鼻音 /n/),[sʌn] 桑,與 sun (太陽) 發音完全相同。
+daughter,,,n.,女兒,son|兒子,Their daughter is studying music.,他們的女兒正在學習音樂。,daugh/ter (augh 發長圓唇音 /ɔː/ + ter 捲舌音 /tər/),[ˈdɔːtər] 到特,家庭中的千金。
+grandfather,,,n.,祖父、外公,grandpa|爺爺/外公,My grandfather walks in the park every morning.,我爺爺每天早上在公園散步。,grand/fa/ther (grand 短母音 /æ/ + father 發 /fɑːðər/),[ˈɡrændfɑːðər] 葛蘭發樂,grand（大/偉大）+ father。
+grandmother,,,n.,祖母、外婆,grandma|奶奶/外婆,Her grandmother tells interesting bedtime stories.,她奶奶會講有趣的睡前故事。,grand/moth/er (grand 短母音 /æ/ + mother 發 /mʌðər/),[ˈɡrændmʌðər] 葛蘭媽樂,grand + mother。
+uncle,,,n.,叔叔、伯伯、舅舅、姑丈,aunt|阿姨/姑姑,My uncle lives in Tainan.,我的舅舅住在台南。,un/cle (un 短母音 /ʌŋ/ + cle 舌側音 /kl/),[ˈʌŋkl] 昂口,泛指父母輩的男性親戚。
+aunt,,,n.,阿姨、姑姑、伯母、嬸嬸,uncle|叔叔/舅舅,Aunt Mary baked a cake for us.,瑪麗阿姨烤了一個蛋糕給我們。,aunt (au 發長母音 /æ/ 或 /ɑː/ + nt 子音群),[ænt] 安特,泛指父母輩的女性親戚。
+cousin,,,n.,堂(表)兄弟姊妹,無,I played video games with my cousin yesterday.,我昨天跟表哥一起玩電動。,cous/in (ou 發短母音 /ʌ/ + s 濁音 /z/ + in 弱讀 /ɪn/),[ˈkʌzn] 卡任,同輩的所有堂表親。
+baby,,,n.,嬰兒,babies|嬰兒(複數),The baby is sleeping peacefully.,小嬰兒正安詳地睡著。,ba/by (a 開音節發長母音 /eɪ/ + by 發短音 /bi/),[ˈbeɪbi] 卑比,剛出生幼兒。
+child,,,n.,小孩、兒童,children|孩童(複數);childish|幼稚的,He is an active child.,他是個活躍的小孩。,child (ch 發塞擦音 /tʃ/ + i 發長母音 /aɪ/ + ld 尾音),[tʃaɪld] 拆爾德,複數型為不規則變化 children。
+friend,,,n.,朋友,friendly|友善的;friendship|友誼,A friend in need is a friend indeed.,患難見真情（及時幫助的朋友才是真朋友）。,friend (fr 子音群 + ie 特殊發短母音 /ɛ/ + nd 尾音),[frend] 福任德,字中有 end，好友陪伴到最後。
+boy,,,n.,男孩,boyfriend|男朋友,The boy over there is my classmate.,那邊的男孩是我的同班同學。,boy (b 發 /b/ + oy 發雙母音 /ɔɪ/),[bɔɪ] 玻衣,年轻男性個體。
+girl,,,n.,女孩,girlfriend|女朋友,The girl in the red dress is singing.,穿紅洋裝的女孩正在唱歌。,girl (g 發 /g/ + ir 捲舌母音 /ɜːr/ + l 舌側音),[ɡɜːrl] 格爾,年轻女性個體。
+man,,,n.,男人、人類,men|男人(複數),He is a kind and honest man.,他是一位善良誠實的男士。,man (m 發 /m/ + a 發短母音 /æ/ + n 鼻音 /n/),[mæn] 慢恩,複數變化為 men。
+woman,,,n.,女人,women|女人(複數),That woman is a famous doctor.,那位女士是一位著名的醫生。,wom/an (o 發短母音 /ʊ/ + an 弱讀 /ən/),[ˈwʊmən] 烏門,複數變化為 women /wɪmɪn/。
+people,,,n.,人們、人(複數),person|個人(單數),Many people like Taiwanese bubble tea.,許多人喜歡台灣珍珠奶茶。,peo/ple (eo 特殊發長母音 /iː/ + ple 舌側音 /pl/),[ˈpiːpl] 批剖,集體複數名詞，通常接複數動詞。
+person,,,n.,人、個人,personal|個人的;personality|個性,He is a very polite person.,他是個非常有禮貌的人。,per/son (per 捲舌音 /pɜːr/ + son 弱讀 /sən/),[ˈpɜːrsn] 潑爾森,單一個體。
+school,,,n.,學校,schoolbag|書包;schoolmate|校友,We go to school from Monday to Friday.,我們從星期一到星期五上學。,school (sch 發複合子音 /sk/ + oo 發長母音 /uː/ + l 尾音),[skuːl] 死估,學習求知的殿堂。
+student,,,n.,學生,study|學習,Every student in our class is friendly.,我們班上的每位學生都很友善。,stu/dent (u 開音節發長母音 /uː/ + dent 弱讀 /dənt/),[ˈstuːdnt] 死丟等,study 衍生而來，專心求學者。
+teacher,,,n.,老師,teach|教導,Our English teacher is very strict but kind.,我們的英文老師很嚴格但很親切。,teach/er (ea 發長母音 /iː/ + ch 發 /tʃ/ + er 捲舌音 /ər/),[ˈtiːtʃər] 踢車,teach（教導）加上人字尾 -er。
+class,,,n.,班級、課堂,classmate|同班同學;classroom|教室,We have an English class at nine.,我們九點有一堂英文課。,class (cl 子音群 + a 發短母音 /æ/ + ss 擦音 /s/),[klæs] 克萊斯,同一堂課或班級群體。
+classroom,,,n.,教室,class|班級;room|房間,Please keep our classroom clean.,請保持我們的教室整潔。,class/room (class 短母音 /æ/ + room 長母音 /ruːm/),[ˈklæsruːm] 克萊斯路母,class + room。
+classmate,,,n.,同班同學,class|班級;mate|夥伴,I do homework with my classmates after school.,放學後我和同班同學一起寫作業。,class/mate (class 短母音 /æ/ + mate 魔術e發長音 /meɪt/),[ˈklæsmeɪt] 克萊斯妹特,mate 代表夥伴。
+grade,,,n.,年級、成績,grader|...年級生,I am in the seventh grade now.,我現在就讀七年級。,grade (gr 子音群 + a_e 魔術e發長母音 /eɪ/ + d 塞音),[ɡreɪd] 葛瑞德,在國中常指年級或段考成績。
+homework,,,n.,回家作業,home|家;work|工作,Don't forget to hand in your homework.,別忘了繳交你的回家作業。,home/work (home 魔術e長母音 /oʊ/ + work 捲舌母音 /ɜːrk/),[ˈhoʊmwɜːrk] 厚母臥爾克,不可數名詞，在家完成的功課。
+lesson,,,n.,課、教訓,無,We learned an important lesson today.,我們今天學到了重要的一課。,les/son (les 短母音 /lɛs/ + son 弱讀 /ən/),[ˈlesn] 來森,教材章節或人生經歷之啟示。
+book,,,n./v.,書本、預訂,bookstore|書店;bookcase|書架,This book tells an exciting adventure story.,這本書講述了一個刺激的冒險故事。,book (b 發 /b/ + oo 發短母音 /ʊ/ + k 塞音 /k/),[bʊk] 不客,名詞為書，動詞為預訂飯店機票。
+notebook,,,n.,筆記本,note|筆記;book|書,Write down the new words in your notebook.,把新單字寫在你的筆記本裡。,note/book (note 魔術e長母音 /oʊ/ + book 短母音 /ʊk/),[ˈnoʊtbʊk] 漏特不客,筆記用的本子。
+desk,,,n.,書桌,table|餐桌,Please put your pens on the desk.,請將你的筆放在書桌上。,desk (d 發 /d/ + e 短母音 /ɛ/ + sk 子音群 /sk/),[desk] 代斯克,常指附抽屜供讀書辦公用的桌子。
+chair,,,n.,椅子,armchair|扶手椅,Sit on the chair and listen carefully.,坐在椅子上仔細聆聽。,chair (ch 塞擦音 /tʃ/ + air 捲舌雙母音 /eər/),[tʃer] 拆爾,供單人乘坐之座椅。
+blackboard,,,n.,黑板,black|黑色;board|板子,"Look at the blackboard, please.",請看黑板。,black/board (black 短母音 /æ/ + board 捲舌長音 /ɔːrd/),[ˈblækbrd] 布萊克波爾德,黑色的教學展示板。
+pen,,,n.,原子筆,pencil|鉛筆,Can I borrow your blue pen?,我可以借你的藍色原子筆嗎？,pen (p 發 /p/ + e 發短母音 /ɛ/ + n 鼻音 /n/),[pen] 噴,原子筆或墨水鋼筆。
+pencil,,,n.,鉛筆,pencil box|鉛筆盒,Use a pencil to draw the diagram.,用鉛筆畫這張圖表。,pen/cil (pen 短母音 /pɛn/ + cil 弱讀軟c音 /səl/),[ˈpensl] 噴手,鉛筆。
+eraser,,,n.,橡皮擦,erase|擦拭,I need an eraser to clean this mark.,我需要一個橡皮擦來擦掉這個記號。,e/ras/er (e 弱讀 /ɪ/ + rase 魔術e長母音 /eɪs/ + er 捲舌音),[ɪˈreɪsər] 意瑞瑟,erase（擦除）+ -er。
+ruler,,,n.,尺、統治者,rule|規則/統治,Use a ruler to draw a straight line.,用尺畫一條直線。,rul/er (u 發長母音 /uː/ + ler 捲舌音 /lər/),[ˈruːlər] 路勒,丈量長度用之文具。
+bag,,,n.,袋子、包包,schoolbag|書包,Her school bag is full of heavy books.,她的書包裝滿了厚重的書本。,bag (b 發 /b/ + a 發短母音 /æ/ + g 濁塞音 /ɡ/),[bæɡ] 百格,隨身攜帶之包袋。
+library,,,n.,圖書館,librarian|圖書館員,Keep quiet when you are in the library.,在圖書館時請保持安靜。,li/brar/y (li 開音節長音 /laɪ/ + brar 弱讀 /brer/ + y 發 /i/),[ˈlaɪbreri] 來布瑞瑞,藏書與自修場所。
+gym,,,n.,體育館、健身房,gymnasium|體育館,We play badminton in the gym on rainy days.,下雨天我們在體育館打羽毛球。,gym (g 軟g發塞擦音 /dʒ/ + y 發短母音 /ɪ/ + m 鼻音),[dʒɪm] 吉姆,室內運動場地。
+playground,,,n.,操場、遊樂場,play|遊玩;ground|地面,Students are running on the playground.,學生們正在操場上奔跑。,play/ground (play 長母音 /pleɪ/ + ground 雙母音 /ɡraʊnd/),[ˈpleɪɡraʊnd] 普雷格浪德,play + ground。
+test,,,n./v.,測驗、考試,無,We have a math test tomorrow morning.,我們明天早上有一場數學考試。,test (t 發 /t/ + e 發短母音 /ɛ/ + st 子音群 /st/),[test] 泰斯特,評量學習成果的考試。
+quiz,,,n.,小考、隨堂測驗,quizzes|小考(複數),The teacher gave us a quick vocabulary quiz.,老師給了我們一次隨堂單字小考。,quiz (qu 發 /kw/ + i 發短母音 /ɪ/ + z 濁擦音 /z/),[kwɪz] 奎茲,簡短的短堂抽測。
+question,,,n./v.,問題、質問,answer|回答,Raise your hand if you have a question.,如果你有問題請舉手。,ques/tion (ques 發 /kwɛs/ + tion 塞擦弱音 /tʃən/),[ˈkwestʃən] 闊斯前,疑惑需解答之疑問。
+answer,,,n./v.,答案、回答,question|問題,Do you know the answer to this question?,你知道這個問題的答案嗎？,an/swer (an 短母音 /æn/ + swer w不發音弱讀 /sər/),[ˈænsər] 安瑟,針對問題所作之回覆。
+body,,,n.,身體,somebody|某人;nobody|無人,Eating vegetables is good for your body.,吃蔬菜對你的身體有益。,bod/y (bod 短母音 /bɑːd/ + y 字尾發短音 /i/),[ˈbɑːdi] 巴帝,整體人體身軀。
+head,,,n.,頭部、首領,headache|頭痛,Nod your head if you agree.,如果你同意就點點頭。,head (h 發 /h/ + ea 不規則發短母音 /ɛ/ + d 塞音),[hed] 海德,人體頂端頭顱。
+face,,,n./v.,臉部、面對,facial|臉部的,Wash your face before going to bed.,睡覺前請先洗臉。,face (f 發 /f/ + a_e 魔術e發長母音 /eɪ/ + ce 軟c發 /s/),[feɪs] 飛斯,顏面五官所在處。
+hair,,,n.,頭髮、毛髮,haircut|理髮,She has long black hair.,她留著一頭烏黑的長髮。,hair (h 發 /h/ + air 發捲舌雙母音 /eər/),[her] 海爾,不可數名詞代表滿頭秀髮。
+eye,,,n.,眼睛,eyebrow|眉毛;glasses|眼鏡,Close your eyes and make a wish.,閉上眼睛許個願吧。,eye (特殊拼寫，整字發本音長母音 /aɪ/),[aɪ] 愛,靈魂之窗。
+ear,,,n.,耳朵,earrings|耳環,Rabbits have very long ears.,兔子有很長的耳朵。,ear (ear 字母組合發捲舌雙母音 /ɪər/),[ɪr] 意爾,聆聽聲音之器官。
+nose,,,n.,鼻子,running nose|流鼻水,Elephants have a very long nose.,大象有著長長的鼻子。,nose (n 發 /n/ + o_e 魔術e發長母音 /oʊ/ + se 濁擦音 /z/),[noʊz] 漏茲,嗅覺器官。
+mouth,,,n.,嘴巴,mouthful|滿嘴,Cover your mouth when you cough.,咳嗽時請摀住嘴巴。,mouth (m 發 /m/ + ou 發雙母音 /aʊ/ + th 咬舌無聲 /θ/),[maʊθ] 毛斯,進食與說話之部位。
+lip,,,n.,嘴唇,lipstick|口紅,His lips were dry because of the cold wind.,他的嘴唇因為寒風而乾裂。,lip (l 發 /l/ + i 發短母音 /ɪ/ + p 塞音 /p/),[lɪp] 里普,常成對出現使用複數 lips。
+tooth,,,n.,牙齒,teeth|牙齒(複數);toothache|牙痛,Brush your teeth twice a day.,一天刷牙兩次。,tooth (t 發 /t/ + oo 發長母音 /uː/ + th 咬舌無聲 /θ/),[tuːθ] 兔斯,單數 tooth，不規則複數為 teeth。
+neck,,,n.,脖子、頸部,necklace|項鍊;necktie|領帶,A giraffe has an extraordinarily long neck.,長頸鹿有著特別長的脖子。,neck (n 發 /n/ + e 發短母音 /ɛ/ + ck 發塞音 /k/),[nek] 奈克,連接頭部與軀幹之處。
+arm,,,n.,手臂,armchair|扶手椅,He hurt his left arm playing basketball.,他打籃球時傷到了左手臂。,arm (ar 字母組合發捲舌長母音 /ɑːrm/ + m 鼻音),[ɑːrm] 阿爾姆,雙手手臂。
+hand,,,n./v.,手、交給,handbag|手提包;handshake|握手,Wash your hands before eating.,吃東西前請先洗手。,hand (h 發 /h/ + a 發短母音 /æ/ + nd 子音群 /nd/),[hænd] 漢德,操作工具的主要肢體。
+finger,,,n.,手指,fingernail|指甲,She wears a silver ring on her finger.,她手上戴著一枚銀戒指。,fin/ger (fin 短母音 /fɪŋ/ + ger 濁塞音 /ɡər/),[ˈfɪŋɡər] 飛恩格,雙手的十隻指頭。
+leg,,,n.,腿,無,Flamingos can stand on one leg.,紅鶴可以單腳獨立站著。,leg (l 發 /l/ + e 發短母音 /ɛ/ + g 濁塞音 /ɡ/),[leɡ] 來格,支撐站立與行走的雙腿。
+foot,,,n.,腳、英尺,feet|腳(複數);football|足球,We went to the night market on foot.,我們走路步行去夜市。,foot (f 發 /f/ + oo 發短母音 /ʊ/ + t 塞音 /t/),[fʊt] 富特,單數 foot，不規則複數為 feet。
+back,,,n./adv./adj.,背部、後面、返回,backward|向後,He carries a heavy backpack on his back.,他背著一個沈重的背包。,back (b 發 /b/ + a 發短母音 /æ/ + ck 塞音 /k/),[bæk] 百克,人體後背或返回原處 (come back)。
+heart,,,n.,心臟、內心,hearty|熱誠的,Listen to your heart when making decisions.,做決定時傾聽你內心的聲音。,heart (h 發 /h/ + ear 特殊發捲舌長母音 /ɑːrt/),[hɑːrt] 哈爾特,跳動的心臟或情感深處。
+color,,,n./v.,顏色、著色,colorful|色彩繽紛的,What color is your new bicycle?,你的新腳踏車是什麼顏色？,col/or (col 發短母音 /kʌl/ + or 弱讀捲舌音 /ər/),[ˈkʌlər] 卡勒,視覺所感之色彩。
+red,,,adj./n.,紅色的、紅色,reddish|微紅的,She loves eating sweet red apples.,她喜歡吃甜甜的紅蘋果。,red (r 發 /r/ + e 發短母音 /ɛ/ + d 塞音 /d/),[red] 瑞德,代表熱情、鮮明的紅色。
+blue,,,adj./n.,藍色的、憂鬱的,blues|藍調音樂,The sky is clear and blue today.,今天的天空清澈蔚藍。,blue (bl 子音群 + ue 發長母音 /uː/),[bluː] 不路,象徵晴空與海洋的藍色。
+yellow,,,adj./n.,黃色的、黃色,yellowish|帶黃色的,Bananas turn yellow when they are ripe.,香蕉成熟時會變成黃色。,yel/low (yel 短母音 /jɛl/ + ow 發長母音 /oʊ/),[ˈjeloʊ] 耶漏,明亮耀眼的黃色。
+green,,,adj./n.,綠色的、環保的,greenhouse|溫室,Look at the green grass in the park.,看看公園裡翠綠的青草。,green (gr 子音群 + ee 發長母音 /iː/ + n 鼻音),[ɡriːn] 格林,象徵大自然與健康的綠色。
+orange,,,adj./n.,橘色的、柳橙,無,She wears a bright orange jacket.,她穿著一件亮橘色的外套。,or/ange (or 發捲舌音 /ɔːr/ + ange 軟g發 /ɪndʒ/),[ˈɔːrɪndʒ] 奧任吉,既是水果名稱也是橘色。
+purple,,,adj./n.,紫色的、紫色,無,Grapes in this basket are sweet and purple.,籃子裡的葡萄又甜又紫。,pur/ple (pur 捲舌母音 /pɜːr/ + ple 舌側音 /pl/),[ˈpɜːrpl] 珀爾剖,優雅神秘的紫色。
+black,,,adj./n.,黑色的、黑色,blackboard|黑板,He has a pair of cool black shoes.,他有一雙很帥的黑鞋。,black (bl 子音群 + a 發短母音 /æ/ + ck 塞音 /k/),[blæk] 布萊克,沉穩的黑色。
+white,,,adj./n.,白色的、白色,whiteboard|白板,The clouds look like soft white cotton.,雲朵看起來像柔軟的白棉花。,white (wh 發 /w/ + i_e 魔術e發長母音 /aɪ/ + te 發 /t/),[waɪt] 懷特,純潔的白色。
+brown,,,adj./n.,棕色的、褐色,brownish|微褐色的,Chocolate is usually rich and brown.,巧克力通常是香濃的棕褐色。,brown (br 子音群 + ow 發雙母音 /aʊ/ + n 鼻音),[braʊn] 布朗,溫潤的大地棕色。
+pink,,,adj./n.,粉紅色的、粉紅色,無,Cherry blossoms are romantic and pink.,盛開的櫻花是浪漫的粉紅色。,pink (p 發 /p/ + i 發短母音 /ɪ/ + nk 發鼻音組 /ŋk/),[pɪŋk] 品克,粉嫩柔和的粉紅色。
+gray,,,adj./n.,灰色的、灰色,grayish|偏灰的,The sky looks gray because it may rain.,天空看起來灰濛濛的，可能要下雨了。,gray (gr 子音群 + ay 發長母音 /eɪ/),[ɡreɪ] 格瑞,陰天或沉靜的灰色。
+food,,,n.,食物,seafood|海鮮;fast food|速食,Taiwan is famous for night market food.,台灣以夜市美食聞名。,food (f 發 /f/ + oo 發長母音 /uː/ + d 塞音 /d/),[fuːd] 富德,人類與動物生存必需的營養食物。
+rice,,,n.,米飯、米,fried rice|炒飯,We usually eat rice for dinner.,我們晚餐通常吃白飯。,rice (r 發 /r/ + i_e 魔術e發長母音 /aɪ/ + ce 軟c發 /s/),[raɪs] 賴斯,不可數名詞，主食白米。
+noodle,,,n.,麵條,noodles|麵食(常複數);instant noodle|泡麵,Beef noodles are very popular in Taiwan.,牛肉麵在台灣非常受歡迎。,noo/dle (noo 長母音 /nuː/ + dle 舌側音 /dl/),[ˈnuːdl] 怒豆,通常使用複數 noodles。
+bread,,,n.,麵包,bakery|麵包店,I like to toast bread for breakfast.,我喜歡在早餐時烤土司麵包。,bread (br 子音群 + ea 不規則發短母音 /ɛ/ + d 塞音),[bred] 布瑞德,不可數名詞，西式主食。
+egg,,,n.,雞蛋,fried egg|荷包蛋,He eats a boiled egg every morning.,他每天早上吃一顆水煮蛋。,egg (e 發短母音 /ɛ/ + gg 濁塞音 /ɡ/),[eɡ] 挨格,營養豐富的蛋品。
+meat,,,n.,肉類,beef|牛肉;pork|豬肉,Lions eat meat to survive.,獅子靠吃肉生存。,meat (m 發 /m/ + ea 發長母音 /iː/ + t 塞音 /t/),[miːt] 密特,泛指肉食，不可數。
+beef,,,n.,牛肉,beefsteak|牛排,My brother ordered a bowl of beef soup.,我哥哥點了一碗牛肉湯。,beef (b 發 /b/ + ee 發長母音 /iː/ + f 唇齒擦音 /f/),[biːf] 必夫,牛的肉，不可數。
+pork,,,n.,豬肉,pork chop|豬排,We made dumplings with fresh pork.,我們用新鮮豬肉包餃子。,pork (p 發 /p/ + or 發捲舌長母音 /ɔːr/ + k 塞音 /k/),[pɔːrk] 頗爾克,豬的肉，不可數。
+chicken,,,n.,雞肉、小雞,fried chicken|炸雞,Fried chicken is crunchy and tasty.,炸雞吃起來又脆又香。,chick/en (ch 塞擦音 /tʃ/ + ick 短母音 /ɪk/ + en 弱讀 /ən/),[ˈtʃɪkɪn] 七肯,作禽鳥可數，作雞肉料理不可數。
+fish,,,n.,魚、魚肉,fishing|釣魚,Can you see colorful fish in the pond?,你能看見池塘裡色彩斑斕的魚嗎？,fish (f 發 /f/ + i 發短母音 /ɪ/ + sh 擦音 /ʃ/),[fɪʃ] 飛許,單複數同型（魚類複數可用 fish）。
+water,,,n./v.,水、澆水,watermelon|西瓜,Drink plenty of water every day.,每天要喝充足的水分。,wa/ter (wa 發開口長母音 /wɔː/ + ter 捲舌音 /tər/),[ˈwɔːtər] 握特,生命之泉，動詞為澆花。
+milk,,,n.,牛奶,milk shake|奶昔,A glass of warm milk helps you sleep.,一杯溫牛奶能幫助入眠。,milk (m 發 /m/ + i 短母音 /ɪ/ + lk 子音群 /lk/),[mɪlk] 密爾克,富含鈣質的奶類。
+tea,,,n.,茶,teapot|茶壺,Grandpa enjoys drinking hot green tea.,爺爺喜歡喝熱熱的綠茶。,tea (t 發 /t/ + ea 發長母音 /iː/),[tiː] 梯,提神飲品。
+juice,,,n.,果汁,juicy|多汁的,Fresh orange juice is full of vitamin C.,新鮮柳橙汁富含維生素 C。,juice (j 塞擦音 /dʒ/ + uice 發長母音 /uːs/),[dʒuːs] 居斯,壓榨所得之水果汁。
+soup,,,n.,湯品,soup spoon|湯匙,Hot corn soup warms up my body in winter.,冬天喝熱玉米濃湯讓身體暖和。,soup (s 發 /s/ + ou 不規則發長母音 /uː/ + p 塞音),[suːp] 蘇普,燉煮湯品，喝湯英文用 eat/have soup。
+apple,,,n.,蘋果,apple pie|蘋果派,An apple a day keeps the doctor away.,一天一蘋果，醫生遠離我。,ap/ple (ap 短母音 /æp/ + ple 舌側音 /pl/),[ˈæpl] 挨剖,紅潤清脆的蘋果。
+banana,,,n.,香蕉,無,Monkeys love sweet yellow bananas.,猴子熱愛香甜的黃香蕉。,ba/nan/a (ba 弱讀 /bə/ + nan 短母音 /næn/ + a 弱讀 /ə/),[bəˈnænə] 拔奈奈,台灣盛產之水果。
+fruit,,,n.,水果,fruits|各類水果,Eating fresh fruit keeps you healthy.,常吃新鮮水果維持身體健康。,fruit (fr 子音群 + ui 發長母音 /uː/ + t 塞音 /t/),[fruːt] 福路特,通常作不可數集合名詞。
+breakfast,,,n.,早餐,break|打破;fast|齋戒禁食,Never skip breakfast before going to school.,上學前千萬不要不吃早餐。,break/fast (break 發短母音 /brɛk/ + fast 弱讀 /fəst/),[ˈbrekfəst] 不瑞克法斯特,打破一整夜的禁食即早餐。
+lunch,,,n.,午餐,lunch box|便當盒,What did you pack in your lunch box?,你的便當盒裡裝了什麼？,lunch (l 發 /l/ + u 發短母音 /ʌ/ + nch 塞擦音組 /ntʃ/),[lʌntʃ] 浪七,中午享用的正餐。
+dinner,,,n.,晚餐,dine|用餐,Our whole family gathers for dinner.,我們全家團聚共進晚餐。,din/ner (din 短母音 /dɪn/ + ner 捲舌音 /ər/),[ˈdɪnər] 定勒,夜晚正餐。
+meal,,,n.,一餐、餐點,happy meal|兒童餐,We should have three balanced meals every day.,我們每天都應該吃三餐營養均衡的飯菜。,meal (m 發 /m/ + ea 發長母音 /iː/ + l 舌側音),[miːl] 密爾,泛指任何一頓正餐。
+cake,,,n.,蛋糕,cupcake|杯子蛋糕,We bought a chocolate cake for Mom's birthday.,我們買了一個巧克力蛋糕慶祝媽媽生日。,cake (c 發 /k/ + a_e 魔術e發長母音 /eɪ/ + k 塞音),[keɪk] 肯客,慶祝必備甜點。
+ice cream,,,n.,冰淇淋,ice|冰;cream|奶油,Eating ice cream in summer is refreshing.,夏天吃冰淇淋令人神清氣爽。,ice/cream (ice 魔術e長音 /aɪs/ + cream 長音 /kriːm/),[ˌaɪs ˈkriːm] 愛斯克林,甜美消暑的冰品。
+cookie,,,n.,餅乾,cookies|餅乾(複數),Grandma baked butter cookies for the kids.,奶奶為孩子們烤了奶油餅乾。,cook/ie (cook 短母音 /kʊk/ + ie 發短母音 /i/),[ˈkʊki] 哭企,美式小點心。
+animal,,,n.,動物,zoo|動物園,We saw many wild animals at the zoo.,我們在動物園看到了許多野生動物。,an/i/mal (an 短母音 /æn/ + i 弱讀 /ɪ/ + mal 弱讀 /məl/),[ˈænɪml] 愛逆摩,自然界所有活動物。
+pet,,,n.,寵物,pet shop|寵物店,A dog is a very loyal family pet.,狗是非常忠心耿耿的家庭寵物。,pet (p 發 /p/ + e 發短母音 /ɛ/ + t 塞音 /t/),[pet] 佩特,居家飼養之伴侶動物。
+dog,,,n.,狗,puppy|小狗,The dog wagged its tail happily.,小狗高興地搖著尾巴。,dog (d 發 /d/ + o 發短母音 /ɑː/ + g 濁塞音 /ɡ/),[dɔːɡ] 到格,人類最忠實的朋友。
+cat,,,n.,貓,kitten|小貓,The cat likes to sleep on the warm sofa.,那隻貓喜歡睡在溫暖的沙發上。,cat (c 發 /k/ + a 發短母音 /æ/ + t 塞音 /t/),[kæt] 開特,優雅輕巧的貓咪。
+bird,,,n.,鳥,bird cage|鳥籠,The early bird catches the worm.,早起的鳥兒有蟲吃。,bird (b 發 /b/ + ir 捲舌母音 /ɜːrd/ + d 塞音),[bɜːrd] 伯爾德,長有羽毛能飛行的鳥類。
+duck,,,n.,鴨子,duckling|小鴨,Ducks are swimming happily in the lake.,鴨子們正在湖中歡快地游泳。,duck (d 發 /d/ + u 發短母音 /ʌ/ + ck 塞音 /k/),[dʌk] 達克,扁嘴會游泳之家禽。
+pig,,,n.,豬,pork|豬肉,Pigs are actually very smart animals.,豬實際上是非常聰明的動物。,pig (p 發 /p/ + i 發短母音 /ɪ/ + g 濁塞音 /ɡ/),[pɪɡ] 批格,圓滾可愛的動物。
+cow,,,n.,乳牛、母牛,beef|牛肉;milk|牛奶,Cows give us fresh and healthy milk.,乳牛為我們提供新鮮健康的牛奶。,cow (c 發 /k/ + ow 發雙母音 /aʊ/),[kaʊ] 靠,產牛奶的母牛。
+horse,,,n.,馬,horseback|馬背,He learned how to ride a horse last summer.,他去年夏天學會了騎馬。,horse (h 發 /h/ + or 發捲舌長母音 /ɔːrs/ + se 發 /s/),[hɔːrs] 霍爾斯,矯健善跑的馬匹。
+sheep,,,n.,綿羊,lamb|小羊/羊肉,A sheep has soft and warm white wool.,綿羊有著柔軟溫暖的白羊毛。,sheep (sh 發擦音 /ʃ/ + ee 發長母音 /iː/ + p 塞音),[ʃiːp] 喜普,單複數同型（兩隻羊依舊是 two sheep）。
+bear,,,n./v.,熊、承受,unbearable|難以忍受的,Taiwan black bears have a white V on their chest.,台灣黑熊胸前有白色的 V 字斑紋。,bear (b 發 /b/ + ear 特殊發捲舌雙母音 /eər/),[ber] 貝爾,大型哺乳動物，動詞為承受忍耐。
+lion,,,n.,獅子,lioness|母獅,The lion is known as the king of the jungle.,獅子被譽為萬獸之王。,li/on (li 開音節長母音 /laɪ/ + on 弱讀 /ən/),[ˈlaɪən] 賴恩,威風凜凜的大貓。
+tiger,,,n.,老虎,tigress|母虎,Tigers have beautiful orange and black stripes.,老虎有著美麗的橙黑條紋。,ti/ger (ti 開音節長母音 /taɪ/ + ger 捲舌音 /ɡər/),[ˈtaɪɡər] 泰格,勇猛有力的百獸之首。
+monkey,,,n.,猴子,ape|無尾猿,The naughty monkey stole an apple.,調皮的猴子偷走了一顆蘋果。,mon/key (mon 短母音 /mʌŋ/ + key 發長母音 /ki/),[ˈmʌŋki] 芒企,靈巧好動的靈長類。
+rabbit,,,n.,兔子,bunny|小兔子,The white rabbit has red eyes and long ears.,白兔有紅紅的眼睛和長耳朵。,rab/bit (rab 短母音 /ræb/ + bit 短母音 /ɪt/),[ˈræbɪt] 瑞比特,善於跳躍的兔子。
+elephant,,,n.,大象,trunk|象鼻,The elephant drank water with its long trunk.,大象用長長的鼻子吸水喝。,el/e/phant (el 短母音 /ɛl/ + e 弱讀 /ə/ + phant ph發/f/),[ˈelɪfənt] 愛樂粉特,陸地上體型最大的哺乳動物。
+snake,,,n.,蛇,sneaky|鬼祟的,Watch out for snakes when hiking in the mountains.,在山中健行時要小心防蛇。,snake (sn 子音群 + a_e 魔術e發長母音 /eɪ/ + k 塞音),[sneɪk] 死內克,爬行無足類動物。
+mouse,,,n.,老鼠、電腦滑鼠,mice|老鼠(複數),The cat chased the little mouse into the hole.,貓把那隻小老鼠追進了洞裡。,mouse (m 發 /m/ + ou 發雙母音 /aʊ/ + se 發擦音 /s/),[maʊs] 毛斯,不規則複數為 mice。
+insect,,,n.,昆蟲,bug|小蟲,Bees and butterflies are beneficial insects.,蜜蜂和蝴蝶都是益蟲。,in/sect (in 短母音 /ɪn/ + sect 短母音 /sɛkt/),[ˈɪnsekt] 印塞克特,有六足節肢的小生物。
+time,,,n.,時間、次數,timetable|時刻表;timely|及時的,What time is it now?,現在幾點了？,time (t 發 /t/ + i_e 魔術e發長母音 /aɪ/ + m 鼻音),[taɪm] 泰姆,不可數表光陰，可數表次數（three times）。
+clock,,,n.,時鐘,o'clock|...點鐘,The clock on the wall says eight thirty.,牆上的時鐘顯示八點三十分。,clock (cl 子音群 + o 發短母音 /ɑː/ + ck 塞音 /k/),[klɑːk] 克拉克,掛在牆上或桌上的大鐘。
+watch,,,n./v.,手錶、觀看,watchman|守衛,My parents gave me a waterproof watch.,我父母送了我一只防水手錶。,watch (w 發 /w/ + a 發短母音 /ɑː/ + tch 塞擦音 /tʃ/),[wɑːtʃ] 握七,名詞為手錶，動詞為專心注視觀看。
+hour,,,n.,小時,hourly|每小時的,There are sixty minutes in an hour.,一小時有六十分鐘。,hour (h 不發音 + our 發雙母音 /aʊər/),[ˈaʊər] 傲爾,首字母 h 不發音，前面冠詞用 an hour。
+minute,,,n.,分鐘,minutely|每分鐘的,Wait a minute; I will be right back.,等一分鐘，我馬上回來。,min/ute (min 短母音 /mɪn/ + ute 弱讀 /ɪt/),[ˈmɪnɪt] 米逆特,六十秒為一分。
+day,,,n.,天、日子、白天,daily|每日的;daytime|白天,Have a wonderful day!,祝你有美好的一天！,day (d 發 /d/ + ay 發長母音 /eɪ/),[deɪ] 得衣,一日或晴朗白天。
+night,,,n.,夜晚,tonight|今晚;midnight|午夜,"Good night, have sweet dreams.",晚安，做個好夢。,night (n 發 /n/ + igh 發長母音 /aɪ/ + t 塞音 /t/),[naɪt] 奈特,太陽落山後的夜間。
+morning,,,n.,早晨、上午,good morning|早安,I usually study best in the morning.,我通常在早晨讀書效率最好。,mor/ning (mor 捲舌長音 /mɔːr/ + ning 鼻音組 /nɪŋ/),[ˈmɔːrnɪŋ] 摩爾寧,日出後到中午十二點前。
+afternoon,,,n.,下午,after|之後;noon|正午,Let's play tennis this afternoon.,我們今天下午去打網球吧。,af/ter/noon (af 短母音 /æf/ + ter /tər/ + noon 長音 /nuːn/),[ˌæftərˈnuːn] 阿夫特怒恩,after + noon（正午過後）。
+evening,,,n.,傍晚、晚上,good evening|晚上好,We watched TV together in the evening.,我們在晚上一起看了電視。,eve/ning (eve 長母音 /iːv/ + ning 鼻音組 /nɪŋ/),[ˈiːvnɪŋ] 意夫寧,傍晚時分日落之後。
+today,,,n./adv.,今天,無,Today is sunny and warm.,今天陽光明媚且溫暖。,to/day (to 弱讀 /tə/ + day 發長母音 /deɪ/),[təˈdeɪ] 特得衣,當前的這一天。
+tomorrow,,,n./adv.,明天,無,Tomorrow is the weekend; we can relax.,明天就是週末了，我們可以好好放鬆。,to/mor/row (to 弱讀 /tə/ + mor /mɔːr/ + row 長音 /oʊ/),[təˈmɔːroʊ] 特摩漏,即將到來的次日。
+yesterday,,,n./adv.,昨天,無,It rained heavily yesterday afternoon.,昨天下午下了傾盆大雨。,yes/ter/day (yes 短音 /jɛs/ + ter /tər/ + day 長音 /deɪ/),[ˈjestərdeɪ] 耶斯特得衣,已經過去的前一日。
+week,,,n.,星期、週,weekend|週末;weekly|每週的,There are seven days in a week.,一週有七天。,week (w 發 /w/ + ee 發長母音 /iː/ + k 塞音 /k/),[wiːk] 威克,七天一個循環週期。
+weekend,,,n.,週末,week|週;end|結束,What are your plans for the weekend?,你週末有什麼計畫嗎？,week/end (week 長母音 /wiːk/ + end 短母音 /ɛnd/),[ˈwiːkend] 威克安德,週六與週日。
+month,,,n.,月份,monthly|每月的,February is the shortest month of the year.,二月是一年中最短的月份。,month (m 發 /m/ + o 發短母音 /ʌ/ + nth 咬舌無聲 /nθ/),[mʌnθ] 芒斯,一年有十二個月。
+year,,,n.,年份、歲,yearly|每年的,I am twelve years old this year.,我今年十二歲。,year (y 半母音 /j/ + ear 發雙母音 /ɪər/),[jɪr] 耶爾,地球繞太陽公轉一週之時長。
+Monday,,,n.,星期一,Mon.|縮寫,School starts again on Monday.,星期一學校又開始上課了。,Mon/day (Mon 短母音 /mʌn/ + day 發長母音 /deɪ/),[ˈmʌndeɪ] 芒得衣,工作與學期週的開始。
+Tuesday,,,n.,星期二,Tue.|縮寫,We have a science lab on Tuesday.,我們星期二有一堂自然實驗課。,Tues/day (Tues 長母音 /tuːz/ + day 發長母音 /deɪ/),[ˈtuːzdeɪ] 兔茲得衣,週的第二天。
+Wednesday,,,n.,星期三,Wed.|縮寫,Wednesday is the middle of the school week.,星期三是上課週的正中間。,Wednes/day (d不發音，Wednes 短母音 /wɛnz/ + day /deɪ/),[ˈwenzdeɪ] 問茲得衣,注意字母 d 不發音。
+Thursday,,,n.,星期四,Thu.|縮寫,We clean the classroom on Thursday.,我們在星期四打掃教室。,Thurs/day (Thurs 咬舌捲舌音 /θɜːrz/ + day /deɪ/),[ˈθɜːrzdeɪ] 色爾茲得衣,週的第四天。
+Friday,,,n.,星期五,Fri.|縮寫,Friday evening is my favorite time.,星期五晚上是我最喜歡的時光。,Fri/day (Fri 開音節長母音 /fraɪ/ + day 發長音 /deɪ/),[ˈfraɪdeɪ] 福來得衣,迎向週末的歡樂週五。
+Saturday,,,n.,星期六,Sat.|縮寫,I sleep late on Saturday morning.,星期六早上我睡得比較晚。,Sat/ur/day (Sat 短母音 /sæt/ + ur /ər/ + day /deɪ/),[ˈsætərdeɪ] 賽特得衣,週末第一天。
+Sunday,,,n.,星期日,Sun.|縮寫,We usually go to church on Sunday.,我們星期天通常會上教堂。,Sun/day (Sun 短母音 /sʌn/ + day 發長母音 /deɪ/),[ˈsʌndeɪ] 桑得衣,太陽之日，一週的第一天或休假日。
+be,,,v.,是、存在,am/is/are|現在式;was/were|過去式;been|過去分詞,I want to be a helpful person.,我想成為一個樂於助人的人。,be (b 發 /b/ + e 開音節發長母音 /iː/),[biː] 必,英文最核心的聯繫動詞與存在詞。
+have,,,v.,擁有、吃喝、經歷,has|第三人稱單數;had|過去式與分詞,I have a lot of fun hobbies.,我有許多有趣的休閒愛好。,have (h 發 /h/ + a 不規則發短母音 /æ/ + ve 發 /v/),[hæv] 漢夫,擁有財產、享用飲食或體驗生活。
+do,,,v./aux.,做、助動詞,does|三單;did|過去式;done|過去分詞,Do your best and never give up.,全力以赴，永不放棄。,do (d 發 /d/ + o 不規則發長母音 /uː/),[duː] 度,實體做事情或作為疑問否定助動詞。
+go,,,v.,去、前往,goes|三單;went|過去式;gone|過去分詞,Let's go to the park together.,我們一起去公園吧。,go (g 發 /ɡ/ + o 開音節發長母音 /oʊ/),[ɡoʊ] 購,離開此地前往彼處。
+come,,,v.,來、來到,came|過去式;come|過去分詞,Please come in and have a seat.,請進並請坐。,come (c 發 /k/ + o_e 不規則發短母音 /ʌ/ + m 鼻音),[kʌm] 康,往說話者方向靠近。
+see,,,v.,看見、明白,saw|過去式;seen|過去分詞,I can see a bird singing in the tree.,我能看見一隻鳥在樹上唱歌。,see (s 發 /s/ + ee 發長母音 /iː/),[siː] 西,自然映入眼簾之看見。
+look,,,v./n.,看、注視、看起來,look at|注視;look like|看起來像,Look at the colorful rainbow in the sky!,看天空那道繽紛的彩虹！,look (l 發 /l/ + oo 發短母音 /ʊ/ + k 塞音 /k/),[lʊk] 路客,主動將視線轉移注視。
+listen,,,v.,傾聽,listen to|傾聽,Listen carefully to the teacher's explanation.,仔細聆聽老師的解說。,lis/ten (t不發音，lis 短母音 /lɪs/ + ten 弱讀 /ən/),[ˈlɪsn] 里森,注意字母 t 不發音。
+hear,,,v.,聽見,heard|過去式與分詞,Can you hear the sound of the ocean waves?,你能聽見海浪拍打的聲音嗎？,hear (h 發 /h/ + ear 發捲舌雙母音 /ɪər/),[hɪr] 希爾,被動接收到聲音耳朵聽見。
+speak,,,v.,說話、說語言,spoke|過去式;spoken|過去分詞;speaker|演講者,She can speak English and Japanese fluently.,她能流利地說英語和日語。,speak (sp 子音群 + ea 發長母音 /iː/ + k 塞音 /k/),[spiːk] 死批克,指發表言論或說某種語言。
+talk,,,v./n.,談話、交談,talkative|健談的,Don't talk during the examination.,考試期間請勿交談。,talk (t 發 /t/ + al 發長圓唇音 /ɔː/ + k 塞音 /k/),[tɔːk] 套克,雙方互動來回閒聊溝通。
+say,,,v.,說、講內容,said|過去式與分詞,What did the teacher say just now?,老師剛才說了什麼？,say (s 發 /s/ + ay 發長母音 /eɪ/),[seɪ] 賽衣,著重所表達的具體話語內容。
+tell,,,v.,告訴、吩咐、講述,told|過去式與分詞,Tell me a true story about your childhood.,告訴我一個你童年的真實故事。,tell (t 發 /t/ + e 發短母音 /ɛ/ + ll 舌側音 /l/),[tel] 特爾,通常接人物受詞 tell somebody something。
+read,,,v.,閱讀、朗讀,read|過去式(/red/);reader|讀者,I like to read novels before sleeping.,我喜歡在睡前閱讀小說。,read (r 發 /r/ + ea 發長母音 /iː/ + d 塞音 /d/),[riːd] 瑞德,過去式拼法相同但發音轉為短母音 /rɛd/。
+write,,,v.,寫字、書寫,wrote|過去式;written|過去分詞;writer|作家,Please write your full name clearly.,請清楚寫下你的全名。,write (wr w不發音發 /r/ + i_e 魔術e長音 /aɪ/ + te /t/),[raɪt] 賴特,字母 w 不發音。
+study,,,v./n.,研讀、學習、書房,studies|複數/三單;studied|過去式,He studies English for thirty minutes every day.,他每天研讀英文三十分鐘。,stud/y (stud 短母音 /stʌd/ + y 發短母音 /i/),[ˈstʌdi] 死大帝,深入下功夫探究鑽研。
+learn,,,v.,學習、學會,learned/learnt|過去式,Children learn languages very quickly.,小孩子學語言學得非常快。,learn (l 發 /l/ + ear 捲舌母音 /ɜːrn/ + n 鼻音),[lɜːrn] 勒爾恩,從不懂到掌握一項技能。
+teach,,,v.,教導、教學,taught|過去式與分詞;teacher|老師,She teaches English at our junior high school.,她在我們國中教授英語。,teach (t 發 /t/ + ea 發長母音 /iː/ + ch 塞擦音 /tʃ/),[tiːtʃ] 踢七,傳授知識經驗給學生。
+play,,,v./n.,玩耍、打球、彈奏、戲劇,player|球員/選手,Boys like to play soccer after school.,男生喜歡在放學後踢足球。,play (pl 子音群 + ay 發長母音 /eɪ/),[pleɪ] 普雷,玩遊戲、從事球類運動或演奏樂器。
+eat,,,v.,吃,ate|過去式;eaten|過去分詞,Eat slowly and chew your food well.,慢慢吃，把食物咀嚼充分。,eat (ea 字母組合發長母音 /iː/ + t 塞音 /t/),[iːt] 意特,進食營養。
+drink,,,v./n.,喝、飲料,drank|過去式;drunk|過去分詞,Drink plenty of warm water when you catch a cold.,感冒時要多喝溫水。,drink (dr 子音群 + i 短母音 /ɪ/ + nk 鼻音組 /ŋk/),[drɪŋk] 追恩克,吞飲液體。
+sleep,,,v./n.,睡眠、睡覺,slept|過去式與分詞;sleepy|想睡的,It is important to sleep at least seven hours.,至少睡足七小時非常重要。,sleep (sl 子音群 + ee 發長母音 /iː/ + p 塞音 /p/),[sliːp] 死力普,休息睡眠。
+wake,,,v.,醒來、叫醒,woke|過去式;woken|過去分詞;wake up|起床,I usually wake up at six thirty.,我通常在六點半醒來。,wake (w 發 /w/ + a_e 魔術e發長母音 /eɪ/ + k 塞音),[weɪk] 威克,睡醒狀態轉變。
+run,,,v./n.,奔跑、經營,ran|過去式;run|過去分詞;runner|跑者,Dogs love to run on the green grass.,狗喜歡在青草地上奔跑。,run (r 發 /r/ + u 發短母音 /ʌ/ + n 鼻音 /n/),[rʌn] 讓恩,快速邁步跑步。
+walk,,,v./n.,步行、散步,walkman|隨身聽,We can walk to school in ten minutes.,我們走路十分鐘就能到學校。,walk (w 發 /w/ + al 發長圓唇音 /ɔː/ + k 塞音 /k/),[wɔːk] 握克,慢步健行。
+jump,,,v./n.,跳躍,jump rope|跳繩,The energetic frog can jump very high.,充滿活力的青蛙能跳得非常高。,jump (j 塞擦音 /dʒ/ + u 短母音 /ʌ/ + mp 子音群 /mp/),[dʒʌmp] 降普,雙腿離地躍起。
+sit,,,v.,坐下,sat|過去式與分詞;sit down|坐下,Please sit down and open your notebooks.,請坐下並翻開筆記本。,sit (s 發 /s/ + i 發短母音 /ɪ/ + t 塞音 /t/),[sɪt] 西特,在椅子或地面落座。
+stand,,,v./n.,站立、忍受、攤位,stood|過去式與分詞;stand up|起立,Stand up when the teacher enters the classroom.,老師走進教室時請起立。,stand (st 子音群 + a 短母音 /æ/ + nd 子音群 /nd/),[stænd] 死蛋德,直立站起。
+open,,,v./adj.,打開、營業中的,opened|過去式,Please open the window to let fresh air in.,請打開窗戶讓新鮮空氣進來。,o/pen (o 開音節長母音 /oʊ/ + pen 弱讀 /pən/),[ˈoʊpən] 歐噴,開啟門窗、書本或商店營業。
+close,,,v./adj.,關閉、親近的,closed|關閉的;closely|緊密地,Remember to close the door quietly.,記得輕輕把門關上。,close (cl 子音群 + o_e 魔術e長母音 /oʊ/ + se 濁音 /z/),[kloʊz] 克漏茲,關上合起，亦可形容關係親密。
+give,,,v.,給予,gave|過去式;given|過去分詞,Give me a hand with this heavy box.,幫我搬一下這個重箱子吧。,give (g 發 /ɡ/ + i 不規則短母音 /ɪ/ + ve 發 /v/),[ɡɪv] 貴夫,付出給予他人。
+take,,,v.,拿取、花費時間、搭乘,took|過去式;taken|過去分詞,It takes twenty minutes to walk to the station.,走路去車站要花二十分鐘。,take (t 發 /t/ + a_e 魔術e發長母音 /eɪ/ + k 塞音),[teɪk] 特意克,拿取、消耗時間或搭乘大眾運輸。
+buy,,,v.,購買,bought|過去式與分詞,I want to buy a new pencil case.,我想買一個新的鉛筆盒。,buy (b 發 /b/ + uy 特殊發長母音 /aɪ/),[baɪ] 拜,付出金錢選購物品。
+help,,,v./n.,幫助,helpful|有幫助的;helpless|無助的,Can you help me solve this math problem?,你能幫我解這道數學題嗎？,help (h 發 /h/ + e 短母音 /ɛ/ + lp 子音群 /lp/),[help] 海爾普,伸出援手提供協助。
+like,,,v./prep.,喜歡、像,liked|過去式;unlike|不像,I like sweet strawberries very much.,我非常喜歡甜甜的草莓。,like (l 發 /l/ + i_e 魔術e發長母音 /aɪ/ + k 塞音),[laɪk] 賴克,動詞為喜愛，介系詞為「如同」。
+love,,,v./n.,熱愛、愛,lovely|可愛的,I love my family with all my heart.,我全心全意愛著我的家人。,love (l 發 /l/ + o_e 不規則短母音 /ʌ/ + ve 發 /v/),[lʌv] 辣夫,深刻深摯的愛意。
+want,,,v.,想要,wanted|被通緝的,What do you want to eat for lunch?,你午餐想要吃什麼？,want (w 發 /w/ + a 發短母音 /ɑː/ + nt 子音群 /nt/),[wɑːnt] 望特,內心產生慾望想要獲得。
+need,,,v./n.,需要,needle|針,We need clean water and air to live.,我們需要乾淨的水和空氣才能生存。,need (n 發 /n/ + ee 發長母音 /iː/ + d 塞音 /d/),[niːd] 逆德,生存或行事所不可或缺之需求。
+know,,,v.,知道、認識,knew|過去式;known|過去分詞;knowledge|知識,Do you know the answer to this question?,你知道這個問題的答案嗎？,know (kn k不發音發 /n/ + ow 發長母音 /oʊ/),[noʊ] 漏,字母 k 不發音，心中掌握知識或熟識他人。
+think,,,v.,思考、認為,thought|過去式/名詞思想,I think this book is very helpful.,我認為這本書非常有幫助。,think (th 咬舌無聲 /θ/ + i 短母音 /ɪ/ + nk 發 /ŋk/),[θɪŋk] 星克,在大腦中運轉思路做出推論。
+make,,,v.,製作、使成為,made|過去式與分詞;maker|製造者,Mom will make a birthday cake for me.,媽媽會為我做一個生日蛋糕。,make (m 發 /m/ + a_e 魔術e發長母音 /eɪ/ + k 塞音),[meɪk] 妹克,動手創造產出或促使某狀態產生。
+work,,,v./n.,工作、運轉、作品,worker|工人;homework|作業,Hard work leads to sweet success.,努力工作帶來甜美的成功。,work (w 發 /w/ + or 特殊發捲舌音 /ɜːrk/ + k 塞音),[wɜːrk] 臥爾克,付出辛勞職責或機器正常運轉。
+live,,,v./adj.,居住、活著、現場的,alive|活著的;life|生命,I live in a beautiful and safe city.,我住在一個美麗而安全的城市裡。,live (l 發 /l/ + i 不規則短母音 /ɪ/ + ve 發 /v/),[lɪv] 里夫,定居生活，作形容詞發 /laɪv/ 表現場直播。
+clean,,,v./adj.,打掃、乾淨的,cleaner|清潔劑/清潔工,We must clean our classroom every afternoon.,我們每天下午都必須打掃教室。,clean (cl 子音群 + ea 發長母音 /iː/ + n 鼻音),[kliːn] 克林,使環境一塵不染。
+wash,,,v.,洗滌、沖洗,washing machine|洗衣機,Wash your hands with soap before eating.,吃東西前請用肥皂洗手。,wash (w 發 /w/ + a 發短母音 /ɑː/ + sh 擦音 /ʃ/),[wɑːʃ] 握許,用水與清潔劑清洗。
+wear,,,v.,穿著、配戴,wore|過去式;worn|過去分詞,Students must wear school uniforms on Monday.,學生星期一必須穿著學校制服。,wear (w 發 /w/ + ear 發捲舌雙母音 /eər/),[wer] 威爾,將衣物或飾品穿戴在身上。
+put,,,v.,放置,put|三態同型,Put your pens into your pencil box.,把你的筆放進鉛筆盒裡。,put (p 發 /p/ + u 發短母音 /ʊ/ + t 塞音 /t/),[pʊt] 鋪特,AAA 三態同型動詞。
+cut,,,v./n.,切割、剪裁,cut|三態同型,Be careful not to cut your finger with scissors.,用剪刀時小心不要割到手指。,cut (c 發 /k/ + u 發短母音 /ʌ/ + t 塞音 /t/),[kʌt] 卡特,AAA 三態同型動詞。
+let,,,v.,讓、允許,let|三態同型;let's|讓我們,Let us help you clean the blackboard.,讓我們來幫你擦黑板吧。,let (l 發 /l/ + e 發短母音 /ɛ/ + t 塞音 /t/),[let] 來特,使役動詞，後接原形動詞。
+stop,,,v./n.,停止、站牌,bus stop|公車站,The red traffic light means you must stop.,紅燈意味著你必須停下來。,stop (st 子音群 + o 發短母音 /ɑː/ + p 塞音 /p/),[stɑːp] 死大普,中斷動作或前進。
+start,,,v./n.,開始、出發,starter|開胃菜,Classes start at eight in the morning.,早上八點開始上課。,start (st 子音群 + ar 發捲舌長音 /ɑːr/ + t 塞音),[stɑːrt] 死大爾特,事情起步展開。
+finish,,,v./n.,完成、結束,finished|完成的,I can finish my homework before dinner.,我可以在晚餐前完成作業。,fin/ish (fin 短母音 /fɪn/ + ish 短母音 /ɪʃ/),[ˈfɪnɪʃ] 飛逆許,達到終點順利結尾。
+wait,,,v.,等待,waiter|男服務生;waitress|女服務生,Please wait for me at the school gate.,請在學校大門口等我。,wait (w 發 /w/ + ai 發長母音 /eɪ/ + t 塞音 /t/),[weɪt] 威特,常接介系詞 for 等待某人事物。
+meet,,,v./n.,遇見、認識、會議,met|過去式與分詞;meeting|會議,Nice to meet you here in Taipei.,很高興在台北遇見你。,meet (m 發 /m/ + ee 發長母音 /iː/ + t 塞音 /t/),[miːt] 密特,雙方相見或結識新朋友。
+send,,,v.,發送、寄送,sent|過去式與分詞,I will send you an email tonight.,我今晚會寄一封電子郵件給你。,send (s 發 /s/ + e 短母音 /ɛ/ + nd 子音群 /nd/),[send] 森德,透過郵件或網路傳送資訊。
+call,,,v./n.,打電話、呼喚、稱呼,caller|通話者,Please call me when you arrive home.,你到家時請打電話給我。,call (c 發 /k/ + all 發長圓唇音 /ɔːl/),[kɔːl] 靠爾,電話聯絡或大聲呼喚名字。
+ask,,,v.,詢問、請求,ask for|請求,Don't be afraid to ask questions in class.,課堂上不要害怕發問。,ask (a 發短母音 /æ/ + sk 子音群 /sk/),[æsk] 挨斯克,開口向人請教或尋求幫助。
+feel,,,v./n.,感覺、觸摸,felt|過去式與分詞;feeling|感覺,I feel happy when I listen to my favorite music.,聽我喜歡的音樂時我感到很開心。,feel (f 發 /f/ + ee 發長母音 /iː/ + l 舌側音),[fiːl] 飛爾,感官或情緒的體會。
+smile,,,v./n.,微笑,smiling|微笑的,A warm smile brightens everyone's day.,溫暖的微笑能點亮每個人的一天。,smile (sm 子音群 + i_e 魔術e長母音 /aɪ/ + le /l/),[smaɪl] 死邁爾,嘴角上揚的愉悅表情。
+laugh,,,v./n.,大笑、嘲笑,laughter|笑聲,His funny jokes made everyone laugh loudly.,他幽默的笑話讓所有人開懷大笑。,laugh (l 發 /l/ + au 發短母音 /æ/ + gh 發唇齒音 /f/),[læf] 賴夫,gh- 發 /f/ 聲音，放聲大笑。
+cry,,,v./n.,哭泣、喊叫,cried|過去式,The little baby started to cry loudly.,那個小嬰兒開始大聲哭泣。,cry (cr 子音群 + y 字尾發長母音 /aɪ/),[kraɪ] 克賴,流淚哭泣或放聲叫喊。
+hope,,,v./n.,希望,hopeful|充滿希望的;hopeless|絕望的,I hope you have a great summer vacation.,我希望你有個棒透的暑假。,hope (h 發 /h/ + o_e 魔術e發長母音 /oʊ/ + p 塞音),[hoʊp] 厚普,寄予美好未來的期待。
+wish,,,v./n.,祈願、祝願,wishes|祝福(複數),Make a wish before you blow out the birthday candles.,吹熄生日蠟燭前許個願吧。,wish (w 發 /w/ + i 發短母音 /ɪ/ + sh 擦音 /ʃ/),[wɪʃ] 威許,對夢想或他人之美好祝福。
+try,,,v./n.,嘗試、努力,tried|過去式,"Try your best, and you will succeed.",盡你最大的努力，你就會成功。,try (tr 子音群 + y 字尾發長母音 /aɪ/),[traɪ] 揣,付諸行動親身試驗。
+good,,,adj.,好的、優秀的,better|較好的;best|最好的;goodness|善良,Have a good time at the party!,在派對上玩得開心點！,good (g 發 /ɡ/ + oo 發短母音 /ʊ/ + d 塞音 /d/),[ɡʊd] 固德,最基礎優良正面之評價。
+bad,,,adj.,壞的、不好的,worse|較差的;worst|最差的;badly|嚴重地,Eating too much junk food is bad for your teeth.,吃太多垃圾食物對牙齒有害。,bad (b 發 /b/ + a 發短母音 /æ/ + d 塞音 /d/),[bæd] 拜德,劣質、負面或有害之狀態。
+big,,,adj.,大的、巨大的,bigger|較大的;biggest|最大的,Taipei 101 is a very big skyscraper.,台北 101 是一座非常巨大的摩天大樓。,big (b 發 /b/ + i 發短母音 /ɪ/ + g 濁塞音 /ɡ/),[bɪɡ] 逼格,體積或規模龐大。
+small,,,adj.,小的,smaller|較小的;smallest|最小的,"Ants are small, but they work hard together.",螞蟻雖小，但牠們勤奮團結。,small (sm 子音群 + all 發長圓唇音 /ɔːl/),[smɔːl] 死摩爾,體積微小。
+tall,,,adj.,高的,taller|較高的;tallest|最高的,That basketball player is very tall.,那位籃球選手身材非常高大。,tall (t 發 /t/ + all 發長圓唇音 /ɔːl/),[tɔːl] 透爾,垂直高度顯著。
+short,,,adj.,矮的、短的,shorter|較短的;shorts|短褲,The monkey has a cute short tail.,那隻猴子有一條可愛的短尾巴。,short (sh 擦音 /ʃ/ + or 發捲舌長音 /ɔːr/ + t 塞音),[ʃɔːrt] 秀爾特,身長矮小或時間距離短暫。
+long,,,adj.,長的,longer|較長的;longest|最長的;length|長度,She wore a long dress to the concert.,她穿著長洋裝出席音樂會。,long (l 發 /l/ + o 發短母音 /ɔː/ + ng 鼻音 /ŋ/),[lɔːŋ] 浪,距離或時間綿長。
+happy,,,adj.,快樂的、幸福的,happier|更快樂的;happily|快樂地;happiness|幸福,Music always makes me feel happy.,音樂總是讓我感到很快樂。,hap/py (hap 短母音 /hæp/ + py 發短音 /pi/),[ˈhæpi] 海批,內心喜悅充實。
+sad,,,adj.,悲傷的,sadder|更悲傷的;sadly|悲傷地,The sad movie made her cry.,那部悲傷的電影讓她流淚了。,sad (s 發 /s/ + a 發短母音 /æ/ + d 塞音 /d/),[sæd] 塞德,難過哀傷之心情。
+angry,,,adj.,生氣的、憤怒的,angrily|生氣地;anger|憤怒(名詞),Dad got angry because I broke the window.,爸爸因為我打破窗戶而生氣了。,an/gry (an 短母音 /æŋ/ + gry 子音群 /ɡri/),[ˈæŋɡri] 昂格瑞,怒火中燒之情緒。
+tired,,,adj.,疲累的、厭倦的,tire|疲倦(動詞);tiring|令人疲倦的,I feel tired after running three kilometers.,跑了三公里後我感到很疲累。,tired (t 發 /t/ + ire 發雙母音 /aɪər/ + d 塞音),[ˈtaɪərd] 泰爾德,體力精力消耗殆盡。
+hungry,,,adj.,飢餓的,hunger|飢餓(名詞),I am hungry; let's go get some lunch.,我肚子餓了，我們去吃午餐吧。,hun/gry (hun 短母音 /hʌŋ/ + gry 子音群 /ɡri/),[ˈhʌŋɡri] 杭格瑞,胃中空虛急需食物。
+thirsty,,,adj.,口渴的,thirst|口渴(名詞),Drink cold water when you feel thirsty.,口渴時喝點冰開水。,thirs/ty (thirs 咬舌捲舌音 /θɜːrs/ + ty 發 /ti/),[ˈθɜːrsti] 色爾斯梯,咽喉乾涸急需水分。
+cute,,,adj.,可愛的,cuter|更可愛的,Look at that cute little puppy sleeping!,看那隻睡覺中的可愛小狗！,cute (c 發 /k/ + u_e 魔術e發長母音 /juː/ + te /t/),[kjuːt] 扣特,模樣討喜討人喜愛。
+pretty,,,adj./adv.,漂亮的、相當地,prettier|更漂亮的,The garden is full of pretty roses.,花園裡盛開著美麗漂亮的玫瑰花。,pret/ty (e 不規則發短母音 /ɪ/ + ty 發 /ti/),[ˈprɪti] 普瑞梯,形容女子容貌秀麗，副詞表「相當」。
+beautiful,,,adj.,美麗的,beauty|美(名詞);beautifully|美麗地,Sunsets by the sea are breathtakingly beautiful.,海邊的日落景致無比美麗。,beau/ti/ful (eau 發長音 /juː/ + ti /tɪ/ + ful /fəl/),[ˈbjuːtɪfl] 標踢佛,端莊大器之美麗。
+handsome,,,adj.,英俊的、帥氣的,handsomely|英俊地,The prince in the fairy tale is very handsome.,童話故事裡的王子非常英俊帥氣。,hand/some (d不發音，hand 短音 /hæn/ + some /səm/),[ˈhænsəm] 漢森,相貌堂堂之男士。
+nice,,,adj.,友善的、美好的,nicely|美好地,Our neighbors are very nice to us.,我們的鄰居對我們非常友善。,nice (n 發 /n/ + i_e 魔術e發長母音 /aɪ/ + ce 發 /s/),[naɪs] 奈斯,親切友善美好。
+kind,,,adj./n.,仁慈的、親切的、種類,kindness|仁慈(名詞),It is very kind of you to help the old lady.,你幫助那位老太太真是太好心了。,kind (k 發 /k/ + ind 發長母音詞綴 /aɪnd/),[kaɪnd] 肯德,善良慈悲，名詞為種類 (what kind of)。
+strict,,,adj.,嚴格的,strictly|嚴格地,"Mr. Wang is a strict teacher, but we learn a lot.",王老師是一位嚴格的老師，但我們學到很多。,strict (str 三合子音群 + 短母音 /ɪ/ + ct 塞音群 /kt/),[strɪkt] 死特瑞克特,治學一絲不苟嚴謹要求。
+young,,,adj.,年輕的,younger|較年輕的;youth|青春,Young trees need sunshine and plenty of water.,小樹苗需要陽光和充足的水分才能茁壯。,young (y 發 /j/ + ou 發短母音 /ʌ/ + ng 鼻音 /ŋ/),[jʌŋ] 樣,朝氣蓬勃青春年少。
+old,,,adj.,年老的、舊的,older|較年長的;oldest|最老的,This ancient temple is over two hundred years old.,這座古老的廟宇已有兩百多年的歷史了。,old (o 發長母音 /oʊ/ + ld 子音群 /ld/),[oʊld] 歐爾德,歲月積累年長或陳舊。
+new,,,adj.,新的,news|新聞/消息,I bought a new English dictionary yesterday.,我昨天買了一本新的英文字典。,new (n 發 /n/ + ew 發長母音 /uː/),[nuː] 怒,全新產出未曾使用。
+hot,,,adj.,炎熱的、辛辣的,hotter|更熱的;hottest|最熱的,Taiwan's summer is usually very hot and humid.,台灣的夏天通常非常炎熱潮濕。,hot (h 發 /h/ + o 發短母音 /ɑː/ + t 塞音 /t/),[hɑːt] 哈特,高溫難耐或口味辛辣。
+cold,,,adj./n.,寒冷的、感冒,colder|更冷的,Put on your warm jacket; it is cold outside.,穿上保暖外套，外面很冷。,cold (c 發 /k/ + o 發長母音 /oʊ/ + ld 子音群 /ld/),[koʊld] 扣爾德,低溫或身體著涼。
+warm,,,adj./v.,溫暖的、使溫暖,warmly|溫暖地;warmth|溫暖(名詞),Spring weather is comfortable and warm.,春天的氣候舒適溫暖。,warm (w 發 /w/ + ar 發捲舌長音 /ɔːr/ + m 鼻音),[wɔːrm] 握爾姆,微溫舒暢。
+cool,,,adj./v.,涼爽的、酷的、使冷靜,cool down|冷靜下來,Autumn evenings are pleasant and cool.,秋天的夜晚涼爽宜人。,cool (c 發 /k/ + oo 發長母音 /uː/ + l 舌側音),[kuːl] 哭爾,微涼舒爽或帥氣性格。
+easy,,,adj.,容易的、輕鬆的,easier|更容易的;easily|容易地,"Practice every day, and English will become easy.",每天練習，英文就會變得容易。,eas/y (ea 發長母音 /iː/ + s 濁音 /z/ + y 發 /i/),[ˈiːzi] 意日,不費吹灰之力。
+hard,,,adj./adv.,困難的、堅硬的、努力地,hardly|幾乎不,He works hard to prepare for the high school exam.,他努力用功準備高中會考。,hard (h 發 /h/ + ar 發捲舌長母音 /ɑːr/ + d 塞音),[hɑːrd] 哈爾德,難解、質地堅硬或下功夫努力。
+busy,,,adj.,忙碌的,busily|忙碌地;business|商業,Mom is always busy preparing dinner in the kitchen.,媽媽總是在廚房忙著準備晚餐。,bus/y (u 特殊發短母音 /ɪ/ + s 濁音 /z/ + y 發 /i/),[ˈbɪzi] 逼日,事務繁忙無暇休息。
+free,,,adj./v.,自由的、免費的、有空的,freedom|自由(名詞);freely|自由地,Are you free this Saturday afternoon?,你這週六下午有空嗎？,free (fr 子音群 + ee 發長母音 /iː/),[friː] 福瑞,無拘無束、免花錢或時間有空檔。
+rich,,,adj.,富有的、豐富的,richness|豐富,The land in the valley is rich and fertile.,山谷中的土地肥沃富饒。,rich (r 發 /r/ + i 發短母音 /ɪ/ + ch 塞擦音 /tʃ/),[rɪtʃ] 瑞七,財富充足或資源豐富。
+poor,,,adj.,貧窮的、可憐的、不佳的,poorly|貧乏地,The poor dog had no home in the cold rain.,那隻可憐的狗在冷雨中沒有家。,poor (p 發 /p/ + oor 發捲舌音 /pʊr/ 或 /pɔːr/),[pʊr] 鋪爾,經濟拮据或令人同情。
+bright,,,adj.,明亮的、聰穎的,brightly|明亮地,The bright stars sparkle in the clear night sky.,明亮的星星在清澈的夜空中閃爍。,bright (br 子音群 + igh 發長母音 /aɪ/ + t 塞音),[braɪt] 布賴特,光芒耀眼或天資聰穎。
+dark,,,adj./n.,黑暗的、深色的,darkness|黑暗(名詞),It gets dark very early in winter.,冬天很早就天黑了。,dark (d 發 /d/ + ar 發捲舌長母音 /ɑːr/ + k 塞音),[dɑːrk] 達爾克,缺乏光線或色調深沉。
+safe,,,adj./n.,安全的、保險箱,safety|安全(名詞);safely|安全地,Wear a helmet to keep yourself safe on a bicycle.,騎腳踏車時戴安全帽以確保自身安全。,safe (s 發 /s/ + a_e 魔術e發長母音 /eɪ/ + fe 發 /f/),[seɪf] 賽夫,遠離危險平安無事。
+dangerous,,,adj.,危險的,danger|危險(名詞);dangerously|危險地,It is dangerous to play near the busy road.,在繁忙的馬路旁玩耍是很危險的。,dan/ger/ous (dan 短母音 /eɪn/ + ger /dʒər/ + ous /əs/),[ˈdeɪndʒərəs] 得因哲熱斯,隱藏危害容易受傷。
+fine,,,adj./n./v.,美好的、精細的、罰款,finely|精細地,The weather is fine; let's go for a picnic.,天氣很好，我們去野餐吧。,fine (f 發 /f/ + i_e 魔術e發長母音 /aɪ/ + ne 鼻音),[faɪn] 法恩,安好晴朗或狀態甚佳。
+great,,,adj.,偉大的、極佳的,greatly|非常/偉大地;greatness|偉大,You did a great job on your English project!,你在英語專案上做得非常棒！,great (gr 子音群 + ea 特殊發長母音 /eɪ/ + t 塞音),[ɡreɪt] 格瑞特,出色傑出令人讚賞。
+fast,,,adj./adv.,快速的、迅速地,fasten|繫緊,Cheetahs can run very fast.,獵豹可以跑得非常迅速。,fast (f 發 /f/ + a 發短母音 /æ/ + st 子音群 /st/),[fæst] 法斯特,高速度行進。
+slow,,,adj./adv.,緩慢的、慢下來,slowly|緩慢地,Turtles walk with slow and steady steps.,烏龜以緩慢而穩健的步伐前行。,slow (sl 子音群 + ow 發長母音 /oʊ/),[sloʊ] 死漏,節奏緩步不急迫。
+heavy,,,adj.,沉重的、大量的,heavily|沉重地/猛烈地,This suitcase is too heavy for me to carry.,這個行李箱太重了我搬不動。,heav/y (ea 不規則發短母音 /ɛ/ + vy 發 /vi/),[ˈhevi] 海味,重量不輕或雨勢極大 (heavy rain)。
+light,,,adj./n./v.,輕便的、光亮的、電燈、點燃,lightly|輕輕地;lightning|閃電,Feathers are as light as air.,羽毛輕如空氣。,light (l 發 /l/ + igh 發長母音 /aɪ/ + t 塞音 /t/),[laɪt] 賴特,重量輕盈或光線明亮。
+dirty,,,adj.,骯髒的,dirt|泥土/髒污,Take off your dirty shoes at the door.,請在門口脫下你骯髒的鞋子。,dir/ty (dir 捲舌母音 /dɜːr/ + ty 發 /ti/),[ˈdɜːrti] 德爾梯,沾染泥巴污垢。
+sweet,,,adj./n.,香甜的、糖果,sweetly|甜美地;sweetness|甜味,This ripe watermelon tastes so sweet.,這顆成熟的西瓜吃起來真香甜。,sweet (sw 子音群 + ee 發長母音 /iː/ + t 塞音),[swiːt] 死威特,滋味甘甜或個性甜美。
+sour,,,adj.,酸的,sourness|酸味,Lemons taste too sour to eat directly.,檸檬吃起來太酸了無法直接食用。,sour (s 發 /s/ + our 發雙母音 /aʊər/),[ˈsaʊər] 騷爾,刺激味蕾之酸味。
+quiet,,,adj.,安靜的,quietly|安靜地,Be quiet in the study room.,在自修室裡請保持安靜。,qui/et (qu 發 /kw/ + i 發長音 /aɪ/ + et 發 /ət/),[ˈkwaɪət] 闊愛特,毫無喧嘩輕聲細語。
+noisy,,,adj.,喧鬧的、吵雜的,noise|噪音(名詞);noisily|吵鬧地,The street market is very crowded and noisy.,街頭市集非常擁擠且吵鬧。,nois/y (oi 發雙母音 /ɔɪ/ + s 濁音 /z/ + y 發 /i/),[ˈnɔɪzi] 漏衣日,人聲鼎沸聲響巨大。
+in,,,prep./adv.,在...裡面,inside|在內部,Put the pencils in your pencil box.,把鉛筆放進你的鉛筆盒裡。,in (i 發短母音 /ɪ/ + n 齒齦鼻音 /n/),[ɪn] 印,空間內部或月份年份時間。
+on,,,prep./adv.,在...上面,onto|到...上面,The English textbook is on the desk.,英文課本在書桌上面。,on (o 發短母音 /ɑː/ 或 /ɒ/ + n 鼻音 /n/),[ɑːn] 昂,接觸物體表面或特定某天 (on Monday)。
+at,,,prep.,在...處(精確點),無,Let's meet at the school entrance at eight.,我們八點在學校門口碰面吧。,at (a 發短母音 /æ/ + t 無聲塞音 /t/),[æt] 挨特,特定精準地點或具體時間時刻 (at 8:00)。
+under,,,prep.,在...下方,underground|地下的,The sleeping cat is under the wooden table.,那隻熟睡的貓在木桌底下。,un/der (un 短母音 /ʌn/ + der 捲舌音 /dər/),[ˈʌndər] 昂德,物體正下方遮蔽處。
+behind,,,prep./adv.,在...後面,無,The boy hid behind the big door.,那個男孩躲在扇大門後面。,be/hind (be 弱讀 /bɪ/ + hind 長母音詞綴 /haɪnd/),[bɪˈhaɪnd] 比漢德,空間位置的後方。
+between,,,prep.,在...之間(兩者),無,The bank is between the post office and the bookstore.,銀行位於郵局與書店之間。,be/tween (be 弱讀 /bɪ/ + tween 長母音 /twiːn/),[bɪˈtwiːn] 比特溫,雙方事物夾在當中。
+for,,,prep.,為了、給予、歷時,無,I bought this lovely birthday gift for you.,我為你買了這份可愛的生日禮物。,for (f 發 /f/ + or 發捲舌長母音 /ɔːr/),[fɔːr] 佛爾,目的對象或時間長度 (for two hours)。
+with,,,prep.,和...一起、具有、用,without|沒有/無,I walked to the night market with my friends.,我和朋友們一起走路去夜市。,with (w 發 /w/ + i 短母音 /ɪ/ + th 咬舌濁音 /ð/),[wɪð] 威樂,攜手陪伴或使用工具。
+from,,,prep.,來自、從...,無,Where do you come from?,你來自哪裡？,from (fr 子音群 + o 發短母音 /ɑː/ + m 鼻音),[frʌm] 福浪,出發起點或來源出處。
+to,,,prep.,前往、給予、到...,towards|朝向,We walk to school together every morning.,我們每天早晨一起走路去學校。,to (t 發 /t/ + o 發長母音 /uː/),[tuː] 兔,目標終點或動作方向。
+about,,,prep./adv.,關於、大約,無,This movie is about a brave explorer.,這部電影是關於一位勇敢的探險家。,a/bout (a 弱讀 Schwa /ə/ + bout 雙母音 /baʊt/),[əˈbaʊt] 呃豹特,圍繞特定主題或估計大概數量。
+up,,,adv./prep.,向上、起來,upstairs|在樓上,Stand up and stretch your arms.,站起來伸展你的手臂。,up (u 發短母音 /ʌ/ + p 雙唇塞音 /p/),[ʌp] 阿普,往上方提升移動。
+down,,,adv./prep.,向下,downstairs|在樓下,Sit down and listen to the teacher.,坐下來聽老師講解。,down (d 發 /d/ + ow 發雙母音 /aʊ/ + n 鼻音),[daʊn] 當恩,朝下方落座移動。
+near,,,prep./adj./adv.,在...附近、接近,nearby|在附近的,My home is very near the junior high school.,我家離國中非常近。,near (n 發 /n/ + ear 發捲舌雙母音 /ɪər/),[nɪr] 逆爾,距離相距甚微。
+far,,,adj./adv.,遙遠的,farther/further|更遠的,Is your house far from here?,你家離這裡很遠嗎？,far (f 發 /f/ + ar 發捲舌長母音 /ɑːr/),[fɑːr] 法爾,空間漫長相隔。
+and,,,conj.,和、而且,無,She likes reading books and listening to classical music.,她喜歡看書和聽古典音樂。,and (a 發短母音 /æ/ + nd 子音群 /nd/),[ænd] 按德,平行對等連接詞。
+but,,,conj.,但是,無,"He was tired, but he finished his homework.",他很累，但他還是完成了功課。,but (b 發 /b/ + u 發短母音 /ʌ/ + t 塞音 /t/),[bʌt] 罷特,語意轉折對比連接詞。
+or,,,conj.,或者,either...or|或者...或者...,Do you want tea or fresh juice?,你想要喝茶還是新鮮果汁？,or (or 字母組合發捲舌長母音 /ɔːr/),[ɔːr] 奧爾,提供兩者以上之選擇。
+so,,,conj./adv.,所以、那麼,so...that|如此...以至於...,"It started to rain, so we took umbrellas.",開始下雨了，所以我們帶了雨傘。,so (s 發 /s/ + o 開音節發長母音 /oʊ/),[soʊ] 搜,表示因果推論之結果。
+because,,,conj.,因為,cause|原因,I like English because it is very useful.,我喜歡英文是因為它非常實用。,be/cause (be 弱讀 /bɪ/ + cause 長圓唇音 /kɔːz/),[bɪˈkɔːz] 比扣茲,說明事件原由的核心連接詞。
+yes,,,adv./n.,是的,yeah|口語對啊,"Yes, I am ready to start the lesson.",是的，我準備好開始上課了。,yes (y 半母音 /j/ + e 短母音 /ɛ/ + s 擦音 /s/),[jes] 耶斯,肯定回覆。
+no,,,adv./adj.,不、沒有,not|不,"No, I don't have any classes on Sunday.",沒有，我星期天沒有任何課程。,no (n 發 /n/ + o 開音節發長母音 /oʊ/),[noʊ] 漏,否定回覆或數量歸零。
+not,,,adv.,不、非,cannot|不能,She is not at home right now.,她現在不在家。,not (n 發 /n/ + o 發短母音 /ɑː/ + t 塞音 /t/),[nɑːt] 辣特,否定副詞，與動詞形成否定句。
+very,,,adv.,非常,無,This English story is very interesting.,這個英文故事非常有趣。,ver/y (ver 短母音 /vɛr/ + y 字尾發短音 /i/),[ˈveri] 威瑞,修飾形容詞或副詞加強程度。
+too,,,adv.,也、太過於,無,The hot soup is too hot to drink.,這碗熱湯太燙了無法立刻喝下。,too (t 發 /t/ + oo 發長母音 /uː/),[tuː] 兔,句尾表「也」，形容詞前表「太過」。
+also,,,adv.,也,無,"He likes basketball, and he also plays tennis.",他喜歡籃球，而且他也打網球。,al/so (al 長母音 /ɔːl/ + so 長母音 /soʊ/),[ˈɔːlsoʊ] 奧爾搜,放置句中動詞前後表達並列「也」。
+here,,,adv.,這裡,hear|聽見(同音異字),Put your school bag right here.,把你的書包放在這裡吧。,here (h 發 /h/ + ere 發捲舌雙母音 /ɪər/),[hɪr] 希爾,接近說話者此處。
+there,,,adv.,那裡,their|他們的(同音異字),Look at the colorful flowers over there.,看那邊那些繽紛的花朵。,there (th 咬舌濁音 /ð/ + ere 捲舌雙母音 /eər/),[ðer] 勒爾,遠離說話者彼處。
+now,,,adv.,現在,nowadays|現今,Let us begin our English study right now.,讓我們現在立刻開始英語學習吧。,now (n 發 /n/ + ow 發雙母音 /aʊ/),[naʊ] 鬧,當前此刻當下。
+then,,,adv.,然後、那時,無,"We ate dinner, and then we watched a movie.",我們吃了晚餐，然後看了一部電影。,then (th 咬舌濁音 /ð/ + e 短母音 /ɛ/ + n 鼻音),[ðen] 練,時間順序推進接續。
+often,,,adv.,常常、時常,無,I often go to the public library on weekends.,我週末常常去公共圖書館。,of/ten (t不發音，of 短母音 /ɔːf/ + ten 弱讀 /ən/),[ˈɔːfn] 奧芬,高頻率生活習慣。
+always,,,adv.,總是,無,He always says thank you to others politely.,他總是很有禮貌地向他人道謝。,al/ways (al 長母音 /ɔːl/ + ways 長母音 /weɪz/),[ˈɔːlweɪz] 奧爾威茲,百分之百始終如一之頻率。
+sometimes,,,adv.,有時,some time|一段時間,We sometimes ride bicycles in the park.,我們有時會在公園裡騎腳踏車。,some/times (some 短母音 /sʌm/ + times 長母音 /taɪmz/),[ˈsʌmtaɪmz] 桑泰姆茲,偶爾發生之頻率副詞。
+never,,,adv.,從不,無,I never tell lies to my parents.,我從不對父母說謊。,nev/er (nev 短母音 /nɛv/ + er 捲舌音 /ər/),[ˈnevər] 內爾,零頻率絕對否定。
+really,,,adv.,真正地、實在,real|真實的,I really love learning new English words.,我真的很喜歡學習新的英文單字。,re/al/ly (re 雙母音 /riː/ + al /ə/ + ly /li/),[ˈriːəli] 瑞爾里,加強真實確鑿感。
+well,,,adv./adj./n.,好地、健康的、水井,good|好的,She plays the piano very well.,她鋼琴彈得非常好。,well (w 發 /w/ + e 發短母音 /ɛ/ + ll 舌側音 /l/),[wel] 威爾,修飾動詞的好表現，亦可指身體健康。
+home,,,n./adv.,家、在家,homework|作業;homesick|想家的,"East or west, home is best.",金窩銀窩，不如自己的狗窩（家最溫暖）。,home (h 發 /h/ + o_e 魔術e發長母音 /oʊ/ + m 鼻音),[hoʊm] 厚母,溫馨的心靈歸宿。
+house,,,n.,房屋,housing|住宅,They live in a beautiful house with a green garden.,他們住在有一座綠色花園的美麗房子裡。,house (h 發 /h/ + ou 發雙母音 /aʊ/ + se 發 /s/),[haʊs] 號斯,實體建築之民居。
+room,,,n.,房間、空間,roommate|室友,Keep your bedroom tidy and clean.,保持你的臥房整潔乾淨。,room (r 發 /r/ + oo 發長母音 /uː/ + m 鼻音),[ruːm] 路母,建築內部隔間或抽象容納空間。
+door,,,n.,門,indoor|室內的;outdoor|戶外的,Please knock on the door before entering.,進門前請先敲門。,door (d 發 /d/ + oor 發捲舌長母音 /ɔːr/),[dɔːr] 到爾,出入通行的通道出入口。
+window,,,n.,窗戶,windowsill|窗台,Look out the window to enjoy the mountain view.,望向窗外欣賞壯麗的山景。,win/dow (win 短母音 /wɪn/ + dow 長母音 /doʊ/),[ˈwɪndoʊ] 溫逗,採光通風之窗面。
+table,,,n.,桌子、餐桌,tablecloth|桌布,The family sat around the dinner table.,一家人圍坐在餐桌旁。,ta/ble (ta 開音節長音 /teɪ/ + ble 舌側音 /bl/),[ˈteɪbl] 特波,平整放置物品與用餐之桌几。
+bed,,,n.,床舖,bedroom|臥房,Make your bed right after you wake up.,起床後請立刻把床鋪整理好。,bed (b 發 /b/ + e 發短母音 /ɛ/ + d 塞音 /d/),[bed] 拜德,睡覺安歇之寢具。
+park,,,n./v.,公園、停車,parking lot|停車場,Kids are running and laughing happily in the park.,孩子們在公園裡歡快奔跑笑鬧。,park (p 發 /p/ + ar 發捲舌長音 /ɑːrk/ + k 塞音),[pɑːrk] 怕爾克,公共綠化休閒場域，動詞為停車。
+zoo,,,n.,動物園,zoology|動物學,We saw cute giant pandas at the zoo.,我們在動物園看見了可愛的大貓熊。,zoo (z 發濁擦音 /z/ + oo 發長母音 /uː/),[zuː] 日屋,展示各國野生動物之場所。
+shop,,,n./v.,商店、購物,shopping|購物;shopper|購物者,There is a stationery shop near our school.,我們學校附近有一家文具店。,shop (sh 發擦音 /ʃ/ + o 發短母音 /ɑː/ + p 塞音),[ʃɑːp] 下普,商業買賣門市，動詞為採購逛街。
+store,,,n./v.,商店、儲存,bookstore|書店,The convenience store is open twenty-four hours.,這家便利商店全天二十四小時營業。,store (st 子音群 + ore 發捲舌長母音 /ɔːr/),[stɔːr] 死透爾,店鋪商家，動詞為存儲備用。
+hospital,,,n.,醫院,hospitality|熱情好客,Doctors and nurses work hard in the hospital.,醫生和護理師在醫院裡辛勤工作。,hos/pi/tal (hos 短母音 /hɑːs/ + pi /pɪ/ + tal /tl/),[ˈhɑːspɪtl] 哈斯批頭,醫療治病之機構。
+bank,,,n.,銀行、河岸,banker|銀行家,People deposit their money safely in the bank.,人們把錢安全地存入銀行。,bank (b 發 /b/ + a 發短母音 /æ/ + nk 鼻音組 /ŋk/),[bæŋk] 班克,金融存款機構，亦可指江河兩岸。
+station,,,n.,車站、駐所,train station|火車站;police station|警察局,The train arrived at Taipei station on time.,火車準時抵達台北車站。,sta/tion (sta 長音 /steɪ/ + tion 弱讀擦音 /ʃən/),[ˈsteɪʃn] 死帖宣,各類交通或公權力據點樞紐。
+bus,,,n.,公車、巴士,bus stop|公車站,I take the school bus every morning.,我每天早晨搭乘校車。,bus (b 發 /b/ + u 發短母音 /ʌ/ + s 擦音 /s/),[bʌs] 爸斯,大眾集體客運運輸車輛。
+car,,,n.,汽車,carpool|共乘,Dad drives his car carefully on rainy days.,爸爸在雨天開車十分謹慎小心。,car (c 發 /k/ + ar 發捲舌長母音 /ɑːr/),[kɑːr] 卡爾,自用小客車。
+train,,,n./v.,火車、訓練,trainer|訓練師;training|培訓,The high-speed train runs very fast.,台灣高鐵火車行駛得非常飛快。,train (tr 子音群 + ai 發長母音 /eɪ/ + n 鼻音),[treɪn] 揣恩,軌道交通列車，動詞為鍛鍊培訓。
+plane,,,n.,飛機,airplane|飛機,The plane flew high above the white clouds.,飛機高高飛行在白雲之上。,plane (pl 子音群 + a_e 魔術e發長母音 /eɪ/ + n 鼻音),[pleɪn] 普連,空中民航航行器。
+ship,,,n./v.,大船、運送,shipping|貨運,A giant cargo ship entered the harbor.,一艘大型貨輪駛入了港口。,ship (sh 發擦音 /ʃ/ + i 發短母音 /ɪ/ + p 塞音),[ʃɪp] 許普,航行大洋的巨型輪船。
+boat,,,n.,小船、小舟,boating|划船,We rowed a small wooden boat across the peaceful lake.,我們划著一艘小木船穿過寧靜的湖面。,boat (b 發 /b/ + oa 字母組合發長母音 /oʊ/ + t 塞音),[boʊt] 波特,小型水上載具。
+bicycle,,,n.,腳踏車,bike|單車(口語),Riding a bicycle is great exercise and eco-friendly.,騎腳踏車是極佳且環保的運動。,bi/cy/cle (bi 長音 /baɪ/ + cy 短音 /sɪ/ + cle /kl/),[ˈbaɪsɪkl] 拜西口,bi- (二) + cycle (輪圈)，雙輪單車。
+bike,,,n./v.,單車、騎單車,biker|騎士,I bike to the convenience store near my house.,我騎單車去家附近的便利商店。,bike (b 發 /b/ + i_e 魔術e發長母音 /aɪ/ + k 塞音),[baɪk] 拜克,bicycle 之口語親切簡稱。
+road,,,n.,道路、馬路,railroad|鐵路,Look both ways before crossing the road.,過馬路前請先向兩側張望確認安全。,road (r 發 /r/ + oa 字母組合發長母音 /oʊ/ + d 塞音),[roʊd] 肉德,通達四方的平整車道。
+street,,,n.,街道,street market|街頭市集,The street is filled with bustling shops and cafes.,這條街上開滿了熱鬧的商店與咖啡館。,street (str 三合子音群 + ee 發長母音 /iː/ + t 塞音),[striːt] 死特力特,城鎮兩旁林立商鋪的街道。
+city,,,n.,城市,citizen|市民,Taipei is a bustling and friendly city.,台北是一座熱鬧繁華且友善的城市。,cit/y (c 軟c發 /s/ + it 短母音 /ɪt/ + y 發短音 /i/),[ˈsɪti] 西梯,人口稠密之都會區。
+town,,,n.,城鎮,downtown|市中心,He grew up in a peaceful seaside town.,他在一個寧靜的海濱小鎮長大。,town (t 發 /t/ + ow 發雙母音 /aʊ/ + n 鼻音 /n/),[taʊn] 當恩,規模介於鄉村與大都市間之市鎮。
+country,,,n.,國家、鄉村,countryside|農村,Taiwan is a warm and beautiful country.,台灣是一個溫暖美麗的國度。,coun/try (ou 不規則短母音 /ʌ/ + try 子音群 /tri/),[ˈkʌntri] 卡恩翠,主權國家，亦可代表純樸鄉村。
+weather,,,n.,天氣,weather forecast|氣象預報,What is the weather like today?,今天的天氣狀況如何？,weath/er (ea 不規則短母音 /wɛ/ + ther 咬舌濁音 /ðər/),[ˈweðər] 威樂,大氣陰晴冷暖之即時變化。
+sun,,,n.,太陽,sunny|晴朗的;sunshine|陽光,The sun rises in the east every morning.,太陽每天早晨從東方升起。,sun (s 發 /s/ + u 發短母音 /ʌ/ + n 鼻音 /n/),[sʌn] 桑,照亮地球賦予生命的恆星。
+moon,,,n.,月亮,moonlight|月光;moon cake|月餅,The full moon shines brightly in the dark sky.,滿月在漆黑的夜空中皎潔閃耀。,moon (m 發 /m/ + oo 發長母音 /uː/ + n 鼻音),[muːn] 牧恩,地球美麗的天然衛星。
+star,,,n.,星星、明星,starry|繁星密布的;movie star|電影明星,Countless stars sparkle across the galaxy.,數不盡的繁星在銀河中熠熠生輝。,star (st 子音群 + ar 發捲舌長母音 /ɑːr/),[stɑːr] 死大爾,夜空繁星或傑出之公眾明星。
+sky,,,n.,天空,skyscraper|摩天大樓,Clear blue sky brings a happy mood.,湛藍晴朗的天空帶來愉悅的心情。,sky (sk 子音群 + y 字尾發長母音 /aɪ/),[skaɪ] 死蓋,頭頂上方無垠的穹蒼。
+cloud,,,n.,雲朵,cloudy|多雲陰天的,White clouds drift across the blue sky.,朵朵白雲在藍天中緩緩飄過。,cloud (cl 子音群 + ou 發雙母音 /aʊ/ + d 塞音),[klaʊd] 克浪德,水氣凝結而成之浮雲。
+rain,,,n./v.,雨水、下雨,rainy|下雨的;raincoat|雨衣,Take an umbrella because it may rain soon.,帶把傘吧，因為等一下可能會下雨。,rain (r 發 /r/ + ai 發長母音 /eɪ/ + n 鼻音),[reɪn] 瑞恩,從天而降之雨露甘霖。
+snow,,,n./v.,雪、下雪,snowy|下雪的;snowman|雪人,Children love to build a snowman in the snow.,孩子們喜歡在雪地裡堆雪人。,snow (sn 子音群 + ow 發長母音 /oʊ/),[snoʊ] 死漏,低溫結晶而下之白色雪花。
+wind,,,n.,風,windy|多風起風的,A gentle autumn wind blows across the fields.,一陣溫和的秋風拂過廣闊田野。,wind (w 發 /w/ + i 發短母音 /ɪ/ + nd 子音群 /nd/),[wɪnd] 溫德,空氣流動形成之微風大風。
+tree,,,n.,樹木,woods|樹林,Birds build their cozy nests high in the tree.,鳥兒在高高的樹頂上築起了溫暖的小窩。,tree (tr 子音群 + ee 發長母音 /iː/),[triː] 翠,高聳木本植物。
+flower,,,n.,花朵,flower shop|花店,Colorful spring flowers bloom everywhere.,春天的繽紛花朵處處盛開綻放。,flow/er (fl 子音群 + ow 發雙母音 /aʊ/ + er 捲舌音),[ˈflaʊər] 福牢爾,散發芬芳之艷麗植物。
+grass,,,n.,青草,grasshopper|蚱蜢,Keep off the grass to protect the lawn.,請勿踐踏草坪以愛護青草。,grass (gr 子音群 + a 短母音 /æ/ + ss 擦音 /s/),[ɡræs] 格萊斯,覆蓋大地之綠茵草皮。
+sea,,,n.,海洋、大海,seafood|海鮮,Whales and dolphins swim gracefully in the sea.,鯨魚和海豚在蔚藍大海中優雅暢游。,sea (s 發 /s/ + ea 發長母音 /iː/),[siː] 西,浩瀚遼闊的大海。
+river,,,n.,河流,riverside|河畔,Boats float gently along the wide river.,小舟沿著寬廣的河流輕輕漂流。,riv/er (riv 短母音 /rɪv/ + er 捲舌音 /ər/),[ˈrɪvər] 瑞佛,自高山奔向大海之地表水流。
+lake,,,n.,湖泊,lakeside|湖畔,Sun Moon Lake is a famous scenic spot in Taiwan.,日月潭是台灣著名的天然湖泊景點。,lake (l 發 /l/ + a_e 魔術e發長母音 /eɪ/ + k 塞音),[leɪk] 雷克,群山環抱之平靜水域。
+mountain,,,n.,山巒,mountain-climbing|登山,Taiwan is home to many majestic high mountains.,台灣擁有許多壯麗高聳的崇山峻嶺。,moun/tain (moun 雙母音 /maʊn/ + tain 弱讀 /tən/),[ˈmaʊntn] 芒騰,拔地而起之高山。
+hill,,,n.,小山、丘陵,hilly|多丘陵的,We walked up the grassy hill to see the sunrise.,我們走上青草覆蓋的丘陵去觀賞日出。,hill (h 發 /h/ + i 發短母音 /ɪ/ + ll 舌側音 /l/),[hɪl] 希爾,地勢較山巒平緩之小山丘。
+game,,,n.,遊戲、比賽,video game|電動遊戲,Playing board games with family is lots of fun.,與家人一起玩桌遊充滿了無限樂趣。,game (g 發 /ɡ/ + a_e 魔術e發長母音 /eɪ/ + m 鼻音),[ɡeɪm] 給衣姆,遵循規則之休閒競賽或娛樂。
+sport,,,n.,運動,sportsman|運動員,Swimming is my favorite summer sport.,游泳是我夏天最喜愛的體育運動。,sport (sp 子音群 + or 發捲舌長音 /ɔːr/ + t 塞音),[spɔːrt] 死波爾特,鍛鍊體能之各類球類田徑賽事。
+music,,,n.,音樂,musician|音樂家;musical|音樂劇,Listening to cheerful music relaxes my mind.,聆聽輕快悅耳的音樂能讓身心放鬆。,mu/sic (u 開音節發長音 /juː/ + sic 發 /zɪk/),[ˈmjuːzɪk] 謬日克,音符旋律交織之藝術。
+song,,,n.,歌曲,singer|歌手,We sang a joyful birthday song for our teacher.,我們為老師合唱了一首歡樂的生日歌曲。,song (s 發 /s/ + o 發短母音 /ɔː/ + ng 鼻音 /ŋ/),[sɔːŋ] 喪,配有歌詞由人聲演唱之曲調。
+picture,,,n.,圖片、照片、繪畫,picture book|繪本,Draw a colorful picture of your dream house.,畫一張展現你夢想住宅的繽紛圖畫。,pic/ture (pic 短母音 /pɪk/ + ture 發 /tʃər/),[ˈpɪktʃər] 批克車,視覺呈現之繪圖或攝影圖像。
+movie,,,n.,電影,movie star|電影明星;movie theater|電影院,Let us watch an exciting superhero movie tonight.,我們今晚來看一部刺激的超級英雄電影吧。,mov/ie (o 特殊發長母音 /uː/ + vie 發短母音 /vi/),[ˈmuːvi] 木味,大銀幕放映之影片。
+party,,,n.,派對、聚會,birthday party|生日派對,We held a surprise welcome party for the new student.,我們為轉學生舉辦了一場驚喜迎新派對。,par/ty (par 捲舌長音 /pɑːr/ + ty 發短音 /ti/),[ˈpɑːrti] 怕爾梯,親友聚會慶祝同樂。
+gift,,,n.,禮物、天賦,gifted|有天賦的,This handmade card is the most precious gift.,這張親手製作的卡片是最珍貴的禮物。,gift (g 發 /ɡ/ + i 短母音 /ɪ/ + ft 子音群 /ft/),[ɡɪft] 貴夫特,饋贈親友之禮物，或上天恩賜之才能。
+toy,,,n.,玩具,toy store|玩具店,The little boy shared his toy train with his friend.,小男孩大方地和朋友分享他的玩具小火車。,toy (t 發 /t/ + oy 發雙母音 /ɔɪ/),[tɔɪ] 透衣,供孩童遊玩之器物。
+doll,,,n.,玩偶、洋娃娃,dollhouse|娃娃屋,She hugs her soft teddy bear doll when sleeping.,她睡覺時緊緊抱著柔軟的泰迪熊玩偶。,doll (d 發 /d/ + o 發短母音 /ɑː/ + ll 舌側音 /l/),[dɑːl] 到爾,人形或動物之布偶玩偶。
+ball,,,n.,球體、舞會,baseball|棒球;basketball|籃球,Pass the red ball to your teammate quickly.,趕緊把紅色的球傳給你的同隊隊友。,ball (b 發 /b/ + all 發長圓唇音 /ɔːl/),[bɔːl] 波爾,球類運動之圓球。
+clothes,,,n.,衣服(恆複數),clothing|衣服(總稱),Fold your clean clothes neatly after washing.,洗滌完畢後請把乾淨的衣服摺疊整齊。,clothes (cl 子音群 + o_e 長母音 /oʊ/ + thes 咬舌 /ðz/),[kloʊðz] 克漏茲,恆為複數形，指身上所穿著衣物。
+shirt,,,n.,襯衫,T-shirt|短袖T恤,He wears a neat white shirt to school today.,他今天穿著一件筆挺的白襯衫上學。,shirt (sh 擦音 /ʃ/ + ir 捲舌母音 /ɜːr/ + t 塞音),[ʃɜːrt] 秀爾特,有領有鈕扣之正式上衣。
+pants,,,n.,長褲(恆複數),trousers|長褲,These blue denim pants are very comfortable.,這件藍色牛仔長褲穿起來非常舒適。,pants (p 發 /p/ + a 短母音 /æ/ + nts 子音群 /nts/),[pænts] 盼特斯,下半身穿著之長褲（兩條褲管用複數）。
+dress,,,n./v.,洋裝、穿著打扮,dressing|打扮/沙拉醬,She wore an elegant pink dress to the party.,她穿著一襲優雅的粉紅洋裝出席派對。,dress (dr 子音群 + e 短母音 /ɛ/ + ss 擦音 /s/),[dres] 追斯,連身上衣與裙子之一體洋裝。
+skirt,,,n.,裙子,miniskirt|迷你裙,The school uniform skirt is dark navy blue.,學校制服裙子是深沉的海軍藍色。,skirt (sk 子音群 + ir 捲舌母音 /ɜːr/ + t 塞音),[skɜːrt] 死克爾特,腰部以下單獨穿著之裙裝。
+coat,,,n.,大衣、外套,raincoat|雨衣,Wear a thick coat because it is freezing cold outside.,穿上一件厚大衣，因為外面寒風刺骨。,coat (c 發 /k/ + oa 字母組合發長母音 /oʊ/ + t 塞音),[koʊt] 扣特,防風禦寒之長版或厚版外衣。
+jacket,,,n.,夾克、短外套,life jacket|救生衣,A light waterproof jacket is handy on rainy days.,一件輕便的防水夾克在雨天非常實用便利。,jack/et (jack 短母音 /dʒæk/ + et 弱讀 /ɪt/),[ˈdʒækɪt] 傑克特,輕便短版拉鍊外衣。
+shoes,,,n.,鞋子(常複數),shoelace|鞋帶,Tie your shoelaces tightly before running.,跑步前請先把你的鞋帶綁牢繫緊。,shoes (sh 發擦音 /ʃ/ + oe 特殊發長母音 /uː/ + s 濁音 /z/),[ʃuːz] 許茲,保護雙足之鞋履（常用複數）。
+socks,,,n.,襪子(常複數),stockings|長筒襪,Warm cotton socks keep your feet cozy in winter.,溫暖的純棉襪子能讓雙腳在冬天保持暖和。,socks (s 發 /s/ + o 發短母音 /ɑː/ + cks 複合音 /ks/),[sɑːks] 薩克斯,穿在鞋內之棉襪（常成雙複數使用）。
+hat,,,n.,有邊帽,cap|便帽/鴨舌帽,A wide straw hat protects your face from sunburn.,寬邊草帽能保護你的臉部免於曬傷。,hat (h 發 /h/ + a 發短母音 /æ/ + t 塞音 /t/),[hæt] 海特,帶有帽沿遮陽之帽子。
+cap,,,n.,鴨舌帽、無邊便帽,bottle cap|瓶蓋,He wears a baseball cap backward.,他把棒球鴨舌帽反著戴，看起來很帥氣。,cap (c 發 /k/ + a 發短母音 /æ/ + p 塞音 /p/),[kæp] 開普,前面有帽舌遮陽之便帽。

@@ -1,0 +1,388 @@
+word,audio_url,image_url,pos,zh,forms,example_en,example_zh,phonics,fake_pron,mnemonic
+afraid,,,adj.,害怕的、畏懼的,fear|恐懼,Don't be afraid of making mistakes when speaking English.,開口說英文時不要害怕犯錯。,a/fraid (a- 非重音弱讀 Schwa /ə/ + ai 發長母音 /eɪ/),[əfreɪd] 厄夫瑞德,面對未知威脅感到戒備與恐懼。
+bored,,,adj.,感到無聊的,boring|令人無聊的;bore|使厭煩,He felt bored during the long speech.,他在漫長的演講中感到很無聊。,bored (or 發捲舌長母音 /ɔːr/),[bɔːrd] 波爾德,-ed 字尾形容人內心的無聊感受。
+boring,,,adj.,令人無聊的,bored|感到無聊的,The movie was so boring that I fell asleep.,這部電影太無聊了，我都睡著了。,bor/ing (ng 發後鼻音 /ŋ/ + or 發捲舌長母音 /ɔːr/),[bɔːrɪŋ] 波瑞恩,-ing 字尾形容事物本身的無聊特質。
+brave,,,adj.,勇敢的,bravely|勇敢地;bravery|勇氣,The brave firefighter saved the little girl from the fire.,那位勇敢的消防員從大火中救出了小女孩。,brave (魔術 e 讓母音發長母音 /eɪ/),[breɪv] 布瑞芙,面對危險或困難毫不退縮的勇氣。
+careful,,,adj.,小心的、仔細的,carefully|小心地;careless|粗心的,Be careful when you walk on the wet floor.,走在濕滑的地板上時要小心。,care/ful (-ful 形容詞字尾弱讀 /fəl/ + ar 發捲舌長母音 /ɑːr/),[kɛrfəl] 肯爾佛爾,care + -ful，充滿留心與謹慎。
+careless,,,adj.,粗心的、大意的,carelessly|粗心地;careful|細心的,It was careless of him to leave his wallet on the bus.,他把皮夾忘在公車上真是太粗心了。,care/less (-less 否定字尾弱讀 /ləs/ + ar 發捲舌長母音 /ɑːr/),[kɛrləs] 肯爾勒斯,care + -less，缺乏注意容易出錯。
+certain,,,adj.,確定的、肯定的,certainly|必定地,I am certain that our team will win the game.,我很確定我們隊會贏得這場比賽。,cer/tain (er 發捲舌音 /ɜːr/),[sɜːrtən] 瑟特恩,心中有十足把握、毫無疑慮。
+comfortable,,,adj.,舒適的、自在的,comfortably|舒適地;comfort|安慰,This armchair is very soft and comfortable.,這張扶手椅非常柔軟且舒適。,com/fort/a/ble (-able/-ible 字尾發 /əbl/ + or 發捲舌長母音 /ɔːr/),[kəmfɜːrtəbəl] 克姆佛特伯爾,能給予人身心放鬆感。
+confident,,,adj.,有自信的,confidently|自信地;confidence|信心,She is confident about passing the entrance exam.,她對通過入學考試充滿自信。,con/fi/dent (e 閉音節發短母音 /ɛ/),[kɑːnfədənt] 卡恩佛德恩特,對自己的能力深信不疑。
+crazy,,,adj.,瘋狂的、著迷的,crazily|瘋狂地,The fans went crazy when the singer appeared.,當歌手出現時，歌迷們都瘋狂了。,cra/zy (-y 字尾發短母音 /i/),[kreɪziː] 克瑞齊,be crazy about 對某事物極度狂熱著迷。
+curious,,,adj.,好奇的,curiously|好奇地;curiosity|好奇心,Children are always curious about the natural world.,小孩子總是對自然世界充滿好奇。,cu/ri/ous (-ous 形容詞字尾弱讀 /əs/ + ir/ur 發捲舌長母音 /ɜːr/),[kjʊriːəs] 克耶烏瑞厄斯,對新奇未知事物渴望探索求知。
+difficult,,,adj.,困難的,difficulty|困難,Science is a difficult subject for some students.,自然科學對某些學生來說是門困難的學科。,dif/fi/cult (i 閉音節發短母音 /ɪ/),[dɪfəkəlt] 迪佛克爾特,不容易理解或克服的挑戰。
+excited,,,adj.,感到興奮的,exciting|令人興奮的;excite|使興奮,We were excited about our upcoming school trip.,我們對即將到來的校外教學感到非常興奮。,ex/cit/ed (ex- 發 /ɛks/ 或 /ɪɡz/),[ɪksaɪtəd] 伊克塞特德,-ed 字尾形容人內心澎湃激動的心情。
+exciting,,,adj.,令人興奮的,excited|感到興奮的,The roller coaster ride was really exciting.,坐雲霄飛車真是令人興奮又刺激。,ex/cit/ing (ex- 發 /ɛks/ 或 /ɪɡz/ + ng 發後鼻音 /ŋ/),[ɪksaɪtɪŋ] 伊克塞提恩,-ing 字尾形容活動本身刺激精彩。
+famous,,,adj.,著名的、出名的,fame|名聲,Tainan is famous for its historical temples.,台南以其歷史悠久的廟宇聞名。,fa/mous (-ous 形容詞字尾弱讀 /əs/),[feɪməs] 飛默斯,be famous for 以某項特點享譽盛名。
+friendly,,,adj.,友善的、親切的,friend|朋友;unfriendly|不友善的,The clerk at the bookstore is always friendly.,書店的店員總是親切有禮。,friend/ly (-ly 副詞字尾發 /li/),[frɛndliː] 夫瑞恩德李,名詞 friend 加上 -ly 轉化為形容詞。
+funny,,,adj.,好笑的、有趣的,fun|樂趣,The clown performed many funny tricks.,小丑表演了許多滑稽搞笑的把戲。,fun/ny (-y 字尾發短母音 /i/),[fəniː] 佛妮,帶來歡笑與詼諧幽默的特質。
+generous,,,adj.,慷慨的、大方的,generously|大方地,He was generous enough to lend me his laptop.,他非常大方，願意把筆記型電腦借給我。,gen/er/ous (-ous 形容詞字尾弱讀 /əs/ + er 發捲舌音 /ɜːr/),[dʒɛnɜːrəs] 傑諾厄斯,樂善好施、樂於與人分享的胸懷。
+glad,,,adj.,高興的、樂意的,gladly|樂意地,I am glad to hear that you passed the audition.,聽說你通過了選拔，我真為你高興。,glad (a 閉音節發短母音 /æ/),[ɡlæd] 格萊德,發自內心的喜悅與寬慰。
+hard-working,,,adj.,努力工作的、勤奮的,work|工作,She is a hard-working student who studies every evening.,她是個每天晚上都用功的勤奮學生。,hard-work/ing (ng 發後鼻音 /ŋ/ + ar 發捲舌長母音 /ɑːr/ + wor 發 /wɜːr/),[hɑːrd wɜːrkɪŋ] 哈爾德 沃科恩,hard + working，勤勉不懈。
+helpful,,,adj.,有幫助的、樂於助人的,help|幫助;helpless|無助的,The librarian gave us some helpful advice on books.,圖書館員為我們推薦好書提供了實用的建議。,help/ful (-ful 形容詞字尾弱讀 /fəl/),[hɛlpfəl] 黑爾普佛爾,help + -ful，能提供實質助益。
+honest,,,adj.,誠實的、老實的,honestly|誠實地;honesty|誠實,He gave an honest answer to the teacher's question.,他誠實地回答了老師的問題。,hon/est (e 閉音節發短母音 /ɛ/),[ɑːnəst] 阿諾斯特,h 不發音，心中正直不欺騙。
+interested,,,adj.,感到感興趣的,interesting|有趣的;interest|興趣,Are you interested in joining our music club?,你有興趣加入我們的音樂社團嗎？,in/ter/est/ed (in- 字首發 /in/ + er 發捲舌音 /ɜːr/),[ɪntrəstəd] 伊恩特熱斯特德,be interested in 對某領域感到好奇。
+interesting,,,adj.,有趣的、引人入勝的,interested|感興趣的,This novel tells an interesting tale about treasure hunting.,這本小說講述了一個尋寶的有趣故事。,in/ter/est/ing (in- 字首發 /in/ + ng 發後鼻音 /ŋ/ + er 發捲舌音 /ɜːr/),[ɪntrəstɪŋ] 伊恩特熱斯提恩,-ing 字尾描述故事內容富有吸引力。
+jealous,,,adj.,嫉妒的、吃醋的,jealously|嫉妒地,Don't be jealous of someone else's success.,不要嫉妒別人的成功。,jeal/ous (-ous 形容詞字尾弱讀 /əs/ + ea 發長母音 /iː/),[dʒɛləs] 傑勒斯,心生嫉妒或羨慕他人的成就。
+lazy,,,adj.,懶惰的,lazily|懶惰地;laziness|懶散,Get off the couch and don't be so lazy!,離開沙發吧，別這麼懶惰！,la/zy (-y 字尾發短母音 /i/),[leɪziː] 雷齊,好逸惡勞、不想動彈的狀態。
+lonely,,,adj.,孤獨的、寂寞的,alone|獨自一人,The elderly man felt lonely after his dog passed away.,在愛犬過世後，老爺爺感到非常寂寞。,lone/ly (-ly 副詞字尾發 /li/),[loʊnliː] 樓恩李,內心渴望陪伴卻孑然一身的孤寂。
+lovely,,,adj.,可愛的、美好的,love|愛,What a lovely surprise to meet you here!,在這裡遇見你真是個美好的驚喜！,love/ly (-ly 副詞字尾發 /li/),[ləvliː] 勒芙李,love + -ly，讓人打從心底喜愛。
+lucky,,,adj.,幸運的,luckily|幸運地;luck|運氣,I was lucky to find a parking space near the mall.,我很幸運在商場附近找到停車位。,luck/y (ck 發塞音 /k/ + -y 字尾發短母音 /i/),[ləkiː] 勒奇,luck + -y，逢凶化吉、運氣極佳。
+mad,,,adj.,發瘋的、非常生氣的,madly|發狂地,Are you mad? You cannot jump off that high wall!,你瘋了嗎？你不能從那麼高的牆上跳下去！,mad (a 閉音節發短母音 /æ/),[mæd] 邁德,氣得發狂或失去理智的狀態。
+nervous,,,adj.,緊張的、神經質的,nervously|緊張地,She always gets nervous before public speaking.,她在公開演講前總是會感到緊張。,ner/vous (-ous 形容詞字尾弱讀 /əs/ + er 發捲舌音 /ɜːr/),[nɜːrvəs] 諾沃斯,nerve + -ous，緊繃戒備的情緒。
+patient,,,adj.,有耐心的,patiently|耐心地;patience|耐心,Be patient; good things take time to grow.,要有耐心，美好的事物都需要時間醞釀。,pa/tient (a 閉音節發短母音 /æ/),[peɪʃənt] 佩舍恩特,願意花時間傾聽與等待的修養。
+polite,,,adj.,有禮貌的,politely|有禮貌地;impolite|無禮的,A polite greeting can make someone's day brighter.,一句有禮貌的問候能讓別人的一天更美好。,po/lite (魔術 e 讓母音發長母音 /aɪ/),[pəlaɪt] 珀賴特,待人處事謙遜得體、遵守禮節。
+popular,,,adj.,受歡迎的、流行的,popularity|普及度,Bubble tea is popular all over the world.,珍珠奶茶在全世界都非常受歡迎。,pop/u/lar (-ar 結尾發捲舌弱讀 /ər/),[pɑːpjəlɜːr] 帕普耶厄勒,受到廣大人群喜愛與推崇。
+proud,,,adj.,驕傲的、引以為傲的,proudly|自豪地;pride|驕傲,We are proud of our school basketball championship.,我們為學校籃球隊奪得冠軍感到無比驕傲。,proud (ou 發雙母音 /aʊ/),[praʊd] 普饒德,be proud of 對某人某事感到自豪。
+ready,,,adj.,準備好的,readily|欣然地,Dinner is ready! Please wash your hands.,晚餐準備好了！請大家去洗手。,read/y (re- 字首發 /riː/ 或 /rɪ/ + -y 字尾發短母音 /i/ + ea 發短母音 /ɛ/),[rɛdiː] 瑞迪,籌備就緒、蓄勢待發的狀態。
+rude,,,adj.,無禮的、粗魯的,rudely|粗魯地;polite|有禮貌的,Interrupting others while they are speaking is rude.,在別人說話時打斷是很無禮的。,rude (魔術 e 讓母音發長母音 /uː/ 或 /juː/),[ruːd] 如德,言行冒犯他人、欠缺教養與尊重。
+scared,,,adj.,害怕的、恐懼的,scary|恐怖的;scare|驚嚇,Are you scared of spiders or snakes?,你害怕蜘蛛還是蛇？,scared (ar 發捲舌長母音 /ɑːr/),[skɛrd] 斯肯爾德,因潛在危險而感到恐懼。
+serious,,,adj.,嚴肅的、嚴重的,seriously|認真地,Why so serious? Smile and enjoy the party!,為什麼這麼嚴肅？笑一個好好享受派對吧！,se/ri/ous (-ous 形容詞字尾弱讀 /əs/ + er 發捲舌音 /ɜːr/),[sɪriːəs] 西瑞厄斯,非同小可或不苟言笑的態度。
+shy,,,adj.,害羞的、膽怯的,shyly|害羞地,He is too shy to talk to the new classmates.,他太害羞了，不敢和新同學交談。,shy (sh 發擦音 /ʃ/),[ʃaɪ] 曬,生性靦腆內向、害怕引起注目。
+silly,,,adj.,傻的、糊塗的,foolish|愚蠢的,Stop making silly faces in class!,上課時別再扮鬼臉做傻樣了！,sil/ly (-ly 副詞字尾發 /li/),[sɪliː] 西李,因調皮或粗心而做出的傻氣舉動。
+smart,,,adj.,聰明的、敏捷的,clever|聰明的,Smart phones have changed our everyday lives.,智慧型手機改變了我們的日常生活。,smart (ar 發捲舌長母音 /ɑːr/),[smɑːrt] 斯馬爾特,腦筋靈活或技術敏捷高超。
+special,,,adj.,特別的、特殊的,specially|特別地,Today is a special day because it's Grandma's birthday.,今天是個特別的日子，因為是奶奶的生日。,spe/cial (-cial/-tial 發 /ʃəl/),[spɛʃəl] 斯佩舍爾,獨具一格、不同於尋常的紀念意義。
+strange,,,adj.,奇怪的、陌生的,stranger|陌生人,There is a strange smell coming from the kitchen.,廚房裡傳來一股奇怪的味道。,strange (str- 三合子音群 + ng 發後鼻音 /ŋ/),[streɪndʒ] 斯特瑞恩吉,未曾見聞、令人感到異樣或費解。
+strong,,,adj.,強壯的、強烈的,strongly|強烈地;strength|力量,A strong wind blew away my hat.,一陣強風吹走了我的帽子。,strong (str- 三合子音群 + ng 發後鼻音 /ŋ/),[strɔːŋ] 斯特羅恩,充滿力量、威力巨大或體魄堅實。
+stupid,,,adj.,愚蠢的、笨的,stupidly|愚蠢地,It was stupid of me to forget my umbrella again.,我又忘記帶傘了，真是笨拙。,stu/pid (i 閉音節發短母音 /ɪ/),[stuːpəd] 斯圖珀德,缺乏周全考慮、顯得愚笨。
+successful,,,adj.,成功的,successfully|成功地;success|成功,Hard work is the key to a successful career.,努力是事業成功的關鍵基石。,suc/cess/ful (-ful 形容詞字尾弱讀 /fəl/),[səksɛsfəl] 瑟克賽斯佛爾,順利達成所設定的理想目標。
+surprised,,,adj.,感到驚訝的,surprising|令人驚訝的;surprise|驚訝,I was surprised to find my lost pen in the bag.,我很驚訝地在包包裡找到了遺失的筆。,sur/prised (ir/ur 發捲舌長母音 /ɜːr/),[sɜːrpraɪzd] 瑟普賴茲德,出乎意料之外的情緒反應。
+terrible,,,adj.,糟糕的、可怕的,terribly|非常地,The earthquake caused terrible damage to the old bridge.,地震對這座老橋造成了嚴重的破壞。,ter/ri/ble (-able/-ible 字尾發 /əbl/ + er 發捲舌音 /ɜːr/),[tɛrəbəl] 特熱伯爾,極度令人不適、災情嚴重。
+tidy,,,adj.,整潔的、整齊的,tidily|整齊地,Her room is always tidy with everything in its place.,她的房間總是井井有條、整齊乾淨。,ti/dy (-y 字尾發短母音 /i/),[taɪdiː] 泰迪,擺放井然有序、一絲不苟。
+useful,,,adj.,有用的、實用的,use|使用;useless|無用的,Learning English is very useful for traveling overseas.,學習英文出國旅遊時非常實用。,use/ful (-ful 形容詞字尾弱讀 /fəl/),[juːsfəl] 耶烏斯佛爾,use + -ful，功能性強、能派上用場。
+weak,,,adj.,虛弱的、微弱的,weakness|弱點;strong|強壯的,The Wi-Fi signal in the basement is very weak.,地下室的 Wi-Fi 訊號非常微弱。,weak (ea 發長母音 /iː/),[wiːk] 威克,強度不足、力量薄弱。
+wonderful,,,adj.,極好的、精彩的,wonderfully|極好地;wonder|奇蹟,We watched a wonderful fireworks show at New Year's Eve.,我們在跨年夜觀賞了一場精彩絕倫的煙火秀。,won/der/ful (-ful 形容詞字尾弱讀 /fəl/ + er 發捲舌音 /ɜːr/),[wəndɜːrfəl] 沃恩德佛爾,令人嘆為觀止的美妙。
+worried,,,adj.,擔心的、發愁的,worry|擔心,Are you worried about the upcoming math quiz?,你在為即將到來的數學小考發愁嗎？,wor/ried (wor 發 /wɜːr/),[wɜːriːd] 沃衣德,牽腸掛肚、憂心忡忡。
+headache,,,n.,頭痛,ache|疼痛,I have a terrible headache and need some sleep.,我頭痛得很厲害，需要睡一覺。,head/ache (ch 發 /k/ + ea 發短母音 /ɛ/),[hɛdeɪk] 黑得克,head + ache，頭部神經鈍痛。
+toothache,,,n.,牙痛,tooth|牙齒,"If you have a toothache, you should visit the dentist.",如果你牙痛，應該去看牙醫。,tooth/ache (ch 發 /k/ + th 發無聲咬舌音 /θ/ + oo 發長母音 /uː/),[tuːθ eɪk] 圖瑟 欸克,tooth + ache，牙髓發炎疼痛。
+stomachache,,,n.,肚子痛、胃痛,stomach|胃,Eating too much ice cream gave him a stomachache.,吃太多冰淇淋讓他肚子痛。,stom/ach/ache (ch 發 /k/),[stəmək eɪk] 斯特默克 欸克,stomach + ache，腹部消化不良疼痛。
+fever,,,n.,發燒,temperature|溫度,The baby has a high fever; let's call the doctor.,小寶寶發高燒了，我們快打電話給醫生。,fe/ver (-er 結尾發捲舌弱讀 /ər/),[fiːvɜːr] 菲沃,體溫異常升高。
+cough,,,v./n.,咳嗽,coughing|咳嗽中,Cover your mouth when you cough or sneeze.,咳嗽或打噴嚏時請遮住嘴巴。,cough (ou 發雙母音 /aʊ/),[kɑːf] 卡夫,咽喉刺激引起的排氣反射動作。
+flu,,,n.,流行性感冒,cold|感冒,Drink plenty of water and rest if you catch the flu.,如果得了流感，要多喝水並充分休息。,flu (u 閉音節發短母音 /ʌ/),[fluː] 夫路,流行性病毒性感冒簡稱。
+medicine,,,n.,藥物、醫學,medical|醫療的,Take this medicine three times a day after meals.,這種藥每天飯後服用三次。,med/i/cine (魔術 e 讓母音發長母音 /aɪ/),[mɛdəsən] 梅德瑟恩,用於預防或治療疾病的藥劑。
+bandage,,,n.,繃帶,band|帶子,The nurse wrapped a bandage around his bleeding arm.,護士在他流血的手臂上纏了繃帶。,band/age (魔術 e 讓母音發長母音 /eɪ/),[bændɪdʒ] 百恩迪吉,包紮固定傷口的醫用紗布。
+dentist,,,n.,牙醫,tooth|牙齒,You should see the dentist twice a year for a checkup.,你應該每年看兩次牙醫做口腔檢查。,den/tist (e 閉音節發短母音 /ɛ/),[dɛntəst] 代恩特斯特,dent + -ist，專攻牙齒醫療的醫師。
+doctor,,,n.,醫生、博士,nurse|護士,The doctor advised me to exercise more often.,醫生建議我要多常做運動。,doc/tor (-or 結尾發捲舌弱讀 /ər/),[dɑːktɜːr] 達克特,具備專業行醫資格的人。
+nurse,,,n.,護士、護理師,hospital|醫院,The friendly nurse took my temperature gently.,那位親切的護士溫柔地幫我量體溫。,nurse (ir/ur 發捲舌長母音 /ɜːr/),[nɜːrs] 諾斯,在醫院照護病患的專業人員。
+pain,,,n.,疼痛、痛苦,painful|疼痛的,He felt a sharp pain in his left ankle.,他感到左腳踝傳來陣陣劇痛。,pain (ai 發長母音 /eɪ/),[peɪn] 佩恩,身體器官或神經傳導的不適感。
+painful,,,adj.,疼痛的、痛苦的,pain|痛苦,"It was a painful experience, but he learned a lesson.",那是段痛苦的經歷，但他學到了教訓。,pain/ful (-ful 形容詞字尾弱讀 /fəl/ + ai 發長母音 /eɪ/),[peɪnfəl] 佩恩佛爾,pain + -ful，帶來強烈疼痛。
+pale,,,adj.,蒼白的、灰白的,color|顏色,She looked pale after being sick for three days.,生病三天後，她的臉色看起來十分蒼白。,pale (魔術 e 讓母音發長母音 /eɪ/),[peɪl] 佩爾,臉色缺乏血色、顯得虛弱。
+rest,,,v./n.,休息,relax|放鬆,You worked hard all day; now take a good rest.,你辛苦了一整天，現在好好休息一下吧。,rest (e 閉音節發短母音 /ɛ/),[rɛst] 瑞斯特,暫停勞動、恢復體力精力。
+sore,,,adj.,痠痛的、疼痛的,sore throat|喉嚨痛,My legs were sore after running the marathon.,跑完馬拉松後我的雙腿非常痠痛。,sore (or 發捲舌長母音 /ɔːr/ + 魔術 e 讓母音發長母音 /oʊ/),[sɔːr] 索爾,肌肉過度使用後的乳酸堆積痛感。
+throat,,,n.,喉嚨、咽喉,sore throat|喉嚨痛,I have a dry throat; can I have a glass of water?,我喉嚨很乾，能給我一杯水嗎？,throat (th 發無聲咬舌音 /θ/ + oa 發長母音 /oʊ/),[θroʊt] 瑟柔特,人體呼吸與進食的頸部管道。
+wound,,,n.,傷口,hurt|受傷,Clean the wound with water before applying the cream.,擦藥膏前請先用清水清潔傷口。,wound (ou 發長母音 /uː/),[waʊnd] 萬恩德,皮膚或組織裂開的創傷。
+bake,,,v.,烘烤 (麵包、蛋糕),baker|麵包師;bakery|麵包店,Mom loves to bake fresh chocolate cookies on weekends.,媽媽喜歡在週末烘烤新鮮的巧克力餅乾。,bake (魔術 e 讓母音發長母音 /eɪ/),[beɪk] 貝克,利用烤箱熱度乾烤點心。
+boil,,,v.,煮沸、燒開,boiled|煮熟的,Boil the water before adding the noodles.,先把水煮沸，再把麵條放進去。,boil (oi/oy 發雙母音 /ɔɪ/),[bɔɪl] 布歐伊爾,加熱液體至一百度滾沸翻騰。
+fry,,,v.,煎、炸、炒,fried|油炸的,He likes to fry eggs in a non-stick pan.,他喜歡用不沾鍋煎荷包蛋。,fry (),[fraɪ] 夫賴,在熱油中烹調食物。
+roast,,,v.,烤 (肉、堅果),roasted|烤好的,We plan to roast a chicken for Thanksgiving dinner.,我們打算烤一隻雞作為感恩節晚餐。,roast (oa 發長母音 /oʊ/),[roʊst] 柔斯特,在火上或烤箱中高溫炙烤大塊肉類。
+butter,,,n.,奶油,bread|麵包,Spread some butter on the toasted bread.,在烤土司上抹一些奶油。,but/ter (-er 結尾發捲舌弱讀 /ər/),[bətɜːr] 伯特,從牛奶中提煉出的濃郁黃色油脂。
+cheese,,,n.,起司、乳酪,pizza|披薩,I like my pizza with extra cheese.,我喜歡披薩上鋪滿濃濃的雙倍起司。,cheese (ch 發塞擦音 /tʃ/ + ee 發長母音 /iː/ + 魔術 e 讓母音發長母音 /iː/),[tʃiːz] 奇茲,發酵濃縮而成的乳製品。
+flour,,,n.,麵粉,flower|花,Mix flour and eggs together to make the dough.,將麵粉和雞蛋混合在一塊製作麵團。,flour (ou 發雙母音 /aʊ/ + ir/ur 發捲舌長母音 /ɜːr/),[flaʊɜːr] 夫老爾,研磨小麥製成的白色烘焙粉末。
+pepper,,,n.,胡椒粉、甜椒,salt|鹽,Add a pinch of salt and pepper to the soup.,在湯裡加一小撮鹽和胡椒粉調味。,pep/per (-er 結尾發捲舌弱讀 /ər/),[pɛpɜːr] 佩珀,帶有辛香刺激香氣的常見調味料。
+salt,,,n.,鹽巴,salty|鹹的,The soup needs a little bit more salt.,這道湯需要再多加一點點鹽調味。,salt (a 閉音節發短母音 /æ/),[sɔːlt] 索爾特,海水結晶或礦產的基礎鹹味調味料。
+sugar,,,n.,糖,sweet|甜的,Do you take sugar in your hot coffee?,你的熱咖啡裡需要加糖嗎？,su/gar (-ar 結尾發捲舌弱讀 /ər/),[ʃʊɡɜːr] 許烏格,提供甘甜甜味的結晶食材。
+vinegar,,,n.,醋,sour|酸的,A little vinegar makes the dumplings taste even better.,加一點白醋會讓水餃吃起來更有風味。,vin/e/gar (-ar 結尾發捲舌弱讀 /ər/),[vɪnəɡɜːr] 微諾格,發酵製成、酸味鮮明的酸性液體調味品。
+oil,,,n.,油、食用油,olive oil|橄欖油,Heat the olive oil in the skillet before frying vegetables.,炒菜前先把平底鍋裡的橄欖油加熱。,oil (oi/oy 發雙母音 /ɔɪ/),[ɔɪl] 歐伊爾,滑潤耐高溫的烹飪油脂。
+sauce,,,n.,醬料、醬汁,soy sauce|醬油,Dip your french fries in the tomato sauce.,把你的炸薯條沾點番茄醬吃。,sauce (au/aw 發長母音 /ɔː/ + 魔術 e 讓母音發長母音 /uː/ 或 /juː/),[sɔːs] 索斯,佐餐調味的濃稠淋醬。
+steak,,,n.,牛排、肉排,beef|牛肉,"How would you like your steak cooked? Medium, please.",您的牛排要幾分熟？五分熟，謝謝。,steak (ea 特殊發長母音 /eɪ/),[steɪk] 斯特克,高溫煎烤的鮮嫩大塊肉排。
+lamb,,,n.,羊肉、小羊,sheep|綿羊,We had grilled lamb chops for Sunday dinner.,我們週日晚餐享用了香烤羊排。,lamb (a 閉音節發短母音 /æ/),[læm] 萊姆,小羊肉或羔羊肉。
+seafood,,,n.,海鮮,fish|魚,The harbor town is famous for fresh seafood markets.,這座港口小鎮以新鮮海鮮市場而聞名。,sea/food (ea 發長母音 /iː/ + oo 發長母音 /uː/),[siːfuːd] 西福德,sea (海洋) + food (食物)。
+shrimp,,,n.,蝦子,seafood|海鮮,Would you like some steamed shrimp with garlic?,你想吃點蒜蓉蒸蝦嗎？,shrimp (sh 發擦音 /ʃ/),[ʃrɪmp] 許瑞姆普,具有甲殼與長鬚的水產甲殼類。
+crab,,,n.,螃蟹,seafood|海鮮,Autumn is the best season to eat sweet hairy crabs.,秋天是品嚐甘甜大閘蟹的最佳季節。,crab (a 閉音節發短母音 /æ/),[kræb] 克萊布,具有雙螯與橫行步態的海鮮甲殼類。
+snack,,,n.,點心、零食,meal|正餐,Fruits and nuts make healthy afternoon snacks.,水果與堅果是健康的下午茶點心。,snack (ck 發塞音 /k/),[snæk] 斯奈克,三餐之間果腹解饞的輕便小食。
+dessert,,,n.,甜點,desert|沙漠,We ordered chocolate ice cream for dessert.,我們點了巧克力冰淇淋作為飯後甜點。,des/sert (er 發捲舌音 /ɜːr/),[dɪzɜːrt] 迪澤特,正餐結尾享用的甜美點心。
+popcorn,,,n.,爆米花,corn|玉米,Eating popcorn while watching a movie is so fun.,看電影時吃爆米花真是太過癮了。,pop/corn (or 發捲舌長母音 /ɔːr/),[pɑːpkɔːrn] 帕普考爾恩,pop (爆裂) + corn (玉米)。
+toast,,,n.,烤土司,bread|麵包,I usually have two slices of toast with strawberry jam.,我早餐通常吃兩片抹草莓醬的烤土司。,toast (oa 發長母音 /oʊ/),[toʊst] 投斯特,經烤箱烤至金黃酥脆的麵包片。
+sandwich,,,n.,三明治,bread|麵包,Dad packed a ham and cheese sandwich for my lunch.,爸爸為我的午餐準備了火腿起司三明治。,sand/wich (ch 發塞擦音 /tʃ/),[sændwɪtʃ] 賽恩德威曲,兩片麵包夾肉菜蛋的經典手拿餐點。
+salad,,,n.,沙拉,vegetable|蔬菜,Fresh vegetable salad is good for your digestion.,新鮮蔬菜沙拉對你的腸胃消化很有益處。,sal/ad (a 閉音節發短母音 /æ/),[sæləd] 賽勒德,由生鮮蔬果淋醬拌勻的健康料理。
+fork,,,n.,叉子,knife|刀子;spoon|湯匙,Use your fork to hold the meat while cutting it.,切肉時請用叉子固定住肉塊。,fork (or 發捲舌長母音 /ɔːr/),[fɔːrk] 佛爾克,前端分岔、方便戳取食物的餐具。
+knife,,,n.,刀子,knives|刀子(複數),The chef used a sharp knife to slice the tomatoes.,主廚用一把鋒利的刀切番茄片。,knife (kn- 不發音 k，發鼻音 /n/ + 魔術 e 讓母音發長母音 /aɪ/),[naɪf] 奈夫,k 不發音，切割食材必備工具。
+spoon,,,n.,湯匙,fork|叉子,Eat your corn soup with a silver soup spoon.,用銀製湯匙喝你的玉米濃湯。,spoon (oo 發長母音 /uː/),[spuːn] 斯普恩,凹狀杓杓、舀取流質食物的器具。
+plate,,,n.,盤子、淺盤,dish|菜餚,Put the cooked dumplings onto a clean white plate.,把煮好的水餃盛在乾淨的白盤子上。,plate (魔術 e 讓母音發長母音 /eɪ/),[pleɪt] 普雷特,平底微起邊緣、盛裝菜餚的器皿。
+bowl,,,n.,碗,plate|盤子,Grandma filled my bowl with sweet red bean soup.,奶奶把我的碗裝滿了甜紅豆湯。,bowl (ow 發長母音 /oʊ/),[boʊl] 波爾,半球形深口器皿、專裝湯飯。
+glass,,,n.,玻璃杯、玻璃,glasses|眼鏡,Can you bring me a glass of cold drinking water?,你能幫我拿一杯冰開水嗎？,glass (a 閉音節發短母音 /æ/),[ɡlæs] 格萊斯,透明材質製成的平底水杯。
+cup,,,n.,茶杯、馬克杯,tea|茶,Grandpa enjoys drinking a hot cup of black tea every morning.,爺爺每天早晨喜歡喝一杯熱紅茶。,cup (u 閉音節發短母音 /ʌ/),[kəp] 克普,帶把手、常用於盛裝熱飲的小型器皿。
+napkin,,,n.,餐巾紙,wipe|擦拭,Please wipe your fingers with a paper napkin.,請用餐巾紙把你的手指擦乾淨。,nap/kin (a 閉音節發短母音 /æ/),[næpkɪn] 奈普科恩,餐桌上保持儀態與清潔的用紙。
+menu,,,n.,菜單,order|點餐,May I see the dessert menu after finishing dinner?,用完晚餐後我可以看一下甜點菜單嗎？,me/nu (e 閉音節發短母音 /ɛ/),[mɛnjuː] 梅恩耶烏,印有店家供應品項與價格的名冊。
+order,,,v./n.,點餐、命令,ordering|點餐中,Are you ready to order your main course now?,您現在準備好點主菜了嗎？,or/der (-er 結尾發捲舌弱讀 /ər/ + or 發捲舌長母音 /ɔːr/),[ɔːrdɜːr] 奧爾德,向服務生明確告知所欲享用的餐點。
+bill,,,n.,帳單、鈔票,pay|付錢,"Waitress, could we please have the bill now?",服務生，能幫我們結帳送帳單過來嗎？,bill (i 閉音節發短母音 /ɪ/),[bɪl] 比爾,記載消費總額明細的單據。
+tip,,,n.,小費、秘訣,money|錢,"In America, customers usually leave a 15% tip for waiters.",在美國，顧客通常會留 15% 的小費給服務生。,tip (i 閉音節發短母音 /ɪ/),[tɪp] 提普,給予優良服務的獎勵額外金錢。
+badminton,,,n.,羽毛球,tennis|網球,Let's play badminton in the gym after school.,放學後我們去體育館打羽毛球吧。,bad/min/ton (a 閉音節發短母音 /æ/),[bædmɪntən] 百德米恩特恩,用球拍擊打白色羽毛球的球類運動。
+baseball,,,n.,棒球,base|壘包,Baseball is the most popular national sport in Taiwan.,棒球是台灣最受歡迎的國民運動。,base/ball (a 閉音節發短母音 /æ/),[beɪsbɔːl] 貝斯波爾,base (壘包) + ball (球)。
+basketball,,,n.,籃球,basket|籃框,Jeremy Lin is a famous professional basketball player.,林書豪是知名的職業籃球球員。,bas/ket/ball (a 閉音節發短母音 /æ/),[bæskətbɔːl] 百斯克特波爾,basket (籃框) + ball (球)。
+volleyball,,,n.,排球,net|球網,Our class won first place in the school volleyball match.,我們班在全校排球比賽中贏得第一名。,vol/ley/ball (a 閉音節發短母音 /æ/),[vɑːliːbɔːl] 瓦李波爾,隔著球網來回擊打排球的運動。
+tennis,,,n.,網球,racket|球拍,Playing tennis on the weekend helps me stay fit.,週末打網球幫助我保持良好體能。,ten/nis (e 閉音節發短母音 /ɛ/),[tɛnəs] 特諾斯,手持球拍在專用球場抽擊黃色網球。
+golf,,,n.,高爾夫球,course|球場,Dad enjoys playing golf with his business partners on Sundays.,爸爸喜歡在週日與商業夥伴打高爾夫球。,golf (o 閉音節發短母音 /ɒ/),[ɡɑːlf] 嘎爾夫,將小球擊入草地洞口的高雅運動。
+bowling,,,n.,保齡球,pin|球瓶,We had a lot of laughs at the bowling alley last night.,昨晚我們在保齡球館玩得笑聲連連。,bowl/ing (ng 發後鼻音 /ŋ/ + ow 發長母音 /oʊ/),[boʊlɪŋ] 波里恩,在木質球道滾出重球擊倒球瓶。
+chess,,,n.,西洋棋,board game|棋盤遊戲,Learning chess can train your logical thinking ability.,學習西洋棋能鍛鍊你的邏輯思考能力。,chess (ch 發塞擦音 /tʃ/),[tʃɛs] 徹斯,在黑白棋盤上進行智慧攻防。
+guitar,,,n.,吉他,guitarist|吉他手,He learned to play acoustic guitar when he was thirteen.,他十三歲時學會了彈木吉他。,gui/tar (-ar 結尾發捲舌弱讀 /ər/),[ɡɪtɑːr] 吉塔爾,具備六根琴弦的經典彈撥樂器。
+piano,,,n.,鋼琴,pianist|鋼琴家,My sister practices playing the piano for an hour every day.,我妹妹每天練習彈鋼琴一個小時。,pi/an/o (a 閉音節發短母音 /æ/),[piːænoʊ] 皮艾諾,黑白琴鍵奏出優美旋律的鍵盤樂器。
+flute,,,n.,長笛、橫笛,music|音樂,The girl played a sweet melody on her silver flute.,女孩用她的銀色長笛吹奏出甜美的旋律。,flute (魔術 e 讓母音發長母音 /uː/ 或 /juː/),[fluːt] 夫路特,發出清脆悠揚哨音的管樂器。
+drum,,,n.,鼓、鼓樂器,drummer|鼓手,He hits the snare drum with great rhythm.,他節奏感十足地敲擊小軍鼓。,drum (u 閉音節發短母音 /ʌ/),[drəm] 德熱姆,打擊樂器的核心節奏擔當。
+violin,,,n.,小提琴,string|琴弦,The sound of the violin filled the concert hall.,小提琴的悠揚琴音迴盪在音樂廳中。,vi/o/lin (i 閉音節發短母音 /ɪ/),[vaɪəlɪn] 懷厄里恩,四弦弓弦樂器，音色高亢優美。
+concert,,,n.,音樂會、演唱會,ticket|門票,Thousands of excited fans gathered for the rock concert.,成千上萬的興奮歌迷聚集在搖滾演唱會現場。,con/cert (er 發捲舌音 /ɜːr/),[kɑːnsɜːrt] 卡恩瑟特,音樂家或樂團登台表演的盛會。
+magic,,,n.,魔術、魔法,magician|魔術師,The magician pulled a white rabbit out of his black hat.,魔術師從他的黑色帽子裡變出一隻白兔。,mag/ic (a 閉音節發短母音 /æ/),[mædʒɪk] 邁吉克,令人嘖嘖稱奇、視覺震撼的幻術。
+comic,,,n.,漫畫書 (adj.滑稽的),manga|日本漫畫,Many students enjoy reading Japanese comic books after class.,許多學生課後喜歡閱讀日本漫畫書。,com/ic (i 閉音節發短母音 /ɪ/),[kɑːmɪk] 卡米克,以圖文對白形式呈現的幽默書籍。
+novel,,,n.,長篇小說,author|作者,She spent three days finishing the mystery novel.,她花了三天讀完這本懸疑長篇小說。,nov/el (e 閉音節發短母音 /ɛ/),[nɑːvəl] 納沃爾,情節豐富跌宕的虛構文學故事。
+camp,,,v./n.,露營、營地,camping|露營,We set up our tents and made a warm campfire.,我們搭起帳篷並升起了溫暖的營火。,camp (a 閉音節發短母音 /æ/),[kæmp] 凱姆普,在戶外野外搭帳篷體驗自然。
+camping,,,n.,露營活動,camp|露營,Camping in the forest helps you escape city noise.,在森林裡露營能讓你遠離城市的喧囂。,camp/ing (ng 發後鼻音 /ŋ/),[kæmpɪŋ] 凱姆匹恩,camp + -ing，熱門戶外休閒運動。
+hiking,,,n.,健行、遠足,hike|健行,Hiking along the mountain trail gave us fresh energy.,沿著山林步道健行帶給我們全新活力。,hik/ing (ng 發後鼻音 /ŋ/),[haɪkɪŋ] 海科恩,走在自然山徑中鍛鍊腳力。
+jogging,,,n.,慢跑,jog|慢跑,Morning jogging in the park keeps your heart healthy.,在公園晨跑慢跑能保持心臟健康。,jog/ging (ng 發後鼻音 /ŋ/),[dʒɑːɡɪŋ] 賈吉恩,維持勻速呼吸的慢跑有氧運動。
+picnic,,,n.,野餐,basket|野餐籃,We had a sunny picnic by the lake with sandwiches and juice.,我們在湖畔享用陽光明媚的野餐，吃三明治喝果汁。,pic/nic (i 閉音節發短母音 /ɪ/),[pɪknɪk] 匹克尼克,在草地鋪席享受戶外美食。
+puzzle,,,n.,拼圖、謎題,puzzled|困惑的,Putting together a thousand-piece puzzle takes patience.,拼完一千片的拼圖需要極大的耐心。,puz/zle (e 閉音節發短母音 /ɛ/),[pəzəl] 珀澤爾,動腦拼湊、解答燒腦問題。
+surf,,,v.,衝浪、瀏覽(網路),surfing|衝浪,Young people love to surf the waves on summer beaches.,年輕人喜歡在夏日海灘駕馭海浪衝浪。,surf (ir/ur 發捲舌長母音 /ɜːr/),[sɜːrf] 瑟夫,踏在浪板上順著浪尖滑行。
+surfing,,,n.,衝浪運動,surf|衝浪,Surfing is an exciting water sport in Kenting.,衝浪是墾丁非常刺激熱門的水上運動。,surf/ing (ng 發後鼻音 /ŋ/ + ir/ur 發捲舌長母音 /ɜːr/),[sɜːrfɪŋ] 瑟非恩,surf + -ing。
+skate,,,v.,溜冰、滑板,skater|溜冰者,Children learn how to roller-skate in the square.,小朋友們在廣場學習如何溜直排輪。,skate (魔術 e 讓母音發長母音 /eɪ/),[skeɪt] 斯開特,腳踩輪鞋或冰刀在平滑地面滑行。
+skating,,,n.,溜冰運動,skate|溜冰,Ice-skating is a popular winter activity in cold countries.,滑冰在寒冷國家是深受歡迎的冬季活動。,skat/ing (ng 發後鼻音 /ŋ/),[skeɪtɪŋ] 斯開提恩,skate + -ing。
+ski,,,v.,滑雪,skiing|滑雪,Many tourists go to Hokkaido to ski every winter.,許多遊客每年冬天前往北海道滑雪。,ski (i 閉音節發短母音 /ɪ/),[skiː] 斯奇,腳踏雪板自白雪坡道疾馳而下。
+skiing,,,n.,滑雪運動,ski|滑雪,Skiing down the snowy slope was an unforgettable thrill.,從積雪覆蓋的斜坡滑下來是令人難忘的快感。,ski/ing (ng 發後鼻音 /ŋ/),[skiːɪŋ] 斯奇伊恩,ski + -ing。
+race,,,n.,比賽、賽跑 (v.賽跑),racing|競速,He ran as fast as he could and won the hundred-meter race.,他拼命奔馳，贏得了百米賽跑的冠軍。,race (魔術 e 讓母音發長母音 /eɪ/),[reɪs] 瑞斯,比拚速度、競爭先後的競技。
+contest,,,n.,競賽、比賽,competition|競爭,She won the first prize in the school English speech contest.,她在全校英語演講比賽中勇奪第一名。,con/test (e 閉音節發短母音 /ɛ/),[kɑːntɛst] 卡恩特斯特,同場角逐名次與榮譽的賽事。
+prize,,,n.,獎品、獎項,award|獎項,The grand prize of the contest was a brand new computer.,該比賽的最大獎項是一台嶄新的電腦。,prize (魔術 e 讓母音發長母音 /aɪ/),[praɪz] 普賴茲,表揚優秀名次的榮譽犒賞。
+win,,,v.,贏得、獲勝,won|贏了(過去式);winner|贏家,"If we work together as a team, we can win the game.",如果我們團隊通力合作，就能贏得比賽。,win (i 閉音節發短母音 /ɪ/),[wɪn] 威恩,在較量中取得最終勝利。
+lose,,,v.,輸掉、弄丟,lost|弄丟了(過去式);loser|輸家,Don't lose hope even when facing tough challenges.,即使面對艱鉅的挑戰，也千萬不要失去希望。,lose (魔術 e 讓母音發長母音 /oʊ/),[luːz] 路茲,未奪得勝利，或財物失去下落。
+winner,,,n.,贏家、獲勝者,win|獲勝,The winner of the race proudly stepped onto the podium.,這場比賽的獲勝者自豪地站上了頒獎台。,win/ner (-er 結尾發捲舌弱讀 /ər/),[wɪnɜːr] 威諾,win + -ner，取得勝利桂冠的人。
+loser,,,n.,輸家、失敗者,lose|輸,"In sports, being a good loser is just as important as winning.",在體育競賽中，有風度地接受失敗與獲勝同樣重要。,los/er (-er 結尾發捲舌弱讀 /ər/),[luːzɜːr] 路澤,lose + -er，未能奪冠的一方。
+fan,,,n.,歌迷、球迷、風扇,fan club|粉絲俱樂部,He is an enthusiastic fan of the local baseball team.,他是當地棒球隊的狂熱死忠球迷。,fan (a 閉音節發短母音 /æ/),[fæn] 費恩,熱烈追隨喜愛偶像或球隊的人。
+team,,,n.,隊伍、團隊,teammate|隊友,Our team practiced every afternoon to prepare for the tournament.,我們的球隊每天下午練習，為錦標賽備戰。,team (ea 發長母音 /iː/),[tiːm] 提姆,為共同目標奮戰的集體成員。
+coach,,,n.,教練 (v.指導訓練),training|訓練,The coach taught the players a new defensive strategy.,教練向球員傳授了一套新的防守策略。,coach (ch 發塞擦音 /tʃ/ + oa 發長母音 /oʊ/),[koʊtʃ] 扣曲,指導運動技能與戰術的引路人。
+cheerleader,,,n.,啦啦隊員,cheer|歡呼,The cheerleaders cheered loudly for our team from the sidelines.,啦啦隊員在場邊為我們球隊熱烈歡呼加油。,cheer/lead/er (ch 發塞擦音 /tʃ/ + -er 結尾發捲舌弱讀 /ər/ + ee 發長母音 /iː/),[tʃɪrliːdɜːr] 奇爾李德,cheer + leader，帶動全場士氣的隊員。
+exercise,,,v./n.,運動、練習題,fitness|健康,Regular exercise keeps your muscles and bones strong.,規律的運動能保持肌肉與骨骼強健。,ex/er/cise (ex- 發 /ɛks/ 或 /ɪɡz/ + er 發捲舌音 /ɜːr/ + 魔術 e 讓母音發長母音 /aɪ/),[ɛksɜːrsaɪz] 艾克瑟塞茲,活絡筋骨、增進體適能的身體活動。
+hobby,,,n.,業餘愛好、嗜好,interest|興趣,Collecting rare stamps is my grandfather's favorite hobby.,收集稀有郵票是我爺爺最喜愛的業餘愛好。,hob/by (-y 字尾發短母音 /i/),[hɑːbiː] 哈比,在工作學習之餘陶冶性情的休閒。
+club,,,n.,社團、俱樂部,member|會員,Which school club do you plan to sign up for this semester?,這學期你打算報名哪一個學校社團？,club (u 閉音節發短母音 /ʌ/),[kləb] 克勒布,志同道合者齊聚同樂的組織。
+practice,,,v./n.,練習、實踐,practicing|練習中,Practice makes perfect; keep working on your pronunciation.,熟能生巧；繼續努力練習你的英文發音吧。,prac/tice (魔術 e 讓母音發長母音 /aɪ/),[præktəs] 普萊克特斯,反覆操作以求達到熟練境界。
+bat,,,n.,蝙蝠、球棒,fly|飛行,Bats sleep upside down during the day and fly at night.,蝙蝠白天倒掛睡覺，夜間出外飛翔。,bat (a 閉音節發短母音 /æ/),[bæt] 百特,夜行性、具備回聲定位的哺乳動物。
+bee,,,n.,蜜蜂,honey|蜂蜜,Bees fly from flower to flower collecting nectar and pollen.,蜜蜂在花叢間飛舞採集花蜜與花粉。,bee (ee 發長母音 /iː/),[biː] 比,嗡嗡作響、釀造蜂蜜的群居昆蟲。
+butterfly,,,n.,蝴蝶,caterpillar|毛毛蟲,A colorful butterfly landed softly on the pink rose.,一隻五彩斑斕的蝴蝶輕輕停在粉紅玫瑰上。,but/ter/fly (-ly 副詞字尾發 /li/ + er 發捲舌音 /ɜːr/),[bətɜːrflaɪ] 伯特夫賴,破繭而出、翩翩起舞的昆蟲。
+camel,,,n.,駱駝,desert|沙漠,Camels can travel long distances in the desert without water.,駱駝能不喝水在沙漠中長途跋涉。,cam/el (a 閉音節發短母音 /æ/),[kæməl] 凱默爾,沙漠之舟，駝峰儲存能量脂肪。
+deer,,,n.,鹿 (單複數同型),forest|森林,We saw two wild deer grazing quietly in the meadow.,我們看見兩隻野生鹿在草地上安靜吃草。,deer (ee 發長母音 /iː/),[dɪr] 迪爾,生性機警優雅、頭頂長角的林間動物。
+dolphin,,,n.,海豚,ocean|海洋,Dolphins are intelligent mammals that communicate with clicks.,海豚是聰明的哺乳動物，用喀噠聲交流。,dol/phin (ph 發唇齒擦音 /f/),[dɑːlfən] 達爾佛恩,在大海中翻躍嬉戲的高智商海洋動物。
+donkey,,,n.,驢子,horse|馬,The stubborn donkey refused to carry the heavy load across the stream.,這隻固執的驢子不肯背著重物涉過小溪。,don/key (nk 發後鼻音群 /ŋk/),[dɑːŋkiː] 達恩奇,耳朵長長、勤勞負重的偶蹄目動物。
+eagle,,,n.,老鷹、雄鷹,fly|飛翔,The eagle circled high in the blue sky searching for prey.,雄鷹在蔚藍天空中盤旋搜尋獵物。,ea/gle (ea 發長母音 /iː/),[iːɡəl] 衣格爾,視力敏銳、在高空傲視的猛禽之王。
+fox,,,n.,狐狸,cunning|狡猾的,The clever fox hid in the thick bush to escape hunters.,狡猾聰明的狐狸躲進濃密灌木叢躲避獵人。,fox (o 閉音節發短母音 /ɒ/),[fɑːks] 法克斯,毛皮蓬鬆、生性機敏的犬科野生動物。
+frog,,,n.,青蛙,croak|呱呱叫,A green frog jumped into the pond with a splash.,一隻綠色的青蛙撲通一聲跳進了池塘。,frog (o 閉音節發短母音 /ɒ/),[frɑːɡ] 夫拉格,兩棲生活、擅長彈跳且以鳴叫聞名。
+goat,,,n.,山羊,sheep|綿羊,Mountain goats can climb steep rocks with incredible balance.,山羊能以驚人的平衡感攀登陡峭岩壁。,goat (oa 發長母音 /oʊ/),[ɡoʊt] 夠特,長有下巴山羊鬍與雙角的食草動物。
+goose,,,n.,鵝,geese|鵝(複數),The mother goose hissed to protect her baby goslings.,鵝媽媽發出嘶嘶聲來保護牠的雛鵝寶寶。,goose (oo 發長母音 /uː/ + 魔術 e 讓母音發長母音 /oʊ/),[ɡuːs] 古斯,脖子修長、叫聲響亮的大型家禽。
+hen,,,n.,母雞,egg|雞蛋,The hen laid three fresh brown eggs this morning.,這隻母雞今天早上下了三顆新鮮的棕色蛋。,hen (e 閉音節發短母音 /ɛ/),[hɛn] 黑恩,專門生蛋孵雛的家禽母鳥。
+hippo,,,n.,河馬,hippopotamus|河馬(全稱),The hippo spent most of the hot day soaked in the muddy water.,河馬在大熱天大部分時間都泡在泥水裡。,hip/po (i 閉音節發短母音 /ɪ/),[hɪpoʊ] 希破,體型碩大、喜愛浸泡在水中的非洲動物。
+kangaroo,,,n.,袋鼠,pouch|育兒袋,Mother kangaroo keeps her joey safe inside her front pouch.,袋鼠媽媽把幼崽安全護在前面的育兒袋中。,kan/ga/roo (ng 發後鼻音 /ŋ/ + oo 發長母音 /uː/ + ar 發捲舌長母音 /ɑːr/),[kæŋɡɜːruː] 凱恩格烏,後腿發達善於跳躍、具有育兒袋。
+kitten,,,n.,小貓,cat|貓,The fluffy kitten was playing with a ball of wool.,毛茸茸的小貓正開心地玩著毛線球。,kit/ten (e 閉音節發短母音 /ɛ/),[kɪtən] 科特恩,剛出生幼小的可愛貓咪。
+koala,,,n.,無尾熊,eucalyptus|尤加利樹,The sleepy koala spent twenty hours a day resting in eucalyptus trees.,愛睡覺的無尾熊一天花二十小時在尤加利樹上。,ko/a/la (oa 發長母音 /oʊ/),[koʊɑːlə] 扣阿勒,澳洲特有、抱著樹幹啃食尤加利葉。
+mosquito,,,n.,蚊子,bite|叮咬,Use mosquito repellent when you go camping in summer.,夏天到戶外露營時請噴防蚊液。,mos/qui/to (qu 發複合音 /kw/),[məskiːtoʊ] 默斯奇投,夏季嗡嗡擾人、叮咬吸血的小昆蟲。
+owl,,,n.,貓頭鷹,night|夜晚,The wise owl stayed awake all night watching the woods.,聰明的貓頭鷹整夜保持清醒守護著森林。,owl (ow 發雙母音 /aʊ/),[aʊl] 奧爾,大眼睛夜行性鳥類，象徵智慧。
+panda,,,n.,大貓熊,bamboo|竹子,The giant panda sat on the lawn happily chewing green bamboo.,大貓熊坐在草地上開心地嚼著綠竹。,pan/da (a 閉音節發短母音 /æ/),[pændə] 派恩德,黑白相間、圓滾滾受人喜愛的珍稀動物。
+parrot,,,n.,鸚鵡,imitate|模仿,The colorful parrot can imitate the words spoken by its owner.,這隻色彩斑斕的鸚鵡能模仿主人說的話。,par/rot (ar 發捲舌長母音 /ɑːr/),[pɛrət] 佩熱特,羽毛艷麗、具備學舌能力的花鳥。
+pigeon,,,n.,鴿子,peace|和平,Flocks of white pigeons gathered in the city square.,成群的白鴿聚集在城市廣場上休憩。,pi/geon (e 閉音節發短母音 /ɛ/),[pɪdʒən] 匹吉恩,象徵和平與友善的溫馴鳥類。
+puppy,,,n.,小狗,dog|狗,The playful puppy wagged its tail when I entered the room.,當我走進房間時，活潑的小狗搖起了尾巴。,pup/py (-y 字尾發短母音 /i/),[pəpiː] 珀皮,剛滿月天真爛漫的小型幼犬。
+rat,,,n.,大老鼠,mouse|小老鼠,The street cat chased the big rat down the dark alley.,街貓在陰暗巷弄裡追趕著那隻大老鼠。,rat (a 閉音節發短母音 /æ/),[ræt] 萊特,比 mouse 體型更大、尾巴粗長的老鼠。
+rooster,,,n.,公雞,crow|啼叫,The rooster crowed loudly at dawn to wake the whole village.,公雞在黎明時分大聲啼叫，喚醒了整個村莊。,roos/ter (-er 結尾發捲舌弱讀 /ər/ + oo 發長母音 /uː/),[ruːstɜːr] 如斯特,頭頂鮮紅雞冠、引吭高歌的公雞。
+seal,,,n.,海豹 (v.封閉蓋印),ocean|海洋,The seal clapped its flippers and slid into the cold water.,海豹拍打鰭足，順暢滑入冰涼的海水中。,seal (ea 發長母音 /iː/),[siːl] 西爾,流線圓滑體型、棲息極地海洋的動物。
+shark,,,n.,鯊魚,teeth|牙齒,The great white shark is a powerful ocean predator.,大白鯊是海洋中威力驚人的頂級掠食者。,shark (sh 發擦音 /ʃ/ + ar 發捲舌長母音 /ɑːr/),[ʃɑːrk] 夏爾克,背鰭突出水面、齒牙鋒利的海中霸主。
+snail,,,n.,蝸牛,slow|緩慢的,A small snail was crawling slowly on the wet garden leaf.,一隻小蝸牛在花園潮濕的葉子上緩慢爬行。,snail (ai 發長母音 /eɪ/),[sneɪl] 斯內爾,揹著螺紋外殼、步履極其悠慢的小生物。
+spider,,,n.,蜘蛛,web|蜘蛛網,A tiny spider was spinning a delicate web in the corner.,一隻小蜘蛛正在角落織著精緻的蛛網。,spi/der (-er 結尾發捲舌弱讀 /ər/),[spaɪdɜːr] 斯派德,具有八隻步足、善於結網捕蟲的節肢動物。
+swan,,,n.,天鵝,lake|湖泊,The beautiful white swan floated gracefully across the calm lake.,美麗的白天鵝優雅地在平靜的湖面上漂游。,swan (a 閉音節發短母音 /æ/),[swɑːn] 斯瓦恩,姿態高雅、頸項修長的純白水鳥。
+turkey,,,n.,火雞,thanksgiving|感恩節,Americans traditionally eat roast turkey on Thanksgiving Day.,美國人傳統上在感恩節吃烤火雞慶祝。,tur/key (ir/ur 發捲舌長母音 /ɜːr/),[tɜːrkiː] 特奇,首字母大寫 Turkey 指土耳其，小寫為火雞。
+turtle,,,n.,海龜、陸龜,shell|外殼,The sea turtle crawled back to the ocean after laying eggs.,海龜產卵完畢後緩慢爬回大海懷抱。,tur/tle (ir/ur 發捲舌長母音 /ɜːr/),[tɜːrtəl] 特特爾,身披厚重硬殼、象徵長壽的爬蟲類。
+whale,,,n.,鯨魚,mammal|哺乳動物,The blue whale is the largest living animal on planet Earth.,藍鯨是地球上現存體型最大的哺乳動物。,whale (wh 發 /w/ + 魔術 e 讓母音發長母音 /eɪ/),[weɪl] 威爾,在海面噴出高聳水柱的海洋巨獸。
+wolf,,,n.,狼,wolves|狼群(複數),The gray wolf howled loudly at the full silver moon.,灰狼在銀色滿月下發出淒厲悠長的嚎叫。,wolf (o 閉音節發短母音 /ɒ/),[wʊlf] 烏烏爾夫,複數型為不規則變化 wolves。
+zebra,,,n.,斑馬,stripes|條紋,Zebras have unique black-and-white stripes like human fingerprints.,斑馬擁有黑白條紋，如同人類指紋般獨一無二。,ze/bra (a 閉音節發短母音 /æ/),[ziːbrə] 齊布熱,原產非洲草原、滿身條紋的奇蹄目動物。
+nature,,,n.,大自然、本質,natural|自然的,Spending time in nature helps relieve everyday school stress.,置身於大自然中能幫助舒緩日常課業壓力。,na/ture (-ture 發 /tʃər/ + ir/ur 發捲舌長母音 /ɜːr/ + 魔術 e 讓母音發長母音 /uː/ 或 /juː/),[neɪtʃɜːr] 內徹,孕育萬物生生不息的自然環境。
+forest,,,n.,森林,trees|樹木,The ancient forest is home to hundreds of bird species.,這座古老的森林是數百種鳥類的棲息地。,for/est (or 發捲舌長母音 /ɔːr/),[fɔːrəst] 佛熱斯特,林木茂密遮天蔽日的廣闊林區。
+woods,,,n.,樹林、小森林,wood|木材,We took a peaceful walk through the autumn woods.,我們在秋日的樹林裡踏著落葉悠閒漫步。,woods (oo 發短母音 /ʊ/),[wʊdz] 烏烏德茲,比 forest 範圍較小的林間區域。
+branch,,,n.,樹枝、分部,tree|樹木,A little squirrel was jumping from branch to branch.,一隻小松鼠在樹枝與樹枝之間靈巧跳躍。,branch (ch 發塞擦音 /tʃ/),[bræntʃ] 布萊恩曲,從主幹向外伸展出的分枝。
+leaf,,,n.,樹葉,leaves|樹葉(複數),The maple leaf turned bright crimson in early November.,楓葉在十一月初轉成了鮮艷的深紅色。,leaf (ea 發長母音 /iː/),[liːf] 李夫,複數型為 leaves，植物進行光合作用的綠葉。
+plant,,,n.,植物 (v.種植),plantation|種植園,Water your house plants twice a week to keep them green.,每週給你的室內盆栽澆水兩次以保常青。,plant (a 閉音節發短母音 /æ/),[plænt] 普萊恩特,在泥土中生根發芽的綠色生物。
+root,,,n.,根部、根本,grow|生長,The ancient tree has deep roots firmly anchored in the ground.,這棵古老大樹的根深深扎進地底穩固支撐。,root (oo 發長母音 /uː/),[ruːt] 如特,深埋地底吸取養分水分的生命之源。
+seed,,,n.,種子,plant|植物,Plant the seed in rich soil and expose it to sunlight.,將種子播在肥沃的土壤裡並給予陽光照拂。,seed (ee 發長母音 /iː/),[siːd] 西德,孕育新生命的微小顆粒。
+rose,,,n.,玫瑰花,flower|花朵,He gave his mother a fragrant red rose on Mother's Day.,他在母親節送給媽媽一朵芬芳的紅玫瑰。,rose (魔術 e 讓母音發長母音 /oʊ/),[roʊz] 柔茲,象徵熱烈愛意與美麗的花朵。
+bamboo,,,n.,竹子,panda|貓熊,Bamboo grows very fast and is used to make eco-friendly furniture.,竹子生長迅速，常用於製作環保家具。,bam/boo (oo 發長母音 /uː/),[bæmbuː] 百姆布,節節高升、中空有節的常青植物。
+mud,,,n.,泥巴、爛泥,muddy|泥濘的,His sports shoes were completely covered in wet brown mud.,他的運動鞋完全沾滿了濕漉漉的棕色泥巴。,mud (u 閉音節發短母音 /ʌ/),[məd] 默德,泥土與水混合攪拌的黏稠物質。
+sand,,,n.,沙子、沙灘,sandy|多沙的,We built a giant sandcastle on the golden beach sand.,我們在金黃色的沙灘上築起了一座巨大沙堡。,sand (a 閉音節發短母音 /æ/),[sænd] 賽恩德,岩石風化研磨而成的細微砂粒。
+stone,,,n.,石頭、石子,rock|岩石,He skipped a flat stone across the smooth surface of the pond.,他朝著平靜的池塘水面打起水漂飛石。,stone (魔術 e 讓母音發長母音 /oʊ/),[stoʊn] 斯投恩,地表隨處可見的硬質岩石碎塊。
+rock,,,n.,岩石、搖滾樂 (v.搖晃),rocky|多岩石的,Climbing over the sharp rocks along the coast was difficult.,攀越海岸邊尖銳嶙峋的岩石相當艱難。,rock (ck 發塞音 /k/),[rɑːk] 拉克,質地堅硬龐大的天然礦石塊體。
+ocean,,,n.,大洋、極廣大的海洋,Pacific Ocean|太平洋,The Pacific Ocean is the largest and deepest ocean on Earth.,太平洋是地球上最龐大且深邃的大洋。,o/cean (ea 發長母音 /iː/),[oʊʃən] 歐舍恩,全球三大洋五大洋級別的浩瀚汪洋。
+stream,,,n.,小溪、溪流,water|水,Fresh cold water was trickling down the mountain stream.,清澈冰涼的水正沿著山間小溪潺潺流淌。,stream (str- 三合子音群 + ea 發長母音 /iː/),[striːm] 斯特瑞姆,寬度窄小、水流清冽的小水路。
+waterfall,,,n.,瀑布,water|水,The roaring waterfall poured down from the hundred-meter cliff.,轟鳴作響的瀑布自百米懸崖奔瀉而下。,wa/ter/fall (er 發捲舌音 /ɜːr/),[wɔːtɜːrfɔːl] 沃特佛爾,water (水) + fall (落下)。
+island,,,n.,島嶼,ocean|海洋,Taiwan is a beautiful island rich in natural biodiversity.,台灣是一座富含豐富自然生物多樣性的美麗島嶼。,is/land (a 閉音節發短母音 /æ/),[aɪlənd] 愛勒恩德,s 不發音，四面環海的陸地陸塊。
+valley,,,n.,山谷、峽谷,hill|山丘,A peaceful farming village was nestled deep in the green valley.,一座寧靜純樸的農村坐落在深邃翠綠的山谷之中。,val/ley (a 閉音節發短母音 /æ/),[væliː] 威李,兩山之間夾持的平緩凹陷平地。
+spring,,,n.,春天、泉水 (v.跳躍),season|季節,Cherry blossoms bloom everywhere during early spring.,櫻花在初春時分於各地盛開綻放。,spring (spr- 三合子音群 + ng 發後鼻音 /ŋ/),[sprɪŋ] 斯普瑞恩,萬物復甦、春暖花開的季節。
+summer,,,n.,夏天,hot|熱的,Summer vacations are perfect for beach trips and ice treats.,暑假最適合安排沙灘旅遊與品嚐冰品。,sum/mer (-er 結尾發捲舌弱讀 /ər/),[səmɜːr] 瑟默,烈日當空、蟬鳴四起的炎熱夏日。
+autumn,,,n.,秋天,fall|秋天,The golden leaves fall gently on the street in late autumn.,深秋時分，金黃色的樹葉輕柔飄落街頭。,au/tumn (au/aw 發長母音 /ɔː/),[ɔːtəm] 奧特姆,秋高氣爽、碩果累累的收穫之季。
+winter,,,n.,冬天,cold|寒冷的,Many animals hibernate to survive the harsh winter cold.,許多動物冬眠以度過嚴冬的酷寒考驗。,win/ter (-er 結尾發捲舌弱讀 /ər/),[wɪntɜːr] 威恩特,銀裝素裹、氣溫最低的嚴寒季節。
+season,,,n.,季節,spring|春天,Taiwan enjoys four distinct and pleasant seasons throughout the year.,台灣一年四季季候分明且宜人舒適。,sea/son (ea 發長母音 /iː/),[siːzən] 西澤恩,春夏秋冬四季循環遞嬗。
+rainbow,,,n.,彩虹,rain|雨,A bright rainbow arched across the blue sky after the storm.,暴風雨過後，一道亮麗的彩虹橫跨蔚藍晴空。,rain/bow (ai 發長母音 /eɪ/ + ow 發雙母音 /aʊ/),[reɪnboʊ] 瑞恩波,rain (雨) + bow (弧形拱橋)。
+thunder,,,n.,雷聲 (v.打雷),lightning|閃電,Loud thunder rattled the glass windows of our apartment.,巨大的雷聲震得我們公寓的玻璃窗嗡嗡作響。,thun/der (th 發無聲咬舌音 /θ/ + -er 結尾發捲舌弱讀 /ər/),[θəndɜːr] 瑟厄恩德,閃電過後空氣瞬間膨脹傳出的隆隆巨響。
+balcony,,,n.,陽台,apartment|公寓,Mom placed three flowering pots on the sunny balcony.,媽媽在陽光明媚的陽台上擺了三個花盆。,bal/co/ny (-y 字尾發短母音 /i/),[bælkəniː] 百爾克妮,房屋向外伸展、遠眺景觀的露台。
+basement,,,n.,地下室,ground|地面,The building has a secure underground parking basement.,這棟大樓設有安全的地下停車場。,base/ment (-ment 名詞字尾弱讀 /mənt/),[beɪsmənt] 貝斯默恩特,base (基底) + -ment，建築物地平面以下。
+garden,,,n.,花園、庭院,gardener|園丁,Grandpa spends every morning tending to his rose garden.,爺爺每天早晨都花時間照料他的玫瑰花園。,gar/den (ar 發捲舌長母音 /ɑːr/),[ɡɑːrdən] 嘎爾德恩,栽種花木蔬果的美麗戶外園地。
+yard,,,n.,院子、碼 (長度),backyard|後院,Children were happily throwing frisbees in the front yard.,孩子們在前院開心地互相丟擲飛盤。,yard (ar 發捲舌長母音 /ɑːr/),[jɑːrd] 耶阿爾德,房屋周圍圍繞的開闊空地。
+ceiling,,,n.,天花板,floor|地板,A crystal chandelier was hanging from the high ceiling.,一盞水晶吊燈高高垂掛在挑高的天花板上。,ceil/ing (ng 發後鼻音 /ŋ/),[siːlɪŋ] 西里恩,室內空間頂部的封閉結構面。
+roof,,,n.,屋頂,house|房子,Heavy rainfall leaked through the cracked roof shingles.,滂沱大雨透過破損的屋頂瓦片漏了進來。,roof (oo 發長母音 /uː/),[ruːf] 如夫,覆蓋在建築最上方遮風擋雨的頂蓋。
+stairs,,,n.,樓梯 (複數),climb|爬,Walking up the stairs instead of using the elevator burns calories.,多走樓梯少坐電梯能消耗熱量促進健康。,stairs (ai 發長母音 /eɪ/ + ir/ur 發捲舌長母音 /ɜːr/),[stɛrz] 斯特爾茲,階梯式的上下樓步行通道。
+sofa,,,n.,沙發、長沙發,couch|沙發,Dad fell asleep comfortably on the living room sofa.,爸爸在客廳的沙發上舒服地睡著了。,so/fa (a 閉音節發短母音 /æ/),[soʊfə] 搜佛,鋪有柔軟坐墊靠背的長椅。
+armchair,,,n.,扶手椅,sofa|沙發,Grandpa likes reading the morning newspaper in his leather armchair.,爺爺喜歡坐在他的皮質扶手椅上讀晨報。,arm/chair (ch 發塞擦音 /tʃ/ + ai 發長母音 /eɪ/ + ar 發捲舌長母音 /ɑːr/),[ɑːrmtʃɛr] 阿爾姆徹爾,兩側附有手臂支撐處的個人沙發椅。
+mirror,,,n.,鏡子,reflection|倒影,Look in the mirror to make sure your uniform is neat.,照照鏡子以確認你的校服儀容整潔。,mir/ror (-or 結尾發捲舌弱讀 /ər/ + ir/ur 發捲舌長母音 /ɜːr/),[mɪrɜːr] 米日,反射光線映照容貌的光滑玻璃。
+blanket,,,n.,毛毯、毯子,warm|溫暖的,Cover yourself with a thick woolen blanket to keep warm.,蓋上一條厚厚的羊毛毯子以防著涼保暖。,blan/ket (nk 發後鼻音群 /ŋk/),[blæŋkət] 布萊恩克特,寒冷時保溫禦寒的厚實鋪蓋。
+pillow,,,n.,枕頭,sleep|睡覺,A supportive soft pillow ensures a good night's restful sleep.,一個具良好支撐力的柔軟枕頭能確保一夜好眠。,pil/low (ow 發長母音 /oʊ/),[pɪloʊ] 匹樓,睡眠時托墊頭頸部的鬆軟寢具。
+lamp,,,n.,檯燈、燈具,light|光線,Turn on the desk lamp when you study to protect your eyes.,讀書時請打開檯燈以保護視力健康。,lamp (a 閉音節發短母音 /æ/),[læmp] 萊姆普,提供室內照明的燈管燈泡裝置。
+shelf,,,n.,置物架、架子,shelves|架子(複數),He organized his textbooks neatly on the top shelf.,他把教科書整整齊齊地擺在最上層的書架上。,shelf (sh 發擦音 /ʃ/),[ʃɛlf] 謝爾夫,複數型為 shelves，固定在牆上或櫃子陳列物品的板架。
+drawer,,,n.,抽屜,desk|書桌,Keep your passport and keys safely in the locked desk drawer.,請將護照和鑰匙妥善鎖在書桌抽屜中保管。,draw/er (-er 結尾發捲舌弱讀 /ər/ + au/aw 發長母音 /ɔː/),[drɔːr] 德羅爾,拉出推入、存放隨身小物的隔層箱體。
+closet,,,n.,壁櫥、衣櫃,wardrobe|衣櫥,Hang your winter coats inside the wooden bedroom closet.,將你的冬季外套掛進臥室的木製衣櫥裡。,clos/et (e 閉音節發短母音 /ɛ/),[klɑːzət] 克拉澤特,嵌入牆壁或獨立設置的衣物收納空間。
+curtain,,,n.,窗簾、門簾,window|窗戶,Draw the curtains to block the harsh afternoon glare.,拉上窗簾擋住午後刺眼的強烈陽光。,cur/tain (ir/ur 發捲舌長母音 /ɜːr/),[kɜːrtən] 克特恩,懸掛於窗前調節光線與保護隱私的布幔。
+mat,,,n.,地墊、墊子,door|門,Wipe your wet shoes on the welcome doormat before entering.,進門前請先在迎賓地墊上把濕鞋底擦乾淨。,mat (a 閉音節發短母音 /æ/),[mæt] 邁特,鋪設於地面防止髒污或滑倒的厚墊。
+rug,,,n.,地毯、小塊毛毯,carpet|大地毯,The fluffy wool rug kept our bare feet warm in winter.,毛茸茸的羊毛小地毯在冬天溫暖著我們的光腳丫。,rug (u 閉音節發短母音 /ʌ/),[rəɡ] 熱格,裝飾室內、提升腳感舒適的小塊地毯。
+towel,,,n.,毛巾、浴巾,dry|擦乾,Dry your wet hands with a clean cotton towel.,用乾淨的純棉毛巾把濕手擦乾。,tow/el (ow 發雙母音 /aʊ/),[taʊəl] 套厄爾,洗漱擦拭水漬的吸水織物。
+soap,,,n.,肥皂、香皂,wash|清洗,Wash your hands thoroughly with soap and water before meals.,用餐前請用肥皂和清水把雙手徹底洗乾淨。,soap (oa 發長母音 /oʊ/),[soʊp] 搜普,去除油污污漬的基礎清潔用品。
+faucet,,,n.,水龍頭,water|水,Don't forget to turn off the water faucet tightly after washing.,洗完手後千萬別忘了把水龍頭旋緊關好。,fau/cet (au/aw 發長母音 /ɔː/),[fɔːsət] 佛瑟特,控制管道出水流量的閥門把手。
+tub,,,n.,浴缸、盆,bath|洗澡,Soaking in a hot water tub relaxes tired muscles after work.,下班後泡在熱水浴缸裡能讓緊繃疲憊的肌肉放鬆。,tub (u 閉音節發短母音 /ʌ/),[təb] 特布,盛裝溫熱池水進行全身浸泡沐浴的缸槽。
+gate,,,n.,大門、柵門、登機門,door|門,The school security guard locked the main gate at five o'clock.,學校警衛在五點整鎖上了學校的正門大門。,gate (魔術 e 讓母音發長母音 /eɪ/),[ɡeɪt] 給特,庭院外圍或大型通道的堅固出入門戶。
+wall,,,n.,牆壁、城牆,brick|磚塊,We hung a beautiful family portrait on the white living room wall.,我們在客廳的白牆上懸掛了一幅溫馨的全家福照。,wall (a 閉音節發短母音 /æ/),[wɔːl] 沃爾,劃分建築內部空間與支撐載重的直立結構。
+floor,,,n.,地板、樓層,ground|地面,Our classroom is on the third floor of the academic building.,我們的教室位在教學大樓的第三層樓。,floor (oo 發長母音 /uː/),[flɔːr] 夫羅爾,供人踩踏行走或標明大樓垂直層次。
+airport,,,n.,機場、航空站,plane|飛機,We arrived at Taoyuan International Airport two hours before our flight.,我們在班機起飛前兩小時抵達桃園國際機場。,air/port (a- 非重音弱讀 Schwa /ə/ + ai 發長母音 /eɪ/ + or 發捲舌長母音 /ɔːr/),[ɛrpɔːrt] 艾爾頗爾特,air (空中) + port (港口)。
+bakery,,,n.,麵包店、烘焙坊,bake|烘烤,The aroma of fresh bread drew customers into the neighborhood bakery.,剛出爐麵包的濃郁香氣吸引顧客走進社區麵包店。,bak/e/ry (-y 字尾發短母音 /i/ + er 發捲舌音 /ɜːr/),[beɪkɜːriː] 貝克衣,bake + -ry，烘焙麵包點心的店鋪。
+bookstore,,,n.,書店,book|書籍,I love spending Sunday afternoons browsing new releases at the bookstore.,我喜歡在週日下午逛書店翻閱新出版的書籍。,book/store (oo 發短母音 /ʊ/ + or 發捲舌長母音 /ɔːr/ + 魔術 e 讓母音發長母音 /oʊ/),[bʊkstɔːr] 布克斯托爾,book (書) + store (商店)。
+church,,,n.,教堂、教會,temple|寺廟,The ringing of bells from the stone church echoed through the quiet valley.,石造教堂傳出的鐘聲在寧靜山谷間悠揚迴盪。,church (ch 發塞擦音 /tʃ/ + ir/ur 發捲舌長母音 /ɜːr/),[tʃɜːrtʃ] 徹曲,信徒聚集禱告禮拜的宗教場所。
+factory,,,n.,工廠,worker|工人,The electronic factory manufactures computer chips for export overseas.,這家電子工廠生產電腦晶片外銷海外。,fac/to/ry (-y 字尾發短母音 /i/ + or 發捲舌長母音 /ɔːr/),[fæktɜːriː] 費克特衣,集中大型機具大量生產商品的基地。
+hotel,,,n.,飯店、旅館,room|房間,We booked a cozy sea-view room at a resort hotel in Kenting.,我們在墾丁的一家度假飯店預訂了溫馨的海景房。,ho/tel (e 閉音節發短母音 /ɛ/),[hoʊtɛl] 後特爾,出外旅遊出差提供短期住宿的旅舍。
+museum,,,n.,博物館、美術館,art|藝術,The National Palace Museum houses thousands of ancient historical treasures.,國立故宮博物院收藏著數以千計的古代珍貴文物。,mu/se/um (e 閉音節發短母音 /ɛ/),[mjuːziːəm] 姆耶烏齊厄姆,陳列展示歷史、文化與藝術展品的場館。
+police station,,,n.,警察局、派出所,police|警察,He went to the police station to report his lost motorcycle.,他去派出所報案協尋他遺失的機車。,po/lice sta/tion (-tion 發 /ʃən/),[pəliːs steɪʃən] 珀李斯 斯特舍恩,維持治安、受理報案的警察辦公機構。
+post office,,,n.,郵局,stamp|郵票,I went to the post office to mail an airmail package to Canada.,我去郵局寄了一個航空包裹給加拿大的朋友。,post of/fice (魔術 e 讓母音發長母音 /aɪ/),[poʊst ɔːfəs] 破斯特 奧佛斯,收發信件包裹與辦理儲匯的機構。
+restaurant,,,n.,餐廳、餐館,waiter|服務生,We celebrated Grandma's seventieth birthday at an Italian restaurant.,我們在一家義大利餐廳慶祝奶奶的七十歲大壽。,res/tau/rant (re- 字首發 /riː/ 或 /rɪ/ + au/aw 發長母音 /ɔː/ + ir/ur 發捲舌長母音 /ɜːr/),[rɛstɜːrɑːnt] 瑞斯特阿恩特,供應美味佳餚由服務生點餐送餐的店鋪。
+supermarket,,,n.,超級市場,market|市場,"Mom bought fresh vegetables, eggs, and milk from the local supermarket.",媽媽在當地的超級市場購買了新鮮蔬菜、雞蛋與牛奶。,su/per/mar/ket (ar 發捲舌長母音 /ɑːr/ + er 發捲舌音 /ɜːr/),[suːpɜːrmɑːrkɪt] 蘇珀馬爾科特,super + market，商品陳列整齊明亮的大型自選賣場。
+theater,,,n.,電影院、戲院,movie|電影,Let's meet in front of the movie theater at seven fifteen.,我們七點十五分在電影院門口集合見面吧。,the/a/ter (th 發有聲咬舌音 /ð/ + -er 結尾發捲舌弱讀 /ər/ + ea 發長母音 /iː/),[θiːətɜːr] 瑟衣厄特,設有大銀幕或表演舞台的影視場館。
+bridge,,,n.,橋樑、橋,river|河流,The suspension bridge connects the two mountain peaks over the deep river gorge.,這座吊橋橫跨深邃的河谷，連接兩座山峰。,bridge (e 閉音節發短母音 /ɛ/),[brɪdʒ] 布瑞吉,架設於河川峽谷上方連通兩岸的通路。
+corner,,,n.,街角、角落,turn|轉彎,There is a 24-hour convenience store right on the street corner.,街道轉角處就有一家二十四小時營業的便利商店。,cor/ner (-er 結尾發捲舌弱讀 /ər/ + or 發捲舌長母音 /ɔːr/),[kɔːrnɜːr] 考爾諾,兩條道路交會處或室內牆角。
+sidewalk,,,n.,人行道,walk|走路,Pedestrians should always walk safely on the concrete sidewalk.,行人應該隨時安全走在堅固平坦的人行道上。,side/walk (a 閉音節發短母音 /æ/),[saɪdwɔːk] 塞德沃克,side (路邊) + walk (行走)。
+crosswalk,,,n.,斑馬線、行人穿越道,cross|穿越,Wait for the green walking signal before stepping onto the crosswalk.,踏上斑馬線前，請先等待綠色行人號誌亮起。,cross/walk (a 閉音節發短母音 /æ/),[krɑːswɑːk] 克拉斯瓦克,cross (穿越) + walk (行走)。
+highway,,,n.,公路、國道,drive|開車,Drive within the legal speed limit when traveling on the freeway and highway.,行駛於高速公路與國道上時請遵守速限行車。,high/way (igh 發長母音 /aɪ/ + ay 發長母音 /eɪ/),[haɪweɪ] 海威,high (高等級) + way (路)，幹道交通樞紐。
+avenue,,,n.,林蔭大道、大街,street|街道,Fifth Avenue in New York is famous for world-class luxury shopping.,紐約第五大道以世界級的奢華購物名店聞名。,av/e/nue (a- 非重音弱讀 Schwa /ə/),[ævənuː] 艾沃努,寬闊筆直、綠樹成蔭的壯觀大馬路。
+traffic,,,n.,交通、車流,jam|堵塞,Heavy traffic during rush hour delayed our arrival by thirty minutes.,尖峰時間的壅塞車流使我們遲到了三十分鐘。,traf/fic (a 閉音節發短母音 /æ/),[træfɪk] 特萊非克,車輛往來穿梭的交通運輸狀態。
+ticket,,,n.,車票、門票,buy|買,Remember to validate your train ticket before passing the turnstile gate.,通過剪票閘門前記得確認你的火車票已過卡。,tick/et (ck 發塞音 /k/),[tɪkət] 提克特,搭乘交通工具或觀賞表演的憑證收據。
+trip,,,n.,旅行、短程出行,travel|旅遊,We took a memorable three-day camping trip to Yilan last weekend.,上週末我們去宜蘭展開了難忘的三天露營之旅。,trip (i 閉音節發短母音 /ɪ/),[trɪp] 特瑞普,自出發至返家短暫愉快的出遊行程。
+travel,,,v./n.,旅行、旅遊,traveler|旅行者,She hopes to travel around European countries after graduation.,她期盼畢業後能夠環遊歐洲多個國家。,trav/el (a 閉音節發短母音 /æ/),[trævəl] 特萊沃爾,跨越地區或國境飽覽風土民情。
+map,,,n.,地圖,location|地點,Consult the subway map to find the fastest transfer route.,查閱捷運路網圖以找出最快速的轉乘路線。,map (a 閉音節發短母音 /æ/),[mæp] 邁普,縮圖呈現地理方位與路徑的指南。
+subway,,,n.,地鐵、捷運,MRT|捷運,Taking the underground subway is the fastest way to travel in Tokyo.,搭乘地下鐵是遊覽東京最快捷省時的交通方式。,sub/way (ay 發長母音 /eɪ/),[səbweɪ] 瑟布威,sub (地底) + way (路)。
+taxi,,,n.,計程車,cab|計程車,We hailed a yellow taxi on the street because it started pouring.,因為開始下起暴雨，我們在街上招了一輛計程車。,tax/i (a 閉音節發短母音 /æ/),[tæksiː] 泰克西,隨招隨停按表計費的專用客車。
+motorcycle,,,n.,重型機車、摩托車,scooter|機車,He bought a sleek motorcycle and wore a sturdy safety helmet.,他買了一輛酷炫的重型機車，並戴上堅固的安全帽。,mo/tor/cy/cle (or 發捲舌長母音 /ɔːr/),[moʊtɜːrsaɪkəl] 謀特塞克爾,motor (發動機) + cycle (輪車)。
+scooter,,,n.,機車、滑板車,ride|騎,Scooters are the most common and convenient personal vehicles in Taiwan.,機車是全台灣最普遍且靈活便利的個人代步工具。,scoot/er (-er 結尾發捲舌弱讀 /ər/ + oo 發長母音 /uː/),[skuːtɜːr] 斯庫特,在車陣中自如穿梭的輕型機車。
+truck,,,n.,卡車、貨車,driver|司機,A large logistics truck delivered five heavy boxes to our warehouse.,一輛大型物流卡車送來了五大重箱貨物到我們倉庫。,truck (ck 發塞音 /k/),[trək] 特熱克,載運大宗笨重物資與貨物的車輛。
+airplane,,,n.,飛機,flight|航班,The giant airplane took off smoothly into the evening clouds.,龐大的飛機平穩起飛，沒入晚霞雲彩之中。,air/plane (a- 非重音弱讀 Schwa /ə/ + ai 發長母音 /eɪ/ + ir/ur 發捲舌長母音 /ɜːr/),[ɛrpleɪn] 艾爾普雷恩,air (空中) + plane (滑翔機)。
+helicopter,,,n.,直升機,pilot|飛行員,The rescue helicopter landed quickly on the mountain peak to airlift the hiker.,搜救直升機迅速降落山頂，緊急空運接運受傷山友。,hel/i/cop/ter (-er 結尾發捲舌弱讀 /ər/),[hɛlɪkɑːptɜːr] 黑里卡普特,靠頂部旋翼垂直起降的空中飛行載具。
+traffic light,,,n.,紅綠燈、交通號誌,red light|紅燈,Stop your car when the traffic light turns red; safety comes first.,交通號誌變紅燈時請停車，行車安全第一。,traf/fic light (igh 發長母音 /aɪ/),[træfɪk laɪt] 特萊非克 賴特,指揮路口車流秩序的紅黃綠三色號誌。
+actor,,,n.,男演員,actress|女演員;act|表演,The famous Hollywood actor starred in an exciting action movie.,那位知名好萊塢男演員主演了一部精彩刺激的動作電影。,ac/tor (a- 非重音弱讀 Schwa /ə/ + -or 結尾發捲舌弱讀 /ər/),[æktɜːr] 艾克特,act (表演) + -or，專業電影戲劇男演員。
+actress,,,n.,女演員,actor|男演員,The young actress won Best Actress for her brilliant performance.,那位年輕女演員因其精湛演出榮獲最佳女主角獎。,ac/tress (a- 非重音弱讀 Schwa /ə/),[æktrəs] 艾克特熱斯,act + -ress，專業女性演員。
+artist,,,n.,藝術家、畫家,art|藝術,The talented artist painted a vivid landscape with watercolors.,那位才華洋溢的藝術家用水彩繪製了生動逼真的風景畫。,art/ist (ar 發捲舌長母音 /ɑːr/),[ɑːrtəst] 阿爾特斯特,art (藝術) + -ist (大師/專家)。
+author,,,n.,作家、作者,book|書,The bestselling author signed copies of her new book for readers.,這位暢銷書作家在簽書會上為熱情讀者親筆簽名。,au/thor (th 發無聲咬舌音 /θ/ + -or 結尾發捲舌弱讀 /ər/ + au/aw 發長母音 /ɔː/),[ɔːθɜːr] 奧瑟爾,撰寫出版著作文學的創作者。
+baker,,,n.,麵包師、烘焙師,bakery|麵包店,The friendly baker wakes up at four every morning to knead fresh dough.,親切的麵包師每天清晨四點起床揉捏新鮮麵團。,bak/er (-er 結尾發捲舌弱讀 /ər/),[beɪkɜːr] 貝克,bake (烘焙) + -er。
+banker,,,n.,銀行家、銀行主管,bank|銀行,My uncle is a senior banker who manages financial investments.,我的叔叔是一位資深銀行主管，負責管理金融投資。,bank/er (nk 發後鼻音群 /ŋk/ + -er 結尾發捲舌弱讀 /ər/),[bæŋkɜːr] 百恩克,bank + -er。
+barber,,,n.,理髮師 (男士理髮),haircut|剪髮,The experienced barber trimmed my hair neatly in ten minutes.,那位經驗豐富的理髮師在十分鐘內把我頭髮修剪得俐落整齊。,bar/ber (-er 結尾發捲舌弱讀 /ər/ + ar 發捲舌長母音 /ɑːr/),[bɑːrbɜːr] 巴爾伯,專門為男性修剪頭髮刮鬍子的師傅。
+clerk,,,n.,店員、辦事員,shop|商店,The supermarket clerk scanned all my items quickly at checkout.,超市收銀店員在結帳櫃檯飛快地掃描了我買的所有商品。,clerk (er 發捲舌音 /ɜːr/),[klɜːrk] 克勒克,在店面櫃檯提供服務的從業人員。
+cook,,,n.,廚師 (v.烹飪),chef|主廚,The school cafeteria cook prepared healthy meals for five hundred students.,學校餐廳的廚師為五百位學生準備了營養健康的餐點。,cook (oo 發短母音 /ʊ/),[kʊk] 克烏克,烹飪餐點的掌廚師傅。注意：cooker 是指炊具鍋具！
+driver,,,n.,司機、駕駛員,drive|開車,Our school bus driver always drives carefully to keep us safe.,我們的校車司機開車總是特別小心以確保大家安全。,driv/er (-er 結尾發捲舌弱讀 /ər/),[draɪvɜːr] 德賴沃,drive + -er，掌控方向盤的安全守護者。
+engineer,,,n.,工程師,engine|引擎,Software engineers design useful smartphone apps for millions of users.,軟體工程師為數百萬用戶設計方便好用的手機應用程式。,en/gi/neer (ng 發後鼻音 /ŋ/ + -er 結尾發捲舌弱讀 /ər/ + ee 發長母音 /iː/),[ɛndʒənɪr] 艾恩吉尼爾,engine (引擎) + -eer，精通專業工程技術的人才。
+farmer,,,n.,農夫、農民,farm|農場,The hardworking farmer grows sweet organic vegetables in the field.,辛勤的農夫在農田裡耕種甘美甜脆的有機蔬菜。,farm/er (-er 結尾發捲舌弱讀 /ər/ + ar 發捲舌長母音 /ɑːr/),[fɑːrmɜːr] 法爾默,farm + -er，在大地上播種耕耘的農人。
+fisherman,,,n.,漁夫、漁民,fish|魚,The brave fisherman sailed out to sea before sunrise to catch tuna.,勇敢的漁夫在日出前揚帆出海捕撈鮪魚。,fish/er/man (sh 發擦音 /ʃ/ + er 發捲舌音 /ɜːr/),[fɪʃɜːrmæn] 非舍邁恩,出海捕魚維生勞動的討海人。
+guide,,,n.,導遊、指南 (v.引導),tour|旅遊,Our friendly tour guide explained the history of the ancient castle.,我們親切的導遊向大家解說了這座古老城堡的輝煌歷史。,guide (魔術 e 讓母音發長母音 /aɪ/),[ɡaɪd] 蓋德,為旅客引路指引方向的專業解說者。
+hairdresser,,,n.,美髮師、髮型設計師,salon|美髮沙龍,The skilled hairdresser styled my hair for the graduation ceremony.,技術純熟的髮型設計師為我的畢業典禮吹整了帥氣髮型。,hair/dress/er (-er 結尾發捲舌弱讀 /ər/ + ai 發長母音 /eɪ/ + ir/ur 發捲舌長母音 /ɜːr/),[hɛrdrɛsɜːr] 黑爾德瑞瑟,hair + dress + -er，打造精緻髮型的設計師。
+housewife,,,n.,家庭主婦,family|家庭,Being a caring housewife and mother takes a lot of time and patience.,做一位細心照顧全家的家庭主婦需要投入大量時間與愛心。,house/wife (ou 發雙母音 /aʊ/ + 魔術 e 讓母音發長母音 /aɪ/),[haʊswaɪf] 豪斯懷夫,house + wife，全心料理家務的核心支柱。
+journalist,,,n.,記者、新聞工作者,news|新聞,The brave journalist investigated environmental pollution issues.,那位勇敢的記者深入調查了工業環境污染的關鍵議題。,jour/nal/ist (ou 發雙母音 /aʊ/ + ir/ur 發捲舌長母音 /ɜːr/),[dʒɜːrnələst] 吉諾勒斯特,journal (期刊) + -ist，實地採訪報導新聞的從業人員。
+judge,,,n.,法官、裁判 (v.審判評斷),court|法庭,The fair judge listened to the arguments from both lawyers before deciding.,公正的法官在做出判決前仔細聆聽了雙方律師的辯護。,judge (e 閉音節發短母音 /ɛ/),[dʒədʒ] 吉吉,端坐法庭主持正義裁決的司法人員。
+lawyer,,,n.,律師,law|法律,You should consult an experienced lawyer before signing the contract.,在簽署這份合約之前，你應當先諮詢有經驗的專業律師。,law/yer (-er 結尾發捲舌弱讀 /ər/ + au/aw 發長母音 /ɔː/),[lɔːjɜːr] 羅耶爾,law (法律) + -yer，熟諳法條伸張權利的法律專家。
+mailman,,,n.,郵差、郵遞員,letter|信件,The post office mailman rides a green scooter to deliver letters.,郵局的郵差先生騎著綠色機車挨家挨戶投遞信件。,mail/man (ai 發長母音 /eɪ/),[meɪlmæn] 妹爾邁恩,mail + man，風雨無阻送信的綠衣使者。
+manager,,,n.,經理、管理者,manage|管理,The branch manager held a weekly meeting to discuss sales goals.,分公司經理主持了每週例會以討論本季業績目標。,man/a/ger (-er 結尾發捲舌弱讀 /ər/),[mænədʒɜːr] 邁諾吉,manage + -er，統合資源帶領團隊的主管。
+model,,,n.,模特兒、模型,fashion|時尚,The tall fashion model walked down the runway in a stylish gown.,高挑的時尚模特兒身穿時尚禮服走在伸展台上。,mod/el (e 閉音節發短母音 /ɛ/),[mɑːdəl] 馬德爾,展示潮流服飾或做示範標準的原型代表。
+musician,,,n.,音樂家、樂手,music|音樂,The street musician played sweet jazz melodies on his saxophone.,那位街頭音樂家用薩克斯風吹奏出悠揚動聽的爵士旋律。,mu/si/cian (a 閉音節發短母音 /æ/),[mjuːzɪʃən] 姆耶烏茲舍恩,music + -ian，精通音律演奏的天才人物。
+painter,,,n.,畫家、油漆工,paint|油漆/作畫,The landscape painter captured the golden sunset on canvas.,風景畫家在畫布上精準捕捉下了金黃夕陽的絕美光影。,paint/er (-er 結尾發捲舌弱讀 /ər/ + ai 發長母音 /eɪ/),[peɪntɜːr] 佩恩特,paint + -er，揮灑色彩彩繪世界的藝術創作者。
+pilot,,,n.,飛行員、機長,airplane|飛機,The experienced airplane pilot landed the aircraft safely during a storm.,經驗豐富的民航機飛行員在暴風雨中讓飛機安全平穩降落。,pi/lot (i 閉音節發短母音 /ɪ/),[paɪlət] 派勒特,在駕駛艙中掌控萬里航程的翱翔舵手。
+police officer,,,n.,警察、警官,police|警察,A police officer stopped the car for running a red light.,一名警察攔下了那輛闖紅燈違規的汽車。,po/lice of/fi/cer (-er 結尾發捲舌弱讀 /ər/),[pəliːs ɔːfəsɜːr] 珀李斯 奧佛瑟,維護社會安寧與治安法治的執法人員。
+reporter,,,n.,記者、通訊員,report|報導,TV news reporters interviewed eyewitnesses right at the scene.,電視新聞記者在事故現場第一時間採訪了目擊者。,re/port/er (re- 字首發 /riː/ 或 /rɪ/ + -er 結尾發捲舌弱讀 /ər/ + or 發捲舌長母音 /ɔːr/),[rɪpɔːrtɜːr] 瑞頗爾特,report + -er，負責向大眾傳達第一手實況的人。
+sailor,,,n.,水手、船員,sail|航行,The tough sailor spent six months navigating rough ocean waves.,堅韌的水手花了整整半年在大風大浪的大洋上破浪前行。,sail/or (-or 結尾發捲舌弱讀 /ər/ + ai 發長母音 /eɪ/),[seɪlɜːr] 塞勒,sail + -or，在船舶上各司其職的討海健兒。
+salesman,,,n.,業務員、銷售員,sell|賣,The enthusiastic car salesman explained the safety features in detail.,熱情的汽車銷售業務詳細介紹了該車款的各項安全配備。,sales/man (a 閉音節發短母音 /æ/),[seɪlzmən] 塞爾茲默恩,負責推廣拓展業務促成交易的商業人員。
+scientist,,,n.,科學家,science|科學,Scientists are working day and night to develop new medical vaccines.,科學家們日以繼夜全力研發對抗病毒的新型醫學疫苗。,sci/en/tist (e 閉音節發短母音 /ɛ/),[saɪəntɪst] 塞厄恩提斯特,science + -ist，探索自然客觀法則的求真學者。
+secretary,,,n.,秘書、助理,secret|秘密,The executive secretary organized the CEO's busy schedule efficiently.,行政秘書極有效率地安排了執行長繁忙的行程安排。,sec/re/tar/y (-y 字尾發短母音 /i/ + ar 發捲舌長母音 /ɑːr/),[sɛkrətɛriː] 賽克熱特瑞,secret (秘密) + -ary，掌握行政要務的得力助手。
+singer,,,n.,歌手、歌唱家,sing|唱歌,The talented pop singer sang her hit song with great passion.,那位才華出眾的流行歌手充滿激情地演唱了她的成名金曲。,sing/er (ng 發後鼻音 /ŋ/ + -er 結尾發捲舌弱讀 /ər/),[sɪŋɜːr] 西恩爾,sing + -er，用天籟歌聲感染人心的演藝人員。
+soldier,,,n.,軍人、士兵,army|軍隊,Brave soldiers defend the country's borders in wind and rain.,英勇的士兵在風雨中堅守崗位保衛國家邊疆安全。,sol/dier (-er 結尾發捲舌弱讀 /ər/),[soʊldʒɜːr] 搜爾吉,身穿迷彩服裝、保家衛國的武裝部隊成員。
+waiter,,,n.,男服務生,waitress|女服務生,The polite waiter poured hot water into my glass.,彬彬有禮的男服務生為我杯中注入溫水。,wait/er (-er 結尾發捲舌弱讀 /ər/ + ai 發長母音 /eɪ/),[weɪtɜːr] 威特,wait (伺候等待) + -er。
+waitress,,,n.,女服務生,waiter|男服務生,The friendly waitress recommended the house special steak.,那位親切的女服務生向我們熱情推薦了主廚特選牛排。,wait/ress (ai 發長母音 /eɪ/),[weɪtrəs] 威特熱斯,wait + -ress。
+worker,,,n.,工人、工作人員,work|工作,Construction workers wore yellow hard hats on the building site.,建築工人在施工工地上皆戴著黃色安全防護帽。,work/er (-er 結尾發捲舌弱讀 /ər/ + wor 發 /wɜːr/),[wɜːrkɜːr] 沃克,work + -er，在各行各業勤奮付出勞力的人。
+borrow,,,v.,借入、借用,lend|借出,Can I borrow your English textbook for the next period?,下一堂課我可以借用一下你的英文課本嗎？,bor/row (ow 發長母音 /oʊ/ + or 發捲舌長母音 /ɔːr/),[bɑːroʊ] 巴柔,向他人借用物品以備不時之需。
+lend,,,v.,借出、借給,lent|借出(過去式);borrow|借入,Could you please lend me your pencil for the math test?,數學考試能請你借我一支鉛筆嗎？,lend (e 閉音節發短母音 /ɛ/),[lɛnd] 萊恩德,將自己的物品主動借予他人使用。
+spend,,,v.,花費(時間、金錢),spent|花費(過去式),I usually spend two hours every weekend reading novels.,我每個週末通常花兩個小時看長篇小說。,spend (e 閉音節發短母音 /ɛ/),[spɛnd] 斯佩恩德,人 + spend + 時間/金錢 + on 物 / (in) V-ing。
+cost,,,v.,花費(金錢) (n.成本),cost|花費(三態同型),The new smartphone cost him nearly twenty thousand dollars.,這支新智慧型手機花了他將近兩萬元。,cost (o 閉音節發短母音 /ɒ/),[kɑːst] 卡斯特,物 + cost + 人 + 金額。三態同型：cost-cost-cost。
+pay,,,v.,支付、結帳 (n.工資),paid|付過錢(過去式),Did you pay for the movie tickets online in advance?,你事先在網路上付過這兩張電影票的錢了嗎？,pay (ay 發長母音 /eɪ/),[peɪ] 佩,人 + pay + 金額 + for 物。
+afford,,,v.,負擔得起、買得起,affordable|負擔得起的,The student budget cannot afford such expensive restaurant dinners.,學生的微薄預算實在負擔不起這麼昂貴的餐廳大餐。,af/ford (a- 非重音弱讀 Schwa /ə/ + or 發捲舌長母音 /ɔːr/),[əfɔːrd] 厄佛爾德,通常與 can/cannot 連用，表示財力或時間能夠承受。
+invite,,,v.,邀請,invitation|邀請函,She decided to invite all her classmates to her birthday party.,她決定邀請全班同學來參加她的慶生派對。,in/vite (in- 字首發 /in/ + 魔術 e 讓母音發長母音 /aɪ/),[ɪnvaɪt] 伊恩懷特,in- (進入) + vite (召喚)，熱情召喚他人同樂。
+accept,,,v.,接受、答應,refuse|拒絕,He was glad to accept the teacher's suggestion for improvement.,他欣然接受了老師提出的寶貴改進建議。,ac/cept (a- 非重音弱讀 Schwa /ə/),[æksɛpt] 艾克賽普特,敞開胸懷接納外界的饋贈或要求。
+refuse,,,v.,拒絕、謝絕,accept|接受,Never refuse to help a friend in serious need.,當朋友遭遇嚴重急難時，絕不要狠心拒絕伸出援手。,re/fuse (re- 字首發 /riː/ 或 /rɪ/ + 魔術 e 讓母音發長母音 /uː/ 或 /juː/),[rəfjuːz] 熱夫耶烏茲,堅定表示不接受或不願意配合。
+agree,,,v.,同意、贊同,disagree|不同意;agreement|協議,I completely agree with your opinion on environmental protection.,我完全贊同你在環境保護上的精闢見解。,a/gree (a- 非重音弱讀 Schwa /ə/ + ee 發長母音 /iː/),[əɡriː] 厄格瑞,agree with 表看法或立場達成共識。
+disagree,,,v.,不同意、反對,agree|同意,Scientists disagree on what caused the dinosaur extinction.,科學家們對於究竟是什麼導致恐龍滅絕意見分歧。,dis/a/gree (dis- 否定字首發 /dɪs/ + ee 發長母音 /iː/),[dɪsəɡriː] 迪瑟格瑞,dis- (否定) + agree，立場分歧不合。
+expect,,,v.,預期、期待,expectation|期望,We expect sunny and warm weather for our school picnic tomorrow.,我們預期明天的全校野餐會是晴朗溫暖的好天氣。,ex/pect (ex- 發 /ɛks/ 或 /ɪɡz/),[ɪkspɛkt] 伊克斯佩克特,ex- (向外) + spect (觀看)，引頸期盼未來的發展。
+decide,,,v.,決定、下決心,decision|決定,Have you decided which high school you want to apply for?,你決定好將來想要報考哪一所高中了嗎？,de/cide (魔術 e 讓母音發長母音 /aɪ/),[dɪsaɪd] 迪塞德,經過一番思量權衡後做出明確選擇。
+plan,,,v./n.,計畫、打算,planning|規劃中,What do you plan to do during the two-month summer vacation?,在這為期兩個月的漫長暑假中你打算做些什麼？,plan (a 閉音節發短母音 /æ/),[plæn] 普萊恩,事先按部就班設計擬定的行動方針。
+prefer,,,v.,更喜歡、寧願,preference|偏好,I prefer drinking green tea to drinking sugary black milk tea.,比起含糖的黑奶茶，我更偏好喝無糖綠茶。,pre/fer (-er 結尾發捲舌弱讀 /ər/),[prəfɜːr] 普熱佛,prefer A to B，在兩者相較之下更中意前者。
+hate,,,v.,討厭、痛恨,love|喜愛,Most students hate getting up early on freezing winter mornings.,大部分學生都討厭在寒風刺骨的冬日早晨起個大早。,hate (魔術 e 讓母音發長母音 /eɪ/),[heɪt] 黑特,由衷感到厭煩排斥的心情。
+enjoy,,,v.,享受、喜愛,enjoyable|愉快的,We really enjoy listening to calm acoustic guitar music after dinner.,我們真的非常享受晚餐後聆聽寧靜木吉他音樂的時光。,en/joy (oi/oy 發雙母音 /ɔɪ/),[ɛndʒɔɪ] 艾恩吉歐伊,en- (使進入) + joy (喜悅)，後接 V-ing。
+remember,,,v.,記得、記住,forget|忘記,Please remember to lock the front door whenever you leave home.,出門離家時請隨時記住要把前門牢牢鎖上。,re/mem/ber (re- 字首發 /riː/ 或 /rɪ/ + -er 結尾發捲舌弱讀 /ər/),[rɪmɛmbɜːr] 瑞梅姆伯,remember to V (記得要做某事)；remember V-ing (記得曾做過)。
+forget,,,v.,忘記,forgot|忘記了(過去式),Don't forget to pack your raincoat in your school backpack.,別忘了把雨衣放進你的上學書包裡備用。,for/get (or 發捲舌長母音 /ɔːr/),[fɜːrɡɛt] 佛蓋特,forget to V (忘記去做)；forget V-ing (忘記曾做過)。
+explain,,,v.,解釋、說明,explanation|解釋,Can you explain this difficult grammar rule to me one more time?,你能把這條艱澀的文法規則再跟我詳細解釋一遍嗎？,ex/plain (ex- 發 /ɛks/ 或 /ɪɡz/ + ai 發長母音 /eɪ/),[ɪkspleɪn] 伊克斯普雷恩,ex- (外) + plain (清楚)，把道理條理化說個明白。
+believe,,,v.,相信、信任,belief|信仰,I firmly believe that honest effort will eventually pay off in the end.,我堅定相信誠實付出的努力終將會換來甜美成果。,be/lieve (魔術 e 讓母音發長母音 /iː/),[bɪliːv] 比李芙,在內心深處給予百分之百的信任肯定。
+doubt,,,v./n.,懷疑、不確定,doubtful|懷疑的,There is no doubt that hard work is the key to passing the exam.,毫無疑問地，腳踏實地的苦讀是順利通過考試的關鍵。,doubt (ou 發雙母音 /aʊ/),[daʊt] 道特,b 不發音，內心猶豫保留、不敢貿然輕信。
+wonder,,,v.,想知道、感到納悶 (n.奇蹟),wonderful|美好的,I wonder where my little sister hid my blue pencil case.,我真納悶我的小妹到底把我的藍色鉛筆盒藏去哪了。,won/der (-er 結尾發捲舌弱讀 /ər/),[wəndɜːr] 沃恩德,在心裡反覆琢磨思考令人不解的謎團。
+seem,,,v.,似乎、看來好像,apparent|顯然的,The weather seems to be clearing up after the morning downpour.,早晨的一陣滂沱大雨過後，天氣似乎正逐漸放晴中。,seem (ee 發長母音 /iː/),[siːm] 西姆,根據眼前的跡象做出合乎常理的初步推斷。
+smell,,,v.,聞起來、嗅到 (n.氣味),smelled|聞起來(過去式),The fresh homemade beef stew smells delicious from the kitchen.,廚房裡端出的新鮮自製燉牛肉飄散著誘人香味。,smell (e 閉音節發短母音 /ɛ/),[smɛl] 斯梅爾,感官動詞，後接形容詞：It smells good.
+taste,,,v.,嚐起來 (n.味道、品味),tasty|美味的,This spicy vegetable curry tastes a little bit too hot for me.,這道香辣蔬菜咖哩對我的口味來說稍微辛辣了一點。,taste (a 閉音節發短母音 /æ/),[teɪst] 特斯特,感官動詞，舌尖味蕾所感知之滋味。後接形容詞。
+sound,,,v.,聽起來 (n.聲音),sounded|聽起來(過去式),That weekend camping plan sounds like a fantastic idea to me!,那個週末露營計畫聽在我耳裡真是個再棒不過的點子了！,sound (ou 發雙母音 /aʊ/),[saʊnd] 索恩德,感官動詞，雙耳聆聽後的初步印象：It sounds great.
+become,,,v.,變成、成為,became|變成了(過去式),Water becomes ice when the temperature drops below zero.,當環境氣溫降至攝氏零度以下時，水會凝結轉化成冰。,be/come (魔術 e 讓母音發長母音 /oʊ/),[bɪkəm] 比克姆,連綴動詞，經歷質變走向新的身分或狀態。
+turn,,,v.,轉變、轉彎 (n.轉動),turned|轉彎了(過去式),The milk turned sour because it was left out in the heat.,牛奶因為在大熱天裡擺在外面太久而發酸變質了。,turn (ir/ur 發捲舌長母音 /ɜːr/),[tɜːrn] 特恩,連綴動詞，外在顏色或實質特性產生改變。
+grow,,,v.,漸漸變得、成長、種植,grew|長大了(過去式),It grew dark outside as the gray storm clouds rolled in.,隨著灰黑色的暴風雲湧至，外頭的天色漸漸昏暗下來。,grow (ow 發長母音 /oʊ/),[ɡroʊ] 格柔,連綴動詞，漸進緩慢地轉入某種特定氛圍狀態。
+stay,,,v.,保持、停留,stayed|保持著(過去式),Stay calm during an earthquake and protect your head.,地震發生當下請保持冷靜，並隨時護住頭部。,stay (ay 發長母音 /eɪ/),[steɪ] 斯特,連綴動詞，維持現有狀態而不輕舉妄動。
+leave,,,v.,離開、留下,left|離開了(過去式),The train leaves the platform promptly at eight sharp.,火車在早上八點整準時自月台開出離站。,leave (ea 發長母音 /iː/ + 魔術 e 讓母音發長母音 /eɪ/),[liːv] 李芙,啟程離去，或把隨身物品遺落在某處。
+reach,,,v.,抵達、伸出(手),reached|抵達了(過去式),We hope to reach the mountain summit before the sun sets.,我們殷切期盼能夠在太陽西沉下山前順利登頂山峰。,reach (ch 發塞擦音 /tʃ/ + ea 發長母音 /iː/),[riːtʃ] 瑞曲,長途跋涉後終於觸碰抵達目標終點。
+arrive,,,v.,到達、抵達,arrival|抵達,What time will your evening flight arrive at the airport?,你今晚的搭乘班機預計幾點鐘會降落抵達機場？,ar/rive (ar 發捲舌長母音 /ɑːr/ + 魔術 e 讓母音發長母音 /aɪ/),[ɜːraɪv] 爾愛芙,arrive at (小地點) / arrive in (大城市、國家)。
+return,,,v.,返回、歸還 (n.回報),returned|返回了(過去式),Please return the borrowed library books on or before Friday.,請務必在週五當天或之前將借閱的圖書館書籍歸還。,re/turn (re- 字首發 /riː/ 或 /rɪ/ + ir/ur 發捲舌長母音 /ɜːr/),[rɪtɜːrn] 瑞特恩,re- (回) + turn (轉)，物歸原主或回到起點。
+pass,,,v.,通過、及格、傳遞,passed|通過了(過去式),I studied all night and managed to pass the challenging test.,我苦讀了一整夜，終於順利通過了這場挑戰性極高的測驗。,pass (a 閉音節發短母音 /æ/),[pæs] 派斯,跨越考核門檻順利過關，或在桌上遞交物品。
+fail,,,v.,失敗、不及格,failure|失敗,Don't be discouraged if you fail; learn from the mistake.,即使不幸失敗了也千萬別氣餒；要從失敗錯誤中汲取教訓。,fail (ai 發長母音 /eɪ/),[feɪl] 飛爾,未能達到所設定的及格基準。
+check,,,v./n.,檢查、核對,checked|檢查了(過去式),Check your answers twice before handing in your examination paper.,在繳交正式期末考卷前，請務必由頭到尾核對檢查兩次。,check (ch 發塞擦音 /tʃ/ + ck 發塞音 /k/),[tʃɛk] 徹克,逐項對照確保毫無遺漏差錯。
+fix,,,v.,修理、固定,fixed|修理好了(過去式),Dad knows how to fix the broken bicycle chain quickly.,爸爸身手矯健，懂得如何迅速把脫落斷裂的腳踏車鏈條修好。,fix (i 閉音節發短母音 /ɪ/),[fɪks] 非克斯,排除故障恢復原本機能。
+repair,,,v./n.,修理、修繕,repairman|維修工,The computer technician will repair my damaged screen tomorrow.,電腦技術維修工程師明天會幫我換修損壞的螢幕面版。,re/pair (re- 字首發 /riː/ 或 /rɪ/ + ai 發長母音 /eɪ/ + ir/ur 發捲舌長母音 /ɜːr/),[rɪpɛr] 瑞佩爾,re- (再) + pair (配對)，全面檢修讓器械恢復運轉。
+dry,,,v.,烘乾、擦乾 (adj.乾燥的),dryer|烘衣機,Hang the wet laundry outside under the sun so it can dry quickly.,把洗好的濕衣服晾在戶外陽光下，這樣很快就能曬乾。,dry (),[draɪ] 德賴,水分蒸發揮發殆盡呈現乾燥。
+hang,,,v.,懸掛、吊掛,hung|掛著(過去式),Hang your wet raincoat on the hanger behind the front door.,把你的濕雨衣整齊掛在前門後方的掛衣架上晾乾。,hang (ng 發後鼻音 /ŋ/),[hæŋ] 海恩,三態：hang-hung-hung (懸掛)；hang-hanged-hanged (絞刑)。
+pack,,,v.,打包、裝箱 (n.背包),package|包裹,Pack your warm clothes carefully before traveling to the mountains.,前往高山旅行之前，請細心將保暖禦寒衣物打包妥當。,pack (ck 發塞音 /k/),[pæk] 派克,將旅途用品分門別類妥善塞入行李箱。
+drop,,,v.,掉落、滴下 (n.一滴),dropped|掉落了(過去式),Be careful not to drop the fragile glass bowl on the stone floor.,請小心拿穩，千萬別把易碎的玻璃碗摔落在堅硬的石地板上。,drop (o 閉音節發短母音 /ɒ/),[drɑːp] 德拉普,因失手失去重力支撐迅速滑落。
+cross,,,v.,穿越、橫越 (n.十字架),across|橫過,Always look both ways before you cross the busy avenue.,在穿越車水馬龍的繁忙大街前，請務必先左右觀望確認安全。,cross (o 閉音節發短母音 /ɒ/),[krɔːs] 克羅斯,從路徑這一側平安邁向另一側。
+climb,,,v.,攀爬、爬上,climber|登山者,The monkeys love to climb tall coconut trees on tropical islands.,猴子們最喜歡攀爬熱帶島嶼上高聳入雲的椰子樹。,climb (i 閉音節發短母音 /ɪ/),[klaɪm] 克賴姆,b 不發音，手腳並用向上攀登爬高。
+pull,,,v.,拉、扯、拔,push|推,Pull the door handle towards yourself to open the convenience store.,把門把朝向自己身體方向用力一拉，即可推開便利商店大門。,pull (u 閉音節發短母音 /ʌ/),[pʊl] 普烏爾,施力朝自身方向牽引物體。
+push,,,v.,推、推動,pull|拉,Push the button on the wall to call the automated elevator.,按下牆壁上的召喚按鈕以呼叫全自動電梯。,push (sh 發擦音 /ʃ/),[pʊʃ] 普烏許,施力朝外側前方推移物體。
+hold,,,v.,握住、舉行、容納,held|握著(過去式),Hold my hand tightly while we walk through the crowded night market.,當我們穿過擁擠喧鬧的觀光夜市時，請緊緊牽住我的手。,hold (o 閉音節發短母音 /ɒ/),[hoʊld] 後爾德,三態：hold-held-held，牢牢掌握握持手中。
+shake,,,v.,搖動、握手、發抖,shook|搖晃了(過去式),Shake the medicine bottle well before pouring it into the spoon.,將藥水倒入藥匙之前，請先將藥瓶充分搖晃均勻。,shake (sh 發擦音 /ʃ/ + 魔術 e 讓母音發長母音 /eɪ/),[ʃeɪk] 謝克,三態：shake-shook-shaken，劇烈來回震盪晃動。
+knock,,,v./n.,敲門、敲擊,knocking|敲門中,Always knock politely and wait for an answer before opening the door.,開門前請務必先禮貌性敲門並等候房內的回應。,knock (kn- 不發音 k，發鼻音 /n/ + ck 發塞音 /k/),[nɑːk] 納克,k 不發音，以手部關節敲擊硬物發出篤篤聲響。
+touch,,,v./n.,觸摸、感動,touched|感動的,Please do not touch the delicate oil paintings in the art gallery.,在美術館參觀時請千萬不要伸手觸摸脆弱珍貴的油畫展品。,touch (ch 發塞擦音 /tʃ/ + ou 發短母音 /ʌ/),[tətʃ] 特曲,伸出指尖皮膚進行直接接觸感知。
+catch,,,v.,抓住、搭上、趕上,caught|抓住了(過去式),Run fast if you want to catch the seven-thirty morning school bus.,如果你想要順利趕上七點三十分的早晨校車，就得快步奔跑。,catch (tch 發塞擦音 /tʃ/),[kætʃ] 凱曲,三態：catch-caught-caught，及時截獲目標。
+throw,,,v.,扔、投擲,threw|扔出去了(過去式),The pitcher threw a ninety-mile fastball right across the strike zone.,投手投出了一記時速九十英里的火球，精準竄入好球帶中央。,throw (th 發無聲咬舌音 /θ/ + ow 發長母音 /oʊ/),[θroʊ] 瑟柔,三態：throw-threw-thrown，發力將手中的球向外投射。
+count,,,v.,計算、數數 (n.計數),counter|櫃檯,Can you count from one to one hundred in English without stopping?,你能一口氣不間斷地用英文從一數到一百嗎？,count (ou 發雙母音 /aʊ/),[kaʊnt] 考恩特,按數字順序逐一盤點核對。
+share,,,v.,分享、分擔 (n.份額),sharing|分享中,It is generous to share your snacks and happiness with friends.,樂意與同儕朋友分享自己的美味零食與快樂是一種大方美德。,share (sh 發擦音 /ʃ/ + ar 發捲舌長母音 /ɑːr/ + 魔術 e 讓母音發長母音 /eɪ/),[ʃɛr] 謝爾,把單一美好資源與大家平分同享。
+save,,,v.,拯救、節省、儲蓄,safe|安全的,Turn off the lights when leaving the room to save electricity.,離開房間時隨手隨機關燈以節約能源珍惜電力。,save (魔術 e 讓母音發長母音 /eɪ/),[seɪv] 塞芙,防患於未然免於浪費，或自險境中拯救生命。
+hide,,,v.,躲藏、隱藏,hid|躲藏了(過去式),The shy little kitten tried to hide under the living room sofa.,膽小害羞的小貓試圖鑽進客廳沙發底下躲藏起來。,hide (魔術 e 讓母音發長母音 /aɪ/),[haɪd] 海德,三態：hide-hid-hidden，隱蔽身形不讓外人察覺。
+show,,,v.,展示、表現 (n.表演),showed|展示了(過去式),Can you show me the way to the railway station on this map?,你能在這份地圖上指引告訴我前往火車站的正確路徑嗎？,show (sh 發擦音 /ʃ/ + ow 發長母音 /oʊ/),[ʃoʊ] 秀,三態：show-showed-shown，清晰陳列擺放在眼前。
+receive,,,v.,收到、接收,receiver|接收器,Did you receive the birthday card and gift that I mailed last week?,你有收到我上個禮拜特地寄過去的生日賀卡與禮物嗎？,re/ceive (re- 字首發 /riː/ 或 /rɪ/ + 魔術 e 讓母音發長母音 /aɪ/),[rəsiːv] 熱西芙,re- + ceive (拿)，順利接過對方遞送過來的事物。
+collect,,,v.,收集、採集,collection|收藏品,My brother likes to collect colorful toy robots from comic stores.,我弟弟喜歡從動漫精品店收集各種帥氣繽紛的玩具機器人。,col/lect (e 閉音節發短母音 /ɛ/),[kəlɛkt] 克萊克特,聚沙成塔匯集特定領域的喜愛物件。
+choose,,,v.,選擇、挑選,chose|挑選了(過去式);choice|選擇(n.),It is difficult to choose between chocolate and vanilla ice cream.,在香濃巧克力和經典香草冰淇淋之間做出抉擇真的很不容易。,choose (ch 發塞擦音 /tʃ/ + oo 發長母音 /uː/ + 魔術 e 讓母音發長母音 /oʊ/),[tʃuːz] 處茲,三態：choose-chose-chosen，經過比較後確定所要。
+change,,,v./n.,改變、更換、零錢,changing|變化中,"You can't change the weather, but you can always change your mood.",你無法改變天公作美的陰晴，但你隨時能轉換自己的美麗心情。,change (ch 發塞擦音 /tʃ/ + ng 發後鼻音 /ŋ/),[tʃeɪndʒ] 切恩吉,棄舊換新，使原有狀態煥然一新。
+move,,,v.,移動、搬家、感動 (n.舉措),movement|運動,Our neighbors are going to move to a new apartment in Taichung.,我們的鄰居一家人下個週末準備搬遷到台中的新公寓居住。,move (魔術 e 讓母音發長母音 /oʊ/),[muːv] 木芙,改變空間位置，或內心泛起感動漣漪。
+badly,,,adv.,嚴重地、差勁地,bad|壞的,His left ankle hurt badly after he twisted it playing soccer.,他在踢足球扭傷腳踝後，左腳踝劇烈疼痛不已。,bad/ly (-ly 副詞字尾發 /li/),[bædliː] 百德李,程度極為劇烈或表現非常不理想。
+carefully,,,adv.,小心地、仔細地,careful|小心的,Read the questions carefully before writing your answers.,在動筆寫下答案之前，請先仔細把試卷題目閱讀清楚。,care/ful/ly (-ly 副詞字尾發 /li/ + ar 發捲舌長母音 /ɑːr/),[kɛrfəliː] 肯爾佛李,全神貫注、絲毫不放過任何細節。
+carelessly,,,adv.,粗心地、漫不經心地,careless|粗心的,He carelessly dropped the glass pitcher on the kitchen floor.,他一時大意粗心把玻璃水壺摔在廚房堅硬的地板上。,care/less/ly (-ly 副詞字尾發 /li/ + ar 發捲舌長母音 /ɑːr/),[kɛrləsliː] 肯爾勒斯李,漫不經心、欠缺專注導致差錯發生。
+clearly,,,adv.,清楚地、明確地,clear|清楚的,The teacher explained the math steps so clearly that all understood.,老師將解題步驟講解得如此清晰明確，大家全都聽懂了。,clear/ly (-ly 副詞字尾發 /li/ + ea 發長母音 /iː/ + ar 發捲舌長母音 /ɑːr/),[klɪrliː] 克里爾李,條理分明、一目了然毫無模糊空間。
+easily,,,adv.,容易地、輕而易舉地,easy|容易的,"With regular daily practice, you can pass the test easily.",只要每天持之以恆練習，你就能輕而易舉順利通過考試。,eas/i/ly (-ly 副詞字尾發 /li/ + ea 發長母音 /iː/),[iːzəliː] 衣澤李,輕快順暢、不費吹灰之力。
+happily,,,adv.,快樂地、幸福地,happy|快樂的,The children played happily in the sandpit under the trees.,小朋友們在樹蔭底下的沙坑裡開開心心地玩耍嬉戲。,hap/pi/ly (-ly 副詞字尾發 /li/),[hæpəliː] 海珀李,滿心歡喜、洋溢歡笑的模樣。
+heavily,,,adv.,沉重地、大量地,heavy|沉重的,"It was snowing heavily in the mountains, blocking all highway traffic.",山區正下著鵝毛大雪，厚厚的積雪阻斷了所有公路交通。,heav/i/ly (-ly 副詞字尾發 /li/ + ea 發長母音 /iː/),[hɛvəliː] 黑沃李,分量沉重、降水量或降雪量龐大驚人。
+loudly,,,adv.,大聲地、響亮地,loud|大聲的,The crowd cheered loudly when their home team scored the winning goal.,當主場球隊攻入致勝一球時，全場觀眾爆發出響亮歡呼聲。,loud/ly (-ly 副詞字尾發 /li/ + ou 發雙母音 /aʊ/),[laʊdliː] 老德李,聲音宏亮、音量巨大貫穿全場。
+quickly,,,adv.,迅速地、飛快地,quick|快速的,Pack your backpacks quickly; the departure bus is arriving in three minutes.,快點把背包打包收拾好；接送公車再過三分鐘就要靠站了。,quick/ly (qu 發複合音 /kw/ + ck 發塞音 /k/ + -ly 副詞字尾發 /li/),[kwɪkliː] 克威克李,動作敏捷、毫無半點拖泥帶水。
+quietly,,,adv.,安靜地、悄悄地,quiet|安靜的,The cat walked quietly across the carpet without making any sound.,貓咪悄無聲息地走過柔軟地毯，沒有發出半點聲響。,qui/et/ly (qu 發複合音 /kw/ + -ly 副詞字尾發 /li/),[kwaɪətliː] 克懷厄特李,輕手輕腳、謹防驚擾他人。
+slowly,,,adv.,緩慢地,slow|緩慢的,The elderly turtle walked slowly towards the shade of the big rock.,老海龜步履蹣跚地緩緩朝向大岩石底下的陰涼處爬去。,slow/ly (-ly 副詞字尾發 /li/ + ow 發長母音 /oʊ/),[sloʊliː] 斯樓李,速度徐緩、優哉游哉從容前進。
+politely,,,adv.,有禮貌地、客氣地,polite|有禮貌的,He greeted the foreign visitors politely in fluent English.,他用一口流利優雅的英語彬彬有禮地問候遠道而來的外賓。,po/lite/ly (-ly 副詞字尾發 /li/),[pəlaɪtliː] 珀賴特李,彬彬有禮、言行舉止進退合度。
+safely,,,adv.,安全地、平安無事地,safe|安全的,We arrived safely at our grandparents' country house after the storm.,暴風雨過後，我們平平安安抵達了爺爺奶奶的鄉下老家。,safe/ly (-ly 副詞字尾發 /li/),[seɪfliː] 塞夫李,安然無恙、毫髮無傷圓滿達成。
+suddenly,,,adv.,突然間、猛然地,sudden|突然的,"Suddenly, the electricity went out and the room plunged into total darkness.",突然之間整棟大樓停電，整個房間陷入了一片漆黑。,sud/den/ly (-ly 副詞字尾發 /li/),[sədənliː] 瑟德恩李,毫無預兆警訊、在轉瞬之間驟然發生。
+finally,,,adv.,最後、終於,final|最終的,"After five hours of climbing, we finally reached the mountain peak.",歷經五個小時艱苦跋涉攀登後，我們終於登上了山岳頂峰。,fi/nal/ly (-ly 副詞字尾發 /li/),[faɪnəliː] 法諾李,歷經波折困阻後最終如願以償。
+actually,,,adv.,實際上、事實上,actual|實際的,"He looks strict, but he is actually a very kindhearted teacher.",他表面看起來嚴肅，但實際上卻是一位心地無比溫暖的老師。,ac/tu/al/ly (a- 非重音弱讀 Schwa /ə/ + -ly 副詞字尾發 /li/),[æktʃuːəliː] 艾克處厄李,還原事物的客觀本質真相。
+especially,,,adv.,特別地、尤其,special|特別的,"I love all summer tropical fruits, especially sweet juicy mangoes.",我熱愛所有夏日熱帶水果，特別是鮮甜多汁的愛文芒果。,es/pe/cial/ly (-ly 副詞字尾發 /li/),[əspɛʃliː] 厄斯佩許李,在芸芸眾多對象中特別突顯強調。
