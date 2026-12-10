@@ -6,10 +6,15 @@ learn 專案自動化防回歸守門測試（零第三方套件依賴）。
 
 import csv
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT_DIR / "index.html"
@@ -41,10 +46,14 @@ def main():
     print("🔍 開始執行 learn 專案自動化驗證...")
 
     # 1. 檢查 decks.json 與 decks/*.csv 同步及 11 欄結構
+    child_env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     res = subprocess.run(
         [sys.executable, str(ROOT_DIR / "scripts" / "build_manifest.py"), "--check"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=child_env,
     )
     assert_true(res.returncode == 0, f"decks.json 與 decks/ 題庫同步驗證通過（{res.stdout.strip() or res.stderr.strip()}）")
 
