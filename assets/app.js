@@ -638,13 +638,16 @@
             return;
         }
         clearTimeout(clearConfirmTimer);
-        Storage.clearAllAppData();
+        if (typeof global.__LEARN_PURGE_ALL__ === 'function') {
+            global.__LEARN_PURGE_ALL__();
+        } else {
+            Storage.clearAllAppData();
+        }
         showToast('🧹 已卸除全部本機舊資料，正在重新載入最新版...');
         setTimeout(() => {
             try {
-                const url = new URL(window.location.href);
-                url.searchParams.set('reset', String(Date.now()));
-                window.location.replace(url.toString());
+                const base = window.location.href.split('#')[0].split('?')[0];
+                window.location.replace(base + '?reset=' + Date.now());
             } catch (e) {
                 window.location.reload();
             }
@@ -975,12 +978,25 @@
     }
 
     function init() {
-        bindEvents();
-        const savedFont = Storage.loadFontSize();
-        const foundIdx = fontSizeModes.findIndex(m => m.key === savedFont);
-        applyFontSize(foundIdx >= 0 ? foundIdx : 1);
-        refreshResumeBanner();
-        fetchManifest();
+        try {
+            bindEvents();
+            const savedFont = Storage.loadFontSize();
+            const foundIdx = fontSizeModes.findIndex(m => m.key === savedFont);
+            applyFontSize(foundIdx >= 0 ? foundIdx : 1);
+            refreshResumeBanner();
+            fetchManifest();
+            global.__LEARN_APP_READY__ = true;
+            if (global.__LEARN_AUTO_PURGED__) {
+                showToast('🧹 偵測到舊設定異常，已自動卸除並恢復預設');
+            }
+        } catch (err) {
+            if (typeof global.__LEARN_PURGE_ALL__ === 'function') {
+                global.__LEARN_PURGE_ALL__();
+            } else {
+                Storage.clearAllAppData();
+            }
+            throw err;
+        }
     }
 
     if (document.readyState === 'loading') {

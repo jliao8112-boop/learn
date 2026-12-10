@@ -121,6 +121,8 @@ def main():
     assert_true("remainingKeys" in storage_js and "reconstructDeckFromSaved(" in storage_js and "hasActiveProgress(" in storage_js, "內建題庫採用 remainingKeys 精簡存檔並具備一致進度判斷")
     assert_true("clearAllAppData(" in storage_js and "reconcileSavedProgressWithManifest(" in app_js, "具備舊版題庫進度自動遷移與一鍵卸除全部舊資料功能")
     assert_true("btn-clear-all-home" in html and "btn-clear-all-modal" in html and "btn-dismiss-resume" in html, "首頁與說明彈窗提供免 confirm 的卸除舊資料與移除單筆紀錄按鈕")
+    assert_true("validateStoredSettings()" in html and "triggerAutoRecover(" in html and "__LEARN_APP_READY__" in app_js, "具備啟動設定自檢與異常自動卸除重載看門狗")
+    assert_true("height: 100vh;" in css_text and "height: 100dvh;" in css_text, "body 同時具備 100vh 與 100dvh 高度備援（防舊版行動瀏覽器白屏）")
     assert_true("pointer-events: none;" in css_text and "touch-action: manipulation;" in css_text, "行動端 SVG 穿透點擊與觸控防延遲樣式已啟用")
     assert_true("QuotaExceededError" in storage_js, "localStorage 具備配額不足容錯與提示機制")
     assert_true("currentCard.audio_url" in app_js and "pickEnglishVoice(" in app_js, "發音引擎支援 audio_url 優先播放與 en-US 語音降級")

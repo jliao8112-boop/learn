@@ -1,4 +1,4 @@
-# AGENTS.md — AI 科學單字記憶教練（`learn`）Antigravity 專案設定檔（v2.7・兩層分類＋文法對照＋舊資料卸除版）
+# AGENTS.md — AI 科學單字記憶教練（`learn`）Antigravity 專案設定檔（v2.8・防白屏＋異常自動卸除自救版）
 
 > **首次導入**：將本專案檔案放入本機 `learn` 目錄，開啟 Antigravity 新對話後輸入：
 > 「請讀取 `AGENTS.md`，執行 `python tests/verify_learn.py` 確認所有守門測試通過，並存下初始 Git 還原點。」
@@ -46,9 +46,9 @@
   - 前端：純原生 HTML5 + CSS3 + Vanilla ES6 JS + 內聯 SVG 圖示 + PWA `manifest.json` + Web Speech API `speechSynthesis` + `localStorage`（**零外部 CDN 依賴**）。
   - 自動化與測試：Python 3 內建標準庫（零第三方套件）＋ GitHub Actions 自動部署（Pages Source 設為 **GitHub Actions**）。
 - **核心檔案與相依結構**：
-  - `index.html`：精簡語意 HTML 骨架（內聯 18 枚 SVG 圖示 Sprite、PWA meta 與 `manifest.json`、統一快取版本參數 `?v=` 引入 `assets/app.css` 與 `assets/*.js`，無 inline `onclick`）。
+  - `index.html`：精簡語意 HTML 骨架（內嵌純 ES5 啟動設定自檢與異常自動卸除看門狗、支援 `?purge=1` 強制清舊資料、內聯 18 枚 SVG 圖示 Sprite、PWA meta 與 `manifest.json`、統一快取版本參數 `?v=` 引入 `assets/app.css` 與 `assets/*.js`，無 inline `onclick`）。
   - `manifest.json` ＋ `assets/icon.svg`：PWA 行動端「加入主畫面」捷徑與向量圖示。
-  - `assets/app.css`：樣式、`.ui-icon` 向量圖示樣式、長句與文法題自適應字級（`data-word-len`）、文法對照排版（`.word-contrast`）、首頁子分類與搜尋列樣式及四段 RWD 斷點規則（含 `.icon-btn` `box-sizing: border-box` 與 `.card-image { display: none !important; }`）。
+  - `assets/app.css`：樣式、`height: 100vh; height: 100dvh;` 雙備援（防舊行動瀏覽器白屏）、`.ui-icon`（`pointer-events: none`）、`touch-action: manipulation`、長句與文法題自適應字級（`data-word-len`）、文法對照排版（`.word-contrast`）、首頁子分類與搜尋列樣式及四段 RWD 斷點規則（含 `.icon-btn` `box-sizing: border-box` 與 `.card-image { display: none !important; }`）。
   - `assets/csv.js`（`window.LearnCSV`）：RFC-4180 CSV 解析器、關聯詞雙格式解析（`;`/`|` 與 `/`/`()`，含 `\|` 轉義清洗）、`無` 字過濾、文法對照拆分（`splitGrammarContrast`）與英文 TTS 朗讀清理（`cleanTextForTTS`）。
   - `assets/srs.js`（`window.LearnSRS`）：SRS 四段排程純邏輯模組（零 DOM 依賴）。
   - `assets/storage.js`（`window.LearnStorage`）：各課獨立存檔與字體設定管理（保留鍵名 `ai_flashcard_progress_map_v3` / `ai_flashcard_font_size_v3`，內建題庫精簡儲存 `remainingKeys` 並向下相容舊結構，具備 `QuotaExceededError` 自動清理與提示、`hasActiveProgress()` 一致進度判斷、`clearAllAppData()` 一鍵卸除全部舊資料）。
@@ -80,4 +80,4 @@
   - 全套自動化守門測試：`python tests/verify_learn.py`
   - 本機無快取實測：`python scripts/dev_server.py`（於 `http://127.0.0.1:8000/` 實測三種裝置寬度與 Console 零錯誤，測完即關）
 - **部署指令**：通過驗證後 `git add <指定檔案>` → `git commit` → `git push --follow-tags` 至 `main`，GitHub Actions 自動更新 `decks.json` 並部署至 `https://jliao8112-boop.github.io/learn/`。
-- **最新里程碑還原點**：`restore-point-v2.7-mobile-reset`（Git Tag ＋ 本機 ZIP＋SHA-256 驗證快照於 `backups/restore_points/`）
+- **最新里程碑還原點**：`restore-point-v2.8-auto-recover`（Git Tag ＋ 本機 ZIP＋SHA-256 驗證快照於 `backups/restore_points/`）

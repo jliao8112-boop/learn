@@ -23,6 +23,9 @@ body[data-font-size="xlarge"] { --fs: 1.16; }
 }
 button, label, .card { touch-action: manipulation; }
 
+html {
+    height: 100%;
+}
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
     background-color: #fffdf4;
@@ -35,6 +38,8 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    height: 100%;
+    height: 100vh;
     height: 100dvh;
     box-sizing: border-box;
     overflow: hidden;
@@ -533,10 +538,10 @@ body {
         flex: 0 0 28%; max-width: 28%;
         border-bottom: none; border-right: 2px dashed #cbd5e1;
         padding-bottom: 0; padding-right: 26px; margin-bottom: 0;
-        justify-content: safe center; overflow-y: auto;
+        justify-content: center; justify-content: safe center; overflow-y: auto;
     }
     .card.flipped .word-front { justify-content: center; text-align: center; flex-direction: column; gap: 14px; }
-    .card.flipped .back-details { flex: 1; justify-content: safe center; padding-right: 12px; }
+    .card.flipped .back-details { flex: 1; justify-content: center; justify-content: safe center; padding-right: 12px; }
 }
 
 /* 2️⃣ 平板直立 / 中螢幕（601px ~ 899px） */
