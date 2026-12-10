@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI 科學單字記憶教練（四年級內建題庫版）</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #fffdf4; --card-bg: #ffffff; --text-main: #1e293b;
+            --text-sub: #64748b; --btn-again: #f43f5e; --btn-hard: #f97316;
+            --btn-good: #10b981; --btn-easy: #3b82f6; --btn-auto: #8b5cf6;
+            --fs: 1;
+        }
+        body[data-font-size="normal"] { --fs: 0.86; }
+        body[data-font-size="large"]  { --fs: 1; }
+        body[data-font-size="xlarge"] { --fs: 1.16; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+            background-color: #fffdf4;
+            background-image:
+                radial-gradient(rgba(59, 130, 246, 0.08) 1.5px, transparent 1.5px),
+                linear-gradient(160deg, #fffbeb 0%, #eff6ff 52%, #ecfdf5 100%);
+            background-size: 24px 24px, 100% 100%;
+            margin: 0;
+            padding: 10px 3%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100dvh;
+            box-sizing: border-box;
+            overflow: hidden;
+            color: var(--text-main);
+        }
+        #top-bar, #progress-bar-wrap, #card-container, #srs-controls {
+            width: 100%;
+            max-width: 1200px;
+        }
+        #top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 8px; background: rgba(255,255,255,0.95);
+            padding: 8px 16px; border-radius: 18px;
+            border: 2px solid #e0e7ff;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08);
+            flex-shrink: 0; box-sizing: border-box;
+        }
+        #stats-group {
+            display: flex; gap: 8px; font-weight: 800;
+            font-size: calc(1rem * var(--fs)); flex-wrap: wrap; align-items: center;
+        }
+        .stat-chip {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 2px 9px; border-radius: 999px; font-size: 0.92em;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .stat-again { color: #e11d48; background: #fff1f2; }
+        .stat-hard  { color: #ea580c; background: #fff7ed; }
+        .stat-good  { color: #059669; background: #ecfdf5; }
+        .stat-easy  { color: #2563eb; background: #eff6ff; }
+        .stat-total {
+            color: #1e293b; background: #f1f5f9;
+            padding: 2px 10px; border-radius: 999px; font-size: 1.02em;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .deck-badge {
+            display: none; font-size: 0.85em;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #ffffff; padding: 3px 12px; border-radius: 999px; font-weight: 800;
+            box-shadow: 0 2px 6px rgba(99, 102, 241, 0.25);
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .action-btns { display: flex; gap: 10px; flex-shrink: 0; align-items: center; }
+        .icon-btn {
+            background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px;
+            font-size: 1.38rem; color: #475569;
+            cursor: pointer; transition: all 0.16s ease; padding: 5px 8px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .icon-btn:hover { color: #2563eb; border-color: #93c5fd; background: #eff6ff; transform: translateY(-1px); }
+        .icon-btn:active { transform: translateY(1px); }
+        .icon-btn.active { color: #7c3aed; background: #f5f3ff; border-color: #c4b5fd; box-shadow: 0 0 10px rgba(139, 92, 246, 0.25); }
+        .icon-sub-label { font-size: 0.68rem; font-weight: 800; margin-top: 2px; line-height: 1; }
+
+        /* 闖關進度條 */
+        #progress-bar-wrap {
+            display: none; height: 10px; background: #e2e8f0;
+            border-radius: 999px; overflow: hidden; margin-bottom: 10px;
+            flex-shrink: 0; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+        }
+        #progress-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24);
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #card-container { flex: 1; min-height: 0; display: none; margin-bottom: 10px; perspective: 1000px; }
+        .card {
+            width: 100%; height: 100%;
+            background: var(--card-bg); border-radius: 24px;
+            border: 2px solid #e2e8f0;
+            border-top: 7px solid #38bdf8;
+            box-shadow: 0 10px 28px rgba(30, 58, 138, 0.08);
+            display: flex; flex-direction: column;
+            padding: 20px 24px; box-sizing: border-box;
+            cursor: pointer; overflow: hidden;
+            transition: border-top-color 0.25s ease;
+        }
+        .card.flipped { border-top-color: #10b981; }
+        #preload-container { display: none; }
+
+        /* 隱藏上方圖片，讓標準文字自然填滿一頁 */
+        .card-image { display: none !important; }
+
+        .card-left-panel {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            width: 100%; height: 100%; transition: all 0.25s ease; flex-shrink: 0; gap: 14px;
+        }
+        .word-front {
+            font-size: calc(clamp(3.2rem, 8.5vw, 5.6rem) * var(--fs)); font-weight: 900;
+            display: flex; align-items: center; justify-content: center; gap: 16px;
+            width: 100%; line-height: 1.12; word-break: break-word; flex-shrink: 0; text-align: center;
+            color: #0f172a;
+        }
+        .flip-hint-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: linear-gradient(135deg, #ecfdf5, #e0f2fe);
+            color: #0369a1; border: 1.5px solid #bae6fd;
+            padding: 7px 18px; border-radius: 999px;
+            font-size: calc(1.05rem * var(--fs)); font-weight: 800;
+            animation: gentleBounce 2.2s ease-in-out infinite;
+        }
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .card.flipped .flip-hint-pill { display: none; }
+
+        .back-details {
+            display: none; width: 100%; text-align: left;
+            flex-direction: column; gap: 12px;
+            flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px;
+        }
+        .back-details::-webkit-scrollbar { width: 5px; }
+        .back-details::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 4px; }
+
+        .zh-trans {
+            font-size: calc(clamp(1.75rem, 4.2vw, 2.25rem) * var(--fs));
+            font-weight: 900; display: flex; align-items: baseline; gap: 12px;
+            flex-wrap: wrap; line-height: 1.28; color: #0f172a;
+        }
+        .pos {
+            color: #2563eb; background: #eff6ff; padding: 2px 10px;
+            border-radius: 999px; font-style: italic; font-size: 0.7em; font-weight: 800;
+        }
+        .mnemonic-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #fbbf24;
+            border-left: 7px solid #f59e0b;
+            padding: 14px 18px; border-radius: 14px;
+            display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+        }
+        .mnemonic-title { font-weight: 900; color: #d97706; font-size: calc(1.22rem * var(--fs)); }
+        .phonics-text { font-size: calc(1.34rem * var(--fs)); font-weight: 800; color: #be123c; line-height: 1.32; }
+        .fake-pron { font-size: calc(1.5rem * var(--fs)); font-weight: 900; color: #b91c1c; letter-spacing: 1.5px; line-height: 1.32; }
+        .mnemonic-text { color: #334155; font-size: calc(1.32rem * var(--fs)); line-height: 1.5; }
+
+        .section-title {
+            display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+            font-size: calc(1.06rem * var(--fs)); font-weight: 800;
+            padding: 3px 12px; border-radius: 999px;
+            margin-top: 2px; flex-shrink: 0;
+        }
+        .section-title.syn-tag { background: #e0f2fe; color: #0369a1; }
+        .section-title.ex-tag  { background: #f3e8ff; color: #7e22ce; }
+
+        .clickable-text { cursor: pointer; transition: color 0.2s; }
+        .clickable-text:hover { color: #2563eb; text-decoration: underline; }
+        .synonyms-wrapper { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+        .synonym-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; line-height: 1.38; }
+        .synonym-en { font-weight: 800; font-size: calc(1.45rem * var(--fs)); color: #0f172a; }
+        .synonym-zh { font-size: calc(1.28rem * var(--fs)); color: #475569; }
+        .example-en {
+            display: flex; align-items: flex-start; gap: 12px;
+            margin-top: 2px; font-style: italic; font-weight: 800;
+            font-size: calc(1.48rem * var(--fs)); line-height: 1.42; color: #1e293b;
+        }
+        .example-zh {
+            margin-left: 52px; font-size: calc(1.32rem * var(--fs));
+            color: #475569; line-height: 1.48;
+        }
+        .audio-btn {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 2px solid #93c5fd; border-radius: 50%;
+            width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+            color: #2563eb; cursor: pointer; transition: all 0.18s ease; flex-shrink: 0;
+            font-size: 1.38rem; box-shadow: 0 3px 8px rgba(59, 130, 246, 0.16);
+        }
+        .audio-btn:hover { background: #dbeafe; transform: scale(1.08); }
+        .audio-btn:active { transform: scale(0.95); }
+        .audio-btn.small { width: 40px; height: 40px; font-size: 1.1rem; margin-top: 2px; }
+
+        .card.flipped .back-details { display: flex; }
+        .card.flipped .card-left-panel {
+            height: auto; flex: 0 0 auto; gap: 0;
+            margin-bottom: 12px; padding-bottom: 12px;
+            border-bottom: 2px dashed #cbd5e1;
+        }
+        .card.flipped .word-front { font-size: calc(clamp(2.5rem, 6vw, 3.6rem) * var(--fs)); }
+
+        .srs-main {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 4px; white-space: nowrap;
+        }
+
+        /* 3D 遊戲風格記憶按鈕 */
+        #srs-controls {
+            display: none; gap: 10px; flex-shrink: 0;
+            padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+            width: 100%; box-sizing: border-box;
+        }
+        .srs-btn {
+            flex: 1; padding: 14px 6px 12px; border: none; border-radius: 16px;
+            font-size: calc(1.18rem * var(--fs)); font-weight: 900; color: white; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            transition: transform 0.12s ease, filter 0.15s ease;
+        }
+        .srs-btn:hover { filter: brightness(1.06); transform: translateY(-2px); }
+        .srs-btn:active { transform: translateY(3px); }
+        .srs-shortcut { font-size: 0.78rem; opacity: 0.9; font-weight: 600; }
+        .btn-again { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom: 5px solid #9f1239; }
+        .btn-hard  { background: linear-gradient(180deg, #fb923c, #ea580c); border-bottom: 5px solid #9a3412; }
+        .btn-good  { background: linear-gradient(180deg, #34d399, #059669); border-bottom: 5px solid #065f46; }
+        .btn-easy  { background: linear-gradient(180deg, #60a5fa, #2563eb); border-bottom: 5px solid #1e40af; }
+
+        /* Welcome & Finish Screens */
+        #welcome-screen {
+            display: flex; flex-direction: column; align-items: center;
+            width: 100%; max-width: 900px; flex: 1; min-height: 0;
+            overflow-y: auto; text-align: center;
+            padding: 10px 6px calc(76px + env(safe-area-inset-bottom, 0px));
+            box-sizing: border-box; gap: 16px;
+        }
+        #finish-screen {
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            width: 100%; flex: 1; text-align: center; gap: 14px; padding: 20px; box-sizing: border-box;
+        }
+        .finish-trophy {
+            font-size: 4.5rem; line-height: 1;
+            animation: mascotFloat 2.4s ease-in-out infinite;
+        }
+        .welcome-hero {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb 0%, #38bdf8 55%, #34d399 100%);
+            color: #ffffff; border-radius: 24px; padding: 20px 22px;
+            box-sizing: border-box; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+            position: relative; overflow: hidden;
+        }
+        .welcome-badge {
+            display: inline-block; background: rgba(255,255,255,0.22);
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 4px 14px; border-radius: 999px;
+            font-size: 0.9rem; font-weight: 800; margin-bottom: 8px;
+        }
+        .welcome-hero h2 {
+            font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+            margin: 0 0 6px; font-weight: 900; letter-spacing: 0.5px;
+        }
+        .mascot-bob { display: inline-block; animation: mascotFloat 2.6s ease-in-out infinite; }
+        @keyframes mascotFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(4deg); }
+        }
+        .welcome-hero p { margin: 0; font-size: 1.02rem; opacity: 0.96; line-height: 1.5; }
+
+        /* Resume Card */
+        #resume-panel {
+            display: none; width: 100%; flex-shrink: 0; background: #ffffff;
+            border: 2.5px solid #c4b5fd; border-bottom: 5px solid #a78bfa;
+            border-radius: 18px; padding: 16px 18px; box-sizing: border-box;
+            box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+        }
+        #resume-info { font-size: 1.08rem; color: var(--text-main); margin-bottom: 12px; font-weight: 800; }
+        .resume-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+        /* Built-in Lesson Grid */
+        .lesson-section-label {
+            width: 100%; flex-shrink: 0; text-align: left; font-size: 1.04rem; font-weight: 900;
+            color: #334155; margin-top: 2px; display: flex; align-items: center; gap: 6px;
+        }
+        .lesson-grid {
+            width: 100%; flex-shrink: 0; display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .lesson-btn {
+            background: #ffffff; border: 2px solid #cbd5e1; border-bottom: 5px solid #94a3b8;
+            border-radius: 20px; padding: 16px 16px; cursor: pointer; text-align: left;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            color: var(--text-main); font-family: inherit;
+        }
+        .lesson-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1); }
+        .lesson-btn:active { transform: translateY(2px); }
+        .lesson-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .lesson-emoji {
+            width: 46px; height: 46px; border-radius: 14px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; flex-shrink: 0; background: rgba(255,255,255,0.85);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .lesson-btn.theme-l1 { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-color: #7dd3fc; border-bottom-color: #0284c7; }
+        .lesson-btn.theme-l2 { background: linear-gradient(135deg, #fff7ed, #ffedd5); border-color: #fdba74; border-bottom-color: #ea580c; }
+        .lesson-btn.theme-l3 { background: linear-gradient(135deg, #faf5ff, #f3e8ff); border-color: #d8b4fe; border-bottom-color: #9333ea; }
+        .lesson-btn.theme-l4 { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac; border-bottom-color: #16a34a; }
+        .lesson-btn.theme-all { background: linear-gradient(135deg, #fefce8, #fde68a); border-color: #fbbf24; border-bottom-color: #d97706; grid-column: span 2; }
+
+        .lesson-title { font-size: 1.15rem; font-weight: 900; color: #0f172a; display: block; white-space: nowrap; }
+        .lesson-sub { font-size: 0.9rem; color: #475569; display: block; margin-top: 2px; font-weight: 600; }
+        .lesson-count {
+            background: #ffffff; color: #1d4ed8; font-weight: 900; font-size: 0.88rem;
+            padding: 6px 11px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .lesson-btn.theme-l2 .lesson-count { color: #c2410c; }
+        .lesson-btn.theme-l3 .lesson-count { color: #7e22ce; }
+        .lesson-btn.theme-l4 .lesson-count { color: #15803d; }
+        .lesson-btn.theme-all .lesson-count { background: #d97706; color: #ffffff; }
+
+        .start-btn {
+            padding: 14px 24px; font-size: 1.1rem; background: var(--btn-easy); color: white;
+            border: none; border-bottom: 4px solid #1d4ed8; border-radius: 14px; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            font-weight: 800; transition: opacity 0.2s, transform 0.15s; font-family: inherit;
+        }
+        .start-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+        .start-btn:active { transform: translateY(2px); }
+        .start-btn.resume { background: var(--btn-auto); border-bottom-color: #6d28d9; flex: 1; min-width: 170px; }
+        .start-btn.restart { background: var(--btn-again); border-bottom-color: #be123c; flex: 1; min-width: 150px; }
+        .upload-btn-secondary {
+            flex-shrink: 0; background: rgba(255,255,255,0.9); color: #059669; border: 2px dashed #34d399; border-bottom-width: 2px;
+            width: 100%; max-width: 440px; padding: 13px 18px; margin-top: 2px;
+            font-size: 1.02rem; border-radius: 14px; box-sizing: border-box;
+        }
+        .upload-btn-secondary:hover { background: #ecfdf5; }
+
+        .confetti-piece {
+            position: fixed; pointer-events: none; z-index: 300; font-size: 1.45rem;
+            animation: confettiFly 0.85s ease-out forwards;
+        }
+        @keyframes confettiFly {
+            0%   { opacity: 1; transform: translate(0, 0) scale(0.7) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); }
+        }
+
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15,23,42,0.5); justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 26px; border-radius: 20px; max-width: 460px; width: 90%; box-sizing: border-box; font-size: 1.06rem; border: 2px solid #e0e7ff; }
+        .close-modal { float: right; font-size: 1.6rem; cursor: pointer; color: #94a3b8; line-height: 1; }
+
+        #app-toast {
+            position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+            background: rgba(15,23,42,0.92); color: #fff; padding: 10px 20px;
+            border-radius: 999px; font-size: 0.96rem; font-weight: bold;
+            z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+            max-width: 90%; text-align: center;
+        }
+        #app-toast.show { opacity: 1; }
+
+        /* =========================================================
+           1️⃣ 筆電與桌機 / 平板橫放（>= 900px 橫向）：左右雙欄寬版
+           ========================================================= */
+        @media (min-width: 900px) and (orientation: landscape), (min-width: 1080px) {
+            body { padding: 14px 3%; }
+            .card { padding: 28px 34px; }
+            .card.flipped { flex-direction: row; align-items: stretch; text-align: left; gap: 30px; }
+            .card.flipped .card-left-panel {
+                flex: 0 0 28%; max-width: 28%;
+                border-bottom: none; border-right: 2px dashed #cbd5e1;
+                padding-bottom: 0; padding-right: 26px; margin-bottom: 0;
+                justify-content: center;
+            }
+            .card.flipped .word-front { justify-content: center; text-align: center; flex-direction: column; gap: 14px; }
+            .card.flipped .back-details { flex: 1; justify-content: center; padding-right: 12px; }
+        }
+
+        /* =========================================================
+           2️⃣ 平板直立 / 中螢幕（601px ~ 899px）：兩欄課表 + 單列緊湊頂欄 + 一頁完整顯示
+           ========================================================= */
+        @media (max-width: 899px) and (min-width: 601px) {
+            #top-bar { padding: 7px 12px; gap: 8px; flex-wrap: wrap; }
+            #stats-group { gap: 5px; font-size: 0.88rem; flex-wrap: nowrap; }
+            .deck-badge { font-size: 0.82em; padding: 3px 9px; }
+            .stat-total { padding: 2px 8px; }
+            .stat-chip { padding: 2px 7px; }
+            .action-btns { gap: 5px; }
+            .icon-btn { font-size: 1.2rem; padding: 4px 6px; }
+            .card { padding: 14px 18px; }
+            .card.flipped .card-left-panel { margin-bottom: 8px; padding-bottom: 8px; }
+            .back-details { gap: 8px; }
+            .mnemonic-box { padding: 10px 14px; gap: 5px; }
+            .lesson-grid { grid-template-columns: repeat(2, 1fr); }
+            .lesson-btn.theme-all { grid-column: span 2; }
+        }
+
+        /* =========================================================
+           3️⃣ 手機版（<= 600px）：頂欄自動分兩行不堆疊 + 一頁看完詳解
+           ========================================================= */
+        @media (max-width: 600px) {
+            body { padding: 6px 2.5%; }
+            #top-bar {
+                flex-direction: column; align-items: stretch;
+                gap: 6px; padding: 7px 10px; margin-bottom: 6px; border-radius: 14px;
+            }
+            #stats-group {
+                width: 100%; justify-content: space-between; flex-wrap: nowrap;
+                gap: 4px; font-size: 0.82rem;
+            }
+            .deck-badge { display: none !important; }
+            .stat-total { padding: 2px 8px; font-size: 0.92rem; }
+            .stat-chip { padding: 2px 7px; font-size: 0.82rem; }
+            .action-btns {
+                width: 100%; justify-content: space-between; gap: 4px;
+                border-top: 1px solid #f1f5f9; padding-top: 5px;
+            }
+            .icon-btn {
+                flex: 1; font-size: 1.08rem; padding: 4px 2px; border-radius: 10px;
+                min-height: 36px;
+            }
+            .icon-sub-label { font-size: 0.62rem; }
+            #progress-bar-wrap { height: 7px; margin-bottom: 6px; }
+
+            #card-container { margin-bottom: 8px; }
+            .card { padding: 11px 13px; border-radius: 18px; border-top-width: 5px; }
+            .card.flipped .card-left-panel {
+                margin-bottom: 7px; padding-bottom: 7px; gap: 0;
+            }
+            .word-front { font-size: calc(clamp(2.2rem, 9vw, 3.2rem) * var(--fs)); gap: 10px; }
+            .card.flipped .word-front { font-size: calc(clamp(1.65rem, 6.2vw, 2.15rem) * var(--fs)); }
+            .flip-hint-pill { font-size: 0.9rem; padding: 5px 14px; }
+
+            .back-details { gap: 6px; }
+            .zh-trans { font-size: calc(1.25rem * var(--fs)); gap: 8px; line-height: 1.25; }
+            .mnemonic-box { padding: 8px 11px; gap: 4px; border-radius: 12px; border-left-width: 5px; }
+            .mnemonic-title { font-size: calc(0.92rem * var(--fs)); }
+            .phonics-text { font-size: calc(0.98rem * var(--fs)); line-height: 1.28; }
+            .fake-pron { font-size: calc(1.08rem * var(--fs)); line-height: 1.28; letter-spacing: 1px; }
+            .mnemonic-text { font-size: calc(0.96rem * var(--fs)); line-height: 1.38; }
+
+            .section-title { font-size: calc(0.86rem * var(--fs)); padding: 2px 9px; margin-top: 1px; }
+            .synonyms-wrapper { gap: 4px; }
+            .synonym-item { gap: 7px; }
+            .synonym-en, .example-en { font-size: calc(1.04rem * var(--fs)); line-height: 1.32; }
+            .synonym-zh, .example-zh { font-size: calc(0.95rem * var(--fs)); line-height: 1.35; }
+            .example-zh { margin-left: 38px; }
+
+            .audio-btn { width: 40px; height: 40px; font-size: 1.1rem; }
+            .audio-btn.small { width: 30px; height: 30px; font-size: 0.88rem; }
+
+            #srs-controls {
+                gap: 6px;
+                padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+            }
+            .srs-btn {
+                padding: 8px 2px 7px; border-radius: 13px;
+                font-size: 0.84rem; border-bottom-width: 4px;
+            }
+            .srs-main { flex-direction: column; gap: 1px; }
+            .srs-em { font-size: 1.05rem; line-height: 1.1; }
+            .srs-shortcut { display: none; }
+
+            .lesson-grid { grid-template-columns: 1fr; gap: 10px; }
+            .lesson-btn.theme-all { grid-column: span 1; }
+            .lesson-btn { padding: 13px 14px; border-radius: 16px; }
+            .lesson-emoji { width: 42px; height: 42px; font-size: 1.4rem; }
+            .lesson-title { font-size: 1.08rem; }
+            .lesson-sub { font-size: 0.85rem; }
+            .welcome-hero { padding: 15px 14px; border-radius: 18px; }
+            .welcome-hero h2 { font-size: 1.55rem; }
+            .welcome-hero p { font-size: 0.92rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div id="stats-group">
+            <span class="deck-badge" id="current-deck-badge"></span>
+            <span class="stat-total" id="stat-remain">0/0</span>
+            <span class="stat-chip stat-again"><i class="fa-solid fa-rotate-left"></i> <span id="count-again">0</span></span>
+            <span class="stat-chip stat-hard"><i class="fa-solid fa-dumbbell"></i> <span id="count-hard">0</span></span>
+            <span class="stat-chip stat-good"><i class="fa-solid fa-thumbs-up"></i> <span id="count-good">0</span></span>
+            <span class="stat-chip stat-easy"><i class="fa-solid fa-check-double"></i> <span id="count-easy">0</span></span>
+        </div>
+        <div class="action-btns">
+            <button class="icon-btn" id="btn-home" onclick="goHome()" title="返回選課首頁" style="display:none;"><i class="fa-solid fa-house"></i></button>
+            <button class="icon-btn" id="btn-fontsize" onclick="toggleFontSize()" title="調整字體大小">
+                <i class="fa-solid fa-text-height" style="font-size: 0.85em;"></i>
+                <span id="fontsize-label" class="icon-sub-label">大字</span>
+            </button>
+            <button class="icon-btn" onclick="toggleSpeed()" title="調整語速">
+                <i class="fa-solid fa-gauge-high" style="font-size: 0.85em;"></i>
+                <span id="speed-label" class="icon-sub-label">一般</span>
+            </button>
+            <button class="icon-btn" id="btn-autoplay" onclick="toggleAutoPlay()" title="自動播放"><i class="fa-solid fa-circle-play"></i></button>
+            <label for="csv-upload-main" class="icon-btn" title="匯入其他 CSV 題庫"><i class="fa-solid fa-file-import"></i></label>
+            <button class="icon-btn" onclick="document.getElementById('info-modal').style.display='flex'" title="說明"><i class="fa-solid fa-circle-info"></i></button>
+        </div>
+    </div>
+
+    <div id="progress-bar-wrap" aria-label="本課闖關進度"><div id="progress-bar-fill"></div></div>
+
+    <div id="welcome-screen">
+        <div id="resume-panel">
+            <div id="resume-info"></div>
+            <div class="resume-actions">
+                <button id="btn-resume" class="start-btn resume" onclick="resumeProgress()">
+                    <i class="fa-solid fa-play"></i> 繼續上次進度
+                </button>
+                <button id="btn-restart" class="start-btn restart" onclick="restartProgress()">
+                    <i class="fa-solid fa-rotate-left"></i> 本課從頭練習
+                </button>
+            </div>
+        </div>
+
+        <div class="lesson-section-label"><i class="fa-solid fa-book-open"></i> 內建四年級英語題庫（點一下直接開始）</div>
+        <div class="lesson-grid" id="lesson-grid"></div>
+
+        <div class="lesson-section-label" style="margin-top:6px;"><i class="fa-solid fa-folder-open"></i> 想練習其他自訂題庫？</div>
+        <label for="csv-upload-main" class="start-btn upload-btn-secondary">
+            <i class="fa-solid fa-file-arrow-up"></i> 從裝置自行選取 CSV 檔案
+        </label>
+        <input type="file" id="csv-upload-main" style="display: none;">
+    </div>
+
+    <div id="card-container">
+        <div class="card" id="flashcard" onclick="if(!isAutoPlaying && !event.target.closest('.audio-btn') && !event.target.closest('.clickable-text')) flipCard()">
+            <div class="card-left-panel" id="card-left">
+                <img class="card-image" id="card-img" src="" alt="word image">
+                <div class="word-front" id="front-view">
+                    <span id="word-text">Word</span>
+                    <button class="audio-btn" onclick="event.stopPropagation(); playAudio('word')"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+                <div class="flip-hint-pill">👆 輕點卡片空白處翻面看解答！</div>
+            </div>
+
+            <div class="back-details" id="back-view">
+                <div class="zh-trans">
+                    <span id="word-zh">中文翻譯</span>
+                    <span class="pos" id="word-pos"></span>
+                </div>
+                <div class="mnemonic-box" id="mnemonic-container">
+                    <div class="mnemonic-title"><i class="fa-solid fa-lightbulb"></i> 44音與記憶秘訣</div>
+                    <div class="phonics-text" id="word-phonics"></div>
+                    <div class="fake-pron" id="word-fake-pron"></div>
+                    <div class="mnemonic-text" id="word-mnemonic"></div>
+                </div>
+                <div class="section-title syn-tag">🔗 關聯詞彙</div>
+                <div class="synonyms-wrapper" id="word-forms-container"></div>
+                <div class="section-title ex-tag">💬 情境例句</div>
+                <div class="example-en">
+                    <button class="audio-btn small" onclick="event.stopPropagation(); playAudio('sentence')"><i class="fa-solid fa-volume-low"></i></button>
+                    <span id="word-example-en" class="clickable-text" onclick="event.stopPropagation(); playAudio('sentence')"></span>
+                </div>
+                <div class="example-zh" id="word-example-zh"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="srs-controls">
+        <button class="srs-btn btn-again" onclick="handleSRS('again')">
+            <span class="srs-main"><span class="srs-em">🔄</span><span>馬上重複</span></span>
+            <span class="srs-shortcut">(按 1)</span>
+        </button>
+        <button class="srs-btn btn-hard" onclick="handleSRS('hard')">
+            <span class="srs-main"><span class="srs-em">💪</span><span>晚點複習</span></span>
+            <span class="srs-shortcut">(按 2)</span>
+        </button>
+        <button class="srs-btn btn-good" onclick="handleSRS('good')">
+            <span class="srs-main"><span class="srs-em">👍</span><span>移到最後</span></span>
+            <span class="srs-shortcut">(按 3)</span>
+        </button>
+        <button class="srs-btn btn-easy" onclick="handleSRS('easy')">
+            <span class="srs-main"><span class="srs-em">🌟</span><span>記住移除</span></span>
+            <span class="srs-shortcut">(按 4)</span>
+        </button>
+    </div>
+
+    <div id="finish-screen">
+        <div class="finish-trophy">🏆</div>
+        <h2 style="font-size: 2.35rem; margin: 0; color: #0f172a;">🎉 恭喜通關完成！</h2>
+        <p style="font-size: 1.15rem; color: var(--text-sub);" id="finish-msg">你已經背完這課所有單字了，太棒了！</p>
+        <button class="start-btn" onclick="goHome()"><i class="fa-solid fa-house"></i> 返回選課首頁</button>
+    </div>
+
+    <div id="preload-container"></div>
+
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="document.getElementById('info-modal').style.display='none'">&times;</span>
+            <h3 style="margin-top: 0;">⌨️ 快捷鍵與說明</h3>
+            <ul style="line-height: 1.8; font-size: 1.02rem; padding-left: 20px;">
+                <li><kbd>Space</kbd>：翻轉卡片 / 朗讀例句</li>
+                <li><kbd>1</kbd>：馬上重複（排到下一張）</li>
+                <li><kbd>2</kbd>：晚點複習（排到牌堆中間）</li>
+                <li><kbd>3</kbd>：移到最後（排到牌堆最後）</li>
+                <li><kbd>4</kbd>：記住移除（學會了！）</li>
+            </ul>
+            <p style="font-size: 0.92rem; color: var(--text-sub); border-top: 1px solid #eee; padding-top: 12px; margin-top: 12px; line-height: 1.55;">
+                📚 <b>內建題庫：</b>直接點擊首頁課別即可練習，點右上角房子圖示可隨時切換課別。<br>
+                💾 <b>自動存檔：</b>每次評分皆自動儲存進度，下次打開可接續練習。<br>
+                🔠 <b>調整字體：</b>點上方字體圖示可切換大小（標準／大字／超大）。<br>
+                🔊 <b>調整語速：</b>點上方儀表板圖示可切換朗讀速度（慢／一般／正常）。
+            </p>
+        </div>
+    </div>
+
+    <div id="app-toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const BUILTIN_DECKS = {"lesson1":{"title":"四上 第一課","subtitle":"天氣與教室用語","cards":[{"word":"sunny","audio_url":"","image_url":"","pos":"adj.","zh":"晴朗的","forms":"sun|太陽","example_en":"It is sunny today.","example_zh":"今天天氣晴朗。","phonics":"y 發「ㄧ」","fake_pron":"ㄙ-ㄢ-ㄋ-ㄧ","mnemonic":"晴朗的 (sunny) 天空有大太陽 (sun)。"},{"word":"rainy","audio_url":"","image_url":"","pos":"adj.","zh":"下雨的","forms":"rain|雨","example_en":"It is rainy today.","example_zh":"今天下雨了。","phonics":"ay 發「ㄟ」","fake_pron":"ㄖ-ㄟ-ㄋ-ㄧ","mnemonic":"下雨的 (rainy) 天氣出門要帶傘。"},{"word":"cloudy","audio_url":"","image_url":"","pos":"adj.","zh":"多雲的/陰天的","forms":"cloud|雲","example_en":"It's cloudy in Taichung.","example_zh":"台中的天氣是多雲的。","phonics":"ou 發「ㄠ」","fake_pron":"ㄎ-ㄌ-ㄠ-ㄉ-ㄧ","mnemonic":"多雲的 (cloudy) 天空有很多白雲 (cloud)。"},{"word":"windy","audio_url":"","image_url":"","pos":"adj.","zh":"風大的","forms":"wind|風","example_en":"It is windy today.","example_zh":"今天風很大。","phonics":"y 發「ㄧ」","fake_pron":"ㄨ-ㄧ-n-ㄉ-ㄧ","mnemonic":"風大的 (windy) 天氣有強風 (wind) 吹過。"},{"word":"hot","audio_url":"","image_url":"","pos":"adj.","zh":"炎熱的","forms":"熱|中文","example_en":"It's sunny and hot.","example_zh":"天氣晴朗且炎熱。","phonics":"o 發「ㄚ」","fake_pron":"ㄏ-ㄚ-ㄊ","mnemonic":"炎熱的 (hot) 夏天想吃冰淇淋。"},{"word":"cold","audio_url":"","image_url":"","pos":"adj.","zh":"寒冷的","forms":"冷|中文","example_en":"It's cold today.","example_zh":"今天天氣很冷。","phonics":"o 發「ㄡ」","fake_pron":"ㄎ-ㄡ-ㄌ-ㄉ","mnemonic":"寒冷的 (cold) 冬天要穿厚大衣。"},{"word":"weather forecast","audio_url":"","image_url":"","pos":"n.","zh":"天氣預報","forms":"無","example_en":"Look at the weather forecast.","example_zh":"看那段天氣預報。","phonics":"ea 發「ㄝ」, or 發「ㄛ」","fake_pron":"ㄨ-ㄝ-ㄗ-ㄦ ㄈ-ㄛ-ㄎ-ㄞ-ㄙ-ㄊ","mnemonic":"看天氣預報 (weather forecast) 決定穿什麼衣物。"},{"word":"sun","audio_url":"","image_url":"","pos":"n.","zh":"太陽","forms":"sunny|晴朗的","example_en":"The sun is hot.","example_zh":"太陽很熱。","phonics":"u 發「ㄚ」","fake_pron":"ㄙ-ㄢ","mnemonic":"太陽 (sun) 公公照耀大地。"},{"word":"rain","audio_url":"","image_url":"","pos":"n.","zh":"雨/下雨","forms":"rainy|下雨的","example_en":"It rains in Yilan.","example_zh":"宜蘭下雨了。","phonics":"ai 發「ㄟ」","fake_pron":"ㄖ-ㄟ-ㄣ","mnemonic":"雨 (rain) 水滴滴答答落下來。"},{"word":"cloud","audio_url":"","image_url":"","pos":"n.","zh":"雲","forms":"cloudy|多雲的","example_en":"Look at the white cloud.","example_zh":"看那朵白雲。","phonics":"ou 發「ㄠ」","fake_pron":"ㄎ-ㄌ-ㄠ-ㄉ","mnemonic":"白雲 (cloud) 漂浮在藍天。"},{"word":"wind","audio_url":"","image_url":"","pos":"n.","zh":"風","forms":"windy|風大的","example_en":"The wind is blowing.","example_zh":"風正在吹著。","phonics":"i 發「ㄧ」","fake_pron":"ㄨ-ㄧ-ㄣ-ㄉ","mnemonic":"大風 (wind) 吹走了鴨舌帽。"},{"word":"How's the weather?","audio_url":"","image_url":"","pos":"sentence","zh":"天氣如何？","forms":"How's|How is 縮寫","example_en":"How's the weather? It's sunny.","example_zh":"天氣如何？天氣晴朗。","phonics":"ow 發「ㄠ」","fake_pron":"ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ","mnemonic":"How's 是 How is 的縮寫，用來詢問天氣。"},{"word":"How's the weather in Taipei?","audio_url":"","image_url":"","pos":"sentence","zh":"台北的天氣如何？","forms":"Taipei|臺北","example_en":"How's the weather in Taipei? It's sunny.","example_zh":"台北的天氣如何？天氣晴朗。","phonics":"無","fake_pron":"ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ ㄧ-ㄣ ㄊ-ㄞ-ㄅ-ㄟ","mnemonic":"詢問特定城市天氣時加 in [地點]。"},{"word":"How's the weather in Taichung?","audio_url":"","image_url":"","pos":"sentence","zh":"台中的天氣如何？","forms":"Taichung|臺中","example_en":"How's the weather in Taichung? It's cloudy.","example_zh":"台中的天氣如何？台中的天氣是多雲的。","phonics":"無","fake_pron":"ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ ㄧ-ㄣ ㄊ-ㄞ-ㄑ-ㄨ-ㄥ","mnemonic":"課本以台中多雲為天氣預報例句。"},{"word":"It's sunny and hot.","audio_url":"","image_url":"","pos":"sentence","zh":"天氣晴朗且炎熱。","forms":"sunny and hot|晴朗又熱","example_en":"It's sunny and hot in Tainan.","example_zh":"台南天氣晴朗且炎熱。","phonics":"無","fake_pron":"ㄧ-ㄊ-ㄙ ㄙ-ㄢ-ㄋ-ㄧ ㄢ-ㄉ ㄏ-ㄚ-ㄊ","mnemonic":"結合天氣與溫度狀態的進階答法。"},{"word":"Taipei","audio_url":"","image_url":"","pos":"n./city","zh":"臺北","forms":"Taipei|臺北","example_en":"How's the weather in Taipei?","example_zh":"台北的天氣如何？","phonics":"無","fake_pron":"ㄊ-ㄞ-ㄅ-ㄟ","mnemonic":"台灣北部大都市臺北 (Taipei)。"},{"word":"Yilan","audio_url":"","image_url":"","pos":"n./city","zh":"宜蘭","forms":"Yilan|宜蘭","example_en":"It's rainy in Yilan.","example_zh":"宜蘭天氣是下雨的。","phonics":"無","fake_pron":"ㄧ-ㄌ-ㄢ","mnemonic":"台灣東部美麗的宜蘭 (Yilan)。"},{"word":"Taichung","audio_url":"","image_url":"","pos":"n./city","zh":"臺中","forms":"Taichung|臺中","example_en":"It's cloudy in Taichung.","example_zh":"台中的天氣是多雲的。","phonics":"無","fake_pron":"ㄊ-ㄞ-ㄑ-ㄨ-ㄥ","mnemonic":"台灣中部核心城市臺中 (Taichung)。"},{"word":"Tainan","audio_url":"","image_url":"","pos":"n./city","zh":"臺南","forms":"Tainan|臺南","example_en":"It's 30°C in Tainan.","example_zh":"台南氣溫是 30 度。","phonics":"無","fake_pron":"ㄊ-ㄞ-ㄋ-ㄢ","mnemonic":"台灣南部古都臺南 (Tainan)。"},{"word":"Chiayi","audio_url":"","image_url":"","pos":"n./city","zh":"嘉義","forms":"Chiayi|嘉義","example_en":"How's the weather in Chiayi?","example_zh":"嘉義的天氣如何？","phonics":"無","fake_pron":"ㄐ-ㄧ-ㄚ-ㄧ","mnemonic":"阿里山所在地的嘉義 (Chiayi)。"},{"word":"Kaohsiung","audio_url":"","image_url":"","pos":"n./city","zh":"高雄","forms":"Kaohsiung|高雄","example_en":"It's hot in Kaohsiung.","example_zh":"高雄天氣很熱。","phonics":"無","fake_pron":"ㄍ-ㄠ-ㄒ-ㄧ-ㄨ-ㄥ","mnemonic":"南部熱情的港都高雄 (Kaohsiung)。"},{"word":"Taitung","audio_url":"","image_url":"","pos":"n./city","zh":"臺東","forms":"Taitung|臺東","example_en":"How's the weather in Taitung?","example_zh":"台東的天氣如何？","phonics":"無","fake_pron":"ㄊ-ㄞ-ㄉ-ㄨ-ㄥ","mnemonic":"東部有海岸美景的臺東 (Taitung)。"},{"word":"wake up","audio_url":"","image_url":"","pos":"phrase","zh":"起床/醒來","forms":"wake|醒來","example_en":"Kevin, wake up!","example_zh":"Kevin，起床！","phonics":"a_e 發「ㄟ」","fake_pron":"ㄨ-ㄟ-g ㄚ-ㄆ","mnemonic":"早上醒來 (wake up) 睜開雙眼。"},{"word":"park","audio_url":"","image_url":"","pos":"n.","zh":"公園","forms":"parks|公園(複數)","example_en":"Let's go to the park.","example_zh":"我們去公園吧。","phonics":"ar 發「ㄚ」","fake_pron":"ㄆ-ㄚ-ㄎ","mnemonic":"公園 (park) 裡有綠地可以玩。"},{"word":"cap","audio_url":"","image_url":"","pos":"n.","zh":"便帽/鴨舌帽","forms":"caps|便帽(複數)","example_en":"Oh, no! My cap!","example_zh":"喔，不！我的鴨舌帽！","phonics":"a 發「ㄞ」","fake_pron":"ㄎ-ㄞ-ㄆ","mnemonic":"鴨舌帽 (cap) 被大風吹走了。"},{"word":"How come?","audio_url":"","image_url":"","pos":"daily sentence","zh":"怎麼會這樣？","forms":"無","example_en":"How come? It's rainy now!","example_zh":"怎麼會這樣？現在下雨了！","phonics":"ow 發「ㄠ」","fake_pron":"ㄏ-ㄠ ㄎ-ㄚ-ㄇ","mnemonic":"遇到意外狀況時問 How come?（怎麼會這樣？）。"},{"word":"What's going on?","audio_url":"","image_url":"","pos":"daily sentence","zh":"發生什麼事？","forms":"What's|What is 縮寫","example_en":"What's going on? It's windy!","example_zh":"發生什麼事？風好大！","phonics":"無","fake_pron":"ㄨ-ㄚ-ㄊ-ㄙ ㄍ-ㄡ-ㄧ-n ㄚ-n","mnemonic":"看見混亂或怪事時問 What's going on?。"},{"word":"Line up, please.","audio_url":"","image_url":"","pos":"daily sentence","zh":"請排隊。","forms":"line up|排隊","example_en":"Line up, please. Let's go.","example_zh":"請排隊。我們出發吧。","phonics":"i_e 發「ㄞ」","fake_pron":"ㄌ-ㄞ-n ㄚ-ㄆ ㄆ-ㄌ-ㄧ-ㄗ","mnemonic":"集合出發前老師會說 Line up, please.。"},{"word":"Let's go.","audio_url":"","image_url":"","pos":"daily sentence","zh":"我們走吧。","forms":"Let's|Let us 縮寫","example_en":"Let's go to the park.","example_zh":"我們去公園吧。","phonics":"e 發「ㄝ」","fake_pron":"ㄌ-ㄝ-ㄊ-ㄙ ㄍ-ㄡ","mnemonic":"準備出發時說 Let's go.。"},{"word":"I can't wait.","audio_url":"","image_url":"","pos":"daily sentence","zh":"我等不及了。","forms":"can't|cannot 縮寫","example_en":"I can't wait. Let me see!","example_zh":"我等不及了。讓我看看！","phonics":"a 發「ㄞ」","fake_pron":"ㄞ ㄎ-ㄞ-n-ㄊ ㄨ-ㄟ-ㄊ","mnemonic":"心情很期待時說 I can't wait.。"},{"word":"Be quiet.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"請安靜。","forms":"quiet|安靜的","example_en":"Be quiet, please.","example_zh":"請保持安靜。","phonics":"e 發「ㄧ」","fake_pron":"ㄅ-ㄧ ㄎ-ㄨ-ㄞ-ㄜ-ㄊ","mnemonic":"上課中要保持安靜 (Be quiet)。"},{"word":"Repeat after me.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"跟我唸。","forms":"repeat|重複","example_en":"Repeat after me, class.","example_zh":"同學們，跟我唸。","phonics":"ea 發「ㄧ」","fake_pron":"ㄖ-ㄧ-ㄆ-ㄧ-ㄊ ㄚ-ㄈ-ㄊ-ㄦ ㄇ-ㄧ","mnemonic":"老師帶讀時說 Repeat after me.。"},{"word":"Please turn to page 12.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"請翻到第 12 頁。","forms":"turn to|翻到","example_en":"Please turn to page 12.","example_zh":"請翻到第 12 頁。","phonics":"ur 發「ㄦ」","fake_pron":"ㄆ-ㄌ-ㄧ-ㄗ ㄊ-ㄦ-n ㄊ-ㄨ ㄆ-ㄟ-ㄐ ㄊ-u-ㄝ-ㄌ-v","mnemonic":"打開課本時說 Please turn to page...。"},{"word":"Louder, please.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"請大聲一點。","forms":"louder|更大聲的","example_en":"Louder, please. I can't hear you.","example_zh":"請大聲一點，我聽不見。","phonics":"ou 發「ㄠ」","fake_pron":"ㄌ-ㄠ-ㄉ-ㄦ ㄆ-ㄌ-ㄧ-ㄗ","mnemonic":"請學生回答大聲一點時說 Louder, please.。"},{"word":"Raise your hand.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"舉手。","forms":"hand|手","example_en":"Raise your hand if you know.","example_zh":"如果你知道就請舉手。","phonics":"ai 發「ㄟ」","fake_pron":"ㄖ-ㄟ-ㄗ ㄧ-ㄨ-ㄦ ㄏ-ㄞ-ㄣ-ㄉ","mnemonic":"發言前要舉手 (Raise your hand)。"},{"word":"Put down your hand.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"放下手。","forms":"hand|手","example_en":"Put down your hand, thank you.","example_zh":"請把手放下，謝謝。","phonics":"u 發「u」","fake_pron":"ㄆ-u-ㄊ ㄉ-ㄠ-n ㄧ-ㄨ-ㄦ ㄏ-ㄞ-ㄣ-ㄉ","mnemonic":"舉完手後 Put down your hand.。"},{"word":"Go back to your seat.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"回座位。","forms":"seat|座位","example_en":"Go back to your seat, please.","example_zh":"請回座位。","phonics":"ea 發「ㄧ」","fake_pron":"ㄍ-ㄡ ㄅ-ㄞ-ㄎ ㄊ-ㄨ ㄧ-ㄨ-ㄦ ㄙ-ㄧ-ㄊ","mnemonic":"活動結束後 Go back to your seat.。"},{"word":"Show me your homework.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"出示作業。","forms":"homework|作業","example_en":"Show me your homework.","example_zh":"給我看你的作業。","phonics":"ow 發「ㄡ」","fake_pron":"ㄕ-ㄡ ㄇ-ㄧ ㄧ-ㄨ-ㄦ ㄏ-ㄡ-ㄇ-ㄨ-ㄦ-ㄎ","mnemonic":"檢查作業時說 Show me your homework.。"},{"word":"eleven","audio_url":"","image_url":"","pos":"number","zh":"十一","forms":"11|數字","example_en":"I have eleven apples.","example_zh":"我有十一顆蘋果。","phonics":"e 發「ㄝ」","fake_pron":"ㄧ-ㄌ-ㄝ-v-ㄣ","mnemonic":"時鐘指著十一 (eleven) 點了。"},{"word":"twelve","audio_url":"","image_url":"","pos":"number","zh":"十二","forms":"12|數字","example_en":"Jack is twelve years old.","example_zh":"Jack 今年十二歲。","phonics":"e 發「ㄝ」","fake_pron":"ㄊ-u-ㄝ-ㄌ-v","mnemonic":"時鐘有十二 (twelve) 個數字。"},{"word":"thirteen","audio_url":"","image_url":"","pos":"number","zh":"十三","forms":"13|數字","example_en":"There are thirteen chickens.","example_zh":"有十三隻雞。","phonics":"ir 發「ㄦ」, ee 發「ㄧ」","fake_pron":"ㄙ-ㄦ-ㄊ-ㄧ-n","mnemonic":"十三 (thirteen) 隻小雞在地上啄米。"},{"word":"fourteen","audio_url":"","image_url":"","pos":"number","zh":"十四","forms":"14|數字","example_en":"I have fourteen marbles.","example_zh":"我有十四顆彈珠。","phonics":"ou 發「ㄛ」, ee 發「ㄧ」","fake_pron":"ㄈ-ㄛ-ㄊ-ㄧ-n","mnemonic":"我有十四 (fourteen) 本故事書。"},{"word":"fifteen","audio_url":"","image_url":"","pos":"number","zh":"十五","forms":"15|數字","example_en":"There are fifteen cakes.","example_zh":"有十五個蛋糕。","phonics":"ee 發「ㄧ」","fake_pron":"ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n","mnemonic":"今天是我十五 (fifteen) 歲生日。"},{"word":"sixteen","audio_url":"","image_url":"","pos":"number","zh":"十六","forms":"16|數字","example_en":"I see sixteen birds.","example_zh":"我看到十六隻小鳥。","phonics":"ee 發「ㄧ」","fake_pron":"ㄙ-ㄧ-ㄍ-ㄙ-ㄊ-ㄧ-n","mnemonic":"十六 (sixteen) 顆星星閃閃發光。"},{"word":"seventeen","audio_url":"","image_url":"","pos":"number","zh":"十七","forms":"17|數字","example_en":"He is seventeen years old.","example_zh":"他十七歲了。","phonics":"ee 發「ㄧ」","fake_pron":"ㄙ-ㄝ-v-ㄣ-ㄊ-ㄧ-n","mnemonic":"十七 (seventeen) 歲青春洋溢。"},{"word":"eighteen","audio_url":"","image_url":"","pos":"number","zh":"十八","forms":"18|數字","example_en":"There are eighteen books on the desk.","example_zh":"桌上有十八本書。","phonics":"ee 發「ㄧ」","fake_pron":"ㄟ-ㄉ-ㄧ-n","mnemonic":"桌上共有十八 (eighteen) 本書。"},{"word":"nineteen","audio_url":"","image_url":"","pos":"number","zh":"十九","forms":"19|數字","example_en":"I have nineteen crayons.","example_zh":"我有十九支蠟筆。","phonics":"ee 發「ㄧ」","fake_pron":"ㄋ-ㄞ-n-ㄊ-ㄧ-n","mnemonic":"我有十九 (nineteen) 支彩色筆。"},{"word":"twenty","audio_url":"","image_url":"","pos":"number","zh":"二十","forms":"20|數字","example_en":"There are twenty students.","example_zh":"這裡有二十個學生。","phonics":"y 發「ㄧ」","fake_pron":"ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ","mnemonic":"二十 (twenty) 個學生在操場上玩耍。"},{"word":"bird","audio_url":"","image_url":"","pos":"n.","zh":"小鳥","forms":"birds|小鳥(複數)","example_en":"Look at the birds.","example_zh":"看那些小鳥。","phonics":"ir 發「ㄦ」","fake_pron":"ㄅ-ㄦ-ㄉ","mnemonic":"小鳥 (bird) 在樹上唱歌。"},{"word":"cat","audio_url":"","image_url":"","pos":"n.","zh":"貓","forms":"cats|貓(複數)","example_en":"This is my cat.","example_zh":"這是我的貓。","phonics":"a 發「ㄞ」","fake_pron":"ㄎ-ㄞ-ㄊ","mnemonic":"貓咪 (cat) 喵喵叫。"},{"word":"dog","audio_url":"","image_url":"","pos":"n.","zh":"狗","forms":"dogs|狗(複數)","example_en":"Look at the dog.","example_zh":"看這隻狗。","phonics":"o 發「ㄚ」","fake_pron":"ㄉ-ㄚ-ㄍ","mnemonic":"狗狗 (dog) 在看門。"},{"word":"frog","audio_url":"","image_url":"","pos":"n.","zh":"青蛙","forms":"frogs|青蛙(複數)","example_en":"The frog can jump.","example_zh":"青蛙會跳。","phonics":"o 發「ㄚ」","fake_pron":"ㄈ-ㄖ-ㄚ-ㄍ","mnemonic":"青蛙 (frog) 呱呱叫。"},{"word":"rabbit","audio_url":"","image_url":"","pos":"n.","zh":"兔子","forms":"rabbits|兔子(複數)","example_en":"The rabbit has long ears.","example_zh":"兔子有長長的耳朵。","phonics":"a 發「ㄞ」","fake_pron":"ㄖ-ㄞ-ㄅ-ㄧ-ㄊ","mnemonic":"兔子 (rabbit) 蹦蹦跳。"},{"word":"ox","audio_url":"","image_url":"","pos":"n.","zh":"公牛","forms":"oxen|公牛(複數)","example_en":"The ox is working.","example_zh":"公牛正在工作。","phonics":"o 發「ㄚ」","fake_pron":"ㄚ-ㄍ-ㄙ","mnemonic":"強壯的公牛 (ox) 在耕田。"},{"word":"dance","audio_url":"","image_url":"","pos":"v.","zh":"跳舞","forms":"dances|跳舞(單三)","example_en":"They like to dance.","example_zh":"他們喜歡跳舞。","phonics":"a 發「ㄢ」","fake_pron":"ㄉ-ㄢ-ㄙ","mnemonic":"隨著音樂開心地跳起舞 (dance)。"},{"word":"draw","audio_url":"","image_url":"","pos":"v.","zh":"畫畫","forms":"draws|畫畫(單三)","example_en":"Draw a beautiful flower.","example_zh":"畫一朵美麗的花。","phonics":"aw 發「ㄛ」","fake_pron":"ㄉ-ㄖ-ㄛ","mnemonic":"畫畫 (draw) 筆動一動，美麗圖畫跑出來。"},{"word":"sing","audio_url":"","image_url":"","pos":"v.","zh":"唱歌","forms":"sings|唱歌(單三)","example_en":"Let's sing a song.","example_zh":"我們一起唱首歌吧。","phonics":"i 發「ㄧ」","fake_pron":"ㄙ-ㄧ-n","mnemonic":"唱歌 (sing) 張大嘴巴哼唱美妙旋律。"},{"word":"swim","audio_url":"","image_url":"","pos":"v.","zh":"游泳","forms":"swims|游泳(單三)","example_en":"Can you swim?","example_zh":"你會游泳嗎？","phonics":"i 發「ㄧ」","fake_pron":"ㄙ-u-ㄧ-ㄇ","mnemonic":"游泳 (swim) 夏天去水裡真舒服。"},{"word":"fly a kite","audio_url":"","image_url":"","pos":"phrase","zh":"放風箏","forms":"kite|風箏","example_en":"Can you fly a kite?","example_zh":"你會放風箏嗎？","phonics":"y 發「ㄞ」","fake_pron":"ㄈ-ㄌ-ㄞ ㄜ ㄎ-ㄞ-ㄊ","mnemonic":"放風箏 (fly a kite) 需要風大一點。"},{"word":"ride a bike","audio_url":"","image_url":"","pos":"phrase","zh":"騎腳踏車","forms":"bike|腳踏車","example_en":"I can ride a bike.","example_zh":"我會騎腳踏車。","phonics":"i_e 發「ㄞ」","fake_pron":"ㄖ-ㄞ-ㄉ ㄜ ㄅ-ㄞ-ㄎ","mnemonic":"騎腳踏車 (ride a bike) 去公園玩。"},{"word":"grandfather","audio_url":"","image_url":"","pos":"n.","zh":"爺爺/外公","forms":"grandpa|簡稱","example_en":"This is my grandfather.","example_zh":"這是我的爺爺。","phonics":"a 發「ㄞ」/「ㄚ」","fake_pron":"ㄍ-ㄖ-ㄞ-ㄣ ㄈ-ㄚ-ㄗ-ㄦ","mnemonic":"爺爺 (grandfather) 牽著我的手。"},{"word":"grandmother","audio_url":"","image_url":"","pos":"n.","zh":"奶奶/外婆","forms":"grandma|簡稱","example_en":"It's me, Grandma.","example_zh":"是我，奶奶。","phonics":"a 發「ㄞ」/「ㄚ」","fake_pron":"ㄍ-ㄖ-ㄞ-ㄣ ㄇ-ㄚ-ㄗ-ㄦ","mnemonic":"奶奶 (grandmother) 慈祥地微笑。"},{"word":"father","audio_url":"","image_url":"","pos":"n.","zh":"父親/爸爸","forms":"fathers|複數","example_en":"He is my father.","example_zh":"他是我的父親。","phonics":"a 發「ㄚ」, er 發「ㄦ」","fake_pron":"ㄈ-ㄚ-ㄗ-ㄦ","mnemonic":"父親 (father) 工作很辛苦。"},{"word":"mother","audio_url":"","image_url":"","pos":"n.","zh":"母親/媽媽","forms":"mothers|複數","example_en":"This is my mother.","example_zh":"這是我的母親。","phonics":"o 發「ㄚ」, er 發「ㄦ」","fake_pron":"ㄇ-ㄚ-ㄗ-ㄦ","mnemonic":"母親 (mother) 溫柔地對我笑。"},{"word":"brother","audio_url":"","image_url":"","pos":"n.","zh":"兄弟/哥哥/弟弟","forms":"brothers|複數","example_en":"He is my brother.","example_zh":"他是我的兄弟。","phonics":"o 發「ㄚ」, er 發「ㄦ」","fake_pron":"ㄅ-ㄖ-ㄚ-ㄗ-ㄦ","mnemonic":"我的兄弟 (brother) 喜歡打籃球。"},{"word":"sister","audio_url":"","image_url":"","pos":"n.","zh":"姊妹/姊姊/妹妹","forms":"sisters|複數","example_en":"She is my sister.","example_zh":"她是我的姊妹。","phonics":"er 發「ㄦ」","fake_pron":"ㄙ-ㄧ-ㄙ-ㄊ-ㄦ","mnemonic":"姊妹 (sister) 一起看故事書。"},{"word":"me","audio_url":"","image_url":"","pos":"pron.","zh":"我(受格)","forms":"I|主格","example_en":"Look at me.","example_zh":"看著我。","phonics":"e 發「ㄧ」","fake_pron":"ㄇ-ㄧ","mnemonic":"看著我 (me)，跟我一起做。"},{"word":"cook","audio_url":"","image_url":"","pos":"n./v.","zh":"廚師/煮飯","forms":"cooks|複數","example_en":"My dad is a cook.","example_zh":"我爸爸是廚師。","phonics":"oo 發「u」","fake_pron":"ㄎ-u-g","mnemonic":"廚師 (cook) 煮出香噴噴的食物。"},{"word":"doctor","audio_url":"","image_url":"","pos":"n.","zh":"醫生","forms":"doctors|複數","example_en":"Is she a doctor?","example_zh":"她是醫生嗎？","phonics":"or 發「ㄦ」","fake_pron":"ㄉ-ㄚ-ㄎ-ㄉ-ㄦ","mnemonic":"醫生 (doctor) 幫病人看病。"},{"word":"nurse","audio_url":"","image_url":"","pos":"n.","zh":"護理師","forms":"nurses|複數","example_en":"The nurse is kind.","example_zh":"護理師很親切。","phonics":"ur 發「ㄦ」","fake_pron":"ㄋ-ㄦ-ㄙ","mnemonic":"護理師 (nurse) 照顧病人。"},{"word":"student","audio_url":"","image_url":"","pos":"n.","zh":"學生","forms":"students|複數","example_en":"I am a student.","example_zh":"我是一名學生。","phonics":"u 發「ㄧu」","fake_pron":"ㄙ-ㄉ-u-ㄉ-ㄣ-ㄊ","mnemonic":"學生 (student) 在學校認真上課。"},{"word":"teacher","audio_url":"","image_url":"","pos":"n.","zh":"老師","forms":"teachers|複數","example_en":"She is my teacher.","example_zh":"她是我的老師。","phonics":"ea 發「ㄧ」, er 發「ㄦ」","fake_pron":"ㄊ-ㄧ-ㄑ-ㄦ","mnemonic":"老師 (teacher) 教我們很多知識。"},{"word":"cake","audio_url":"","image_url":"","pos":"n./phonics","zh":"蛋糕","forms":"cakes|複數","example_en":"I take a cap and a cake for Dave.","example_zh":"我拿了一個帽子和一個蛋糕給 Dave。","phonics":"a_e 發「ㄟ」","fake_pron":"ㄎ-ㄟ-g","mnemonic":"好吃的生日蛋糕 (cake)。"},{"word":"tape","audio_url":"","image_url":"","pos":"n./phonics","zh":"膠帶","forms":"tapes|複數","example_en":"Hand me the tape, please.","example_zh":"請把膠帶遞給我。","phonics":"a_e 發「ㄟ」","fake_pron":"ㄊ-ㄟ-ㄆ","mnemonic":"用膠帶 (tape) 把紙張黏好。"},{"word":"cape","audio_url":"","image_url":"","pos":"n./phonics","zh":"披風","forms":"capes|複數","example_en":"Super Dave wears a cape.","example_zh":"超級 Dave 穿著披風。","phonics":"a_e 發「ㄟ」","fake_pron":"ㄎ-ㄟ-ㄆ","mnemonic":"帥氣的披風 (cape)。"},{"word":"mat","audio_url":"","image_url":"","pos":"n./phonics","zh":"墊子/蓆子","forms":"mats|複數","example_en":"Sit on the mat.","example_zh":"坐在墊子上。","phonics":"a 發「ㄞ」","fake_pron":"ㄇ-ㄞ-ㄊ","mnemonic":"客廳地上鋪著腳踏墊 (mat)。"},{"word":"tap","audio_url":"","image_url":"","pos":"n./v./phonics","zh":"輕拍/水頭","forms":"taps|複數","example_en":"Tap your shoulders.","example_zh":"拍拍你的肩膀。","phonics":"a 發「ㄞ」","fake_pron":"ㄊ-ㄞ-ㄆ","mnemonic":"輕拍 (tap) 節奏好歡樂。"},{"word":"hate","audio_url":"","image_url":"","pos":"v./phonics","zh":"討厭","forms":"hates|單三","example_en":"I hate bad weather.","example_zh":"我討厭壞天氣。","phonics":"a_e 發「ㄟ」","fake_pron":"ㄏ-ㄟ-ㄊ","mnemonic":"討厭 (hate) 下雨天出門。"},{"word":"hat","audio_url":"","image_url":"","pos":"n./phonics","zh":"帽子","forms":"hats|複數","example_en":"Put on your hat.","example_zh":"戴上你的帽子。","phonics":"a 發「ㄞ」","fake_pron":"ㄏ-ㄞ-ㄊ","mnemonic":"戴上一頂漂亮的帽子 (hat)。"},{"word":"pet","audio_url":"","image_url":"","pos":"n./phonics","zh":"寵物","forms":"pets|複數","example_en":"I see Ted's pet.","example_zh":"我看見 Ted 的寵物。","phonics":"e 發「ㄝ」","fake_pron":"ㄆ-ㄝ-ㄊ","mnemonic":"可愛的寵物 (pet) 狗。"},{"word":"jet","audio_url":"","image_url":"","pos":"n./phonics","zh":"噴射機","forms":"jets|複數","example_en":"A jet is in the sky.","example_zh":"天空有一架噴射機。","phonics":"e 發「ㄝ」","fake_pron":"ㄐ-ㄝ-ㄊ","mnemonic":"噴射機 (jet) 飛得好快。"},{"word":"Pete","audio_url":"","image_url":"","pos":"n./phonics","zh":"Pete(人名)","forms":"無","example_en":"Pete is my friend.","example_zh":"Pete 是我的朋友。","phonics":"e_e 發「ㄧ」","fake_pron":"ㄆ-ㄧ-ㄊ","mnemonic":"人名 Pete 的 e_e 發長母音 ㄧ。"},{"word":"Eve","audio_url":"","image_url":"","pos":"n./phonics","zh":"Eve(人名)","forms":"無","example_en":"I see Eve at the sea.","example_zh":"我在海邊看見 Eve。","phonics":"e_e 發「ㄧ」","fake_pron":"ㄧ-v","mnemonic":"人名 Eve 的 e_e 發長母音 ㄧ。"},{"word":"theme park","audio_url":"","image_url":"","pos":"n./phonics","zh":"主題樂園","forms":"theme|主題","example_en":"Let's go to the theme park.","example_zh":"我們去主題樂園吧。","phonics":"e_e 發「ㄧ」","fake_pron":"ㄙ-ㄧ-ㄇ ㄆ-ㄚ-ㄎ","mnemonic":"主題樂園 (theme park) 好玩又刺激。"},{"word":"sea","audio_url":"","image_url":"","pos":"n./phonics","zh":"海洋/海邊","forms":"seas|複數","example_en":"I see Eve at the sea.","example_zh":"我在海邊看見 Eve。","phonics":"ea 發「ㄧ」","fake_pron":"ㄙ-ㄧ","mnemonic":"美麗的大海 (sea)。"},{"word":"these","audio_url":"","image_url":"","pos":"pron./phonics","zh":"這些","forms":"this|單數","example_en":"These are my books.","example_zh":"這些是我的書。","phonics":"e_e 發「ㄧ」","fake_pron":"ㄗ-ㄧ-ㄗ","mnemonic":"指著近處的複數物品說 these。"},{"word":"Is it a cat?","audio_url":"","image_url":"","pos":"sentence","zh":"它是一隻貓嗎？","forms":"Is it|疑問句","example_en":"Is it a cat? No, it's not. It's a dog.","example_zh":"它是一隻貓嗎？不，它不是。它是一隻狗。","phonics":"無","fake_pron":"ㄧ-ㄗ ㄧ-ㄊ ㄜ ㄎ-ㄞ-ㄊ","mnemonic":"詢問動物名稱的標準句型。"},{"word":"Can you dance?","audio_url":"","image_url":"","pos":"sentence","zh":"你會跳舞嗎？","forms":"Can you|你會...嗎","example_en":"Can you dance? Yes, I can.","example_zh":"你會跳舞嗎？是的，我會。","phonics":"無","fake_pron":"ㄎ-ㄞ-ㄣ ㄧ-ㄨ ㄉ-ㄢ-ㄙ","mnemonic":"詢問個人能力的標準句型。"},{"word":"Who's she?","audio_url":"","image_url":"","pos":"sentence","zh":"她是誰？","forms":"Who's|Who is 縮寫","example_en":"Who's she? She's my mother.","example_zh":"她是誰？她是我的母親。","phonics":"無","fake_pron":"ㄏ-ㄨ-ㄙ ㄕ-ㄧ","mnemonic":"詢問女性身分的句型。"},{"word":"Is she a doctor?","audio_url":"","image_url":"","pos":"sentence","zh":"她是醫生嗎？","forms":"Is she|她是...嗎","example_en":"Is she a doctor? Yes, she is.","example_zh":"她是醫生嗎？是的，她是。","phonics":"無","fake_pron":"ㄧ-ㄗ ㄕ-ㄧ ㄜ ㄉ-ㄚ-ㄎ-ㄉ-ㄦ","mnemonic":"詢問職業的句型。"},{"word":"I take a cap and a cake for Dave.","audio_url":"","image_url":"","pos":"sentence","zh":"我拿了一個帽子和一個蛋糕給 Dave。","forms":"cake|蛋糕","example_en":"I take a cap and a cake for Dave.","example_zh":"我拿了一個帽子和一個蛋糕給 Dave。","phonics":"a_e 發「ㄟ」","fake_pron":"ㄞ ㄊ-ㄟ-g ㄜ ㄎ-ㄞ-ㄆ ㄢ-ㄉ ㄜ ㄎ-ㄟ-g ㄈ-ㄛ ㄉ-ㄟ-v","mnemonic":"Get Ready 發音節奏朗讀句。"}]},"lesson2":{"title":"四上 第二課","subtitle":"時間與日常作息","cards":[{"word":"fifteen","audio_url":"","image_url":"","pos":"n.","zh":"十五 / 15","forms":"15|數字","example_en":"It's four fifteen.","example_zh":"現在是四點十五分。","phonics":"ee 發「ㄧ」","fake_pron":"ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n","mnemonic":"13-19 字尾都是 -teen，重音在後面。"},{"word":"twenty","audio_url":"","image_url":"","pos":"n.","zh":"二十 / 20","forms":"20|數字","example_en":"It's ten twenty.","example_zh":"現在是十點二十分。","phonics":"y 發「ㄧ」","fake_pron":"ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ","mnemonic":"20, 30... 90 十位數整數字尾都是 -ty。"},{"word":"twenty-five","audio_url":"","image_url":"","pos":"n.","zh":"二十五 / 25","forms":"25|數字","example_en":"It's 10:25 AM.","example_zh":"現在是上午 10 點 25 分。","phonics":"y 發「ㄧ」","fake_pron":"ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ ㄈ-ㄞ-v","mnemonic":"二十五 (twenty-five) 十位數與個位數中間要加連字號 -。"},{"word":"thirty","audio_url":"","image_url":"","pos":"n.","zh":"三十 / 30","forms":"30|數字","example_en":"It's five thirty.","example_zh":"現在是五點三十分。","phonics":"ir 發「ㄦ」","fake_pron":"ㄙ-ㄦ-ㄉ-ㄧ","mnemonic":"30 是 thirty (thir- 開頭，-ty 結尾)。"},{"word":"forty","audio_url":"","image_url":"","pos":"n.","zh":"四十 / 40","forms":"40|數字","example_en":"It's two forty.","example_zh":"現在是兩點四十。","phonics":"or 發「ㄛ」","fake_pron":"ㄈ-ㄛ-ㄉ-ㄧ","mnemonic":"🔥必考防錯重點：forty 沒有 u！（14 fourteen 有 u）"},{"word":"fifty","audio_url":"","image_url":"","pos":"n.","zh":"五十 / 50","forms":"50|數字","example_en":"It's four fifty!","example_zh":"四點五十分了！","phonics":"i 發「ㄧ」","fake_pron":"ㄈ-ㄧ-ㄈ-ㄉ-ㄧ","mnemonic":"50 是 fifty (fif- 字根，與 15 fifteen 相同)。"},{"word":"sixty","audio_url":"","image_url":"","pos":"n.","zh":"六十 / 60","forms":"60|數字","example_en":"There are sixty minutes in an hour.","example_zh":"一小時有六十分鐘。","phonics":"i 發「ㄧ」","fake_pron":"ㄙ-ㄧ-ㄍ-ㄙ-ㄉ-ㄧ","mnemonic":"six + ty = sixty。"},{"word":"seventy","audio_url":"","image_url":"","pos":"n.","zh":"七十 / 70","forms":"70|數字","example_en":"Seventy comes after sixty.","example_zh":"七十在六十之後。","phonics":"e 發「ㄝ」","fake_pron":"ㄙ-ㄝ-v-ㄣ-ㄉ-ㄧ","mnemonic":"seven + ty = seventy。"},{"word":"eighty","audio_url":"","image_url":"","pos":"n.","zh":"八十 / 80","forms":"80|數字","example_en":"Eighty is 80.","example_zh":"八十是 80。","phonics":"eigh 發「ㄟ」","fake_pron":"ㄟ-ㄉ-ㄧ","mnemonic":"eight + y = eighty (只加 y，不重複 t)。"},{"word":"ninety","audio_url":"","image_url":"","pos":"n.","zh":"九十 / 90","forms":"90|數字","example_en":"Ninety comes before one hundred.","example_zh":"九十在一百之前。","phonics":"i_e 發「ㄞ」","fake_pron":"ㄋ-ㄞ-n-ㄉ-ㄧ","mnemonic":"nine + ty = ninety (保留字尾 e)。"},{"word":"go back home","audio_url":"","image_url":"","pos":"phrase","zh":"回家","forms":"go home|回家(簡稱)","example_en":"We must go back home.","example_zh":"我們必須回家了。","phonics":"a_e 發「ㄟ」, o_e 發「ㄡ」","fake_pron":"ㄍ-ㄡ ㄅ-ㄞ-ㄎ ㄏ-ㄡ-ㄇ","mnemonic":"放學或時間到了要 go back home。"},{"word":"must","audio_url":"","image_url":"","pos":"v. aux.","zh":"必須","forms":"無","example_en":"We must go home.","example_zh":"我們必須回家。","phonics":"u 發「ㄚ」","fake_pron":"ㄇ-ㄚ-ㄙ-ㄊ","mnemonic":"must 是助動詞，表示一定要做的事情。"},{"word":"back","audio_url":"","image_url":"","pos":"adv./adj.","zh":"回到原處/後面的","forms":"We're back.|我們回來了","example_en":"We're back.","example_zh":"我們回來了。","phonics":"a 發「ㄞ」, ck 發「ㄎ」","fake_pron":"ㄅ-ㄞ-ㄎ","mnemonic":"back 有回到原地或背部的意思。"},{"word":"bell","audio_url":"","image_url":"","pos":"n.","zh":"鐘聲/鈴聲","forms":"school bell|校鐘/下課鐘","example_en":"It's the school bell.","example_zh":"那是下課/放學鐘聲。","phonics":"e 發「ㄝ」","fake_pron":"ㄅ-ㄝ-ㄌ","mnemonic":"鐘聲叮叮噹 (bell)。"},{"word":"late","audio_url":"","image_url":"","pos":"adj.","zh":"遲到的/晚的","forms":"無","example_en":"Sorry, I'm late, Mom.","example_zh":"媽媽，對不起，我遲到了。","phonics":"a_e 發「ㄟ」","fake_pron":"ㄌ-ㄟ-t","mnemonic":"遲到 (late) 記得要開口說 sorry。"},{"word":"routine","audio_url":"","image_url":"","pos":"n.","zh":"日常作息/常規","forms":"routines|作息(複數)","example_en":"Which routine is better?","example_zh":"哪一種作息比較好？","phonics":"ou 發「u」, i_e 發「ㄧ」","fake_pron":"ㄖ-u-ㄊ-ㄧ-n","mnemonic":"良好的日常作息 (routine) 讓你學習更專注。"},{"word":"AM","audio_url":"","image_url":"","pos":"n./abbr.","zh":"上午","forms":"a.m.|縮寫寫法","example_en":"It's 10:25 AM.","example_zh":"現在是上午 10:25。","phonics":"字母唸 A-M","fake_pron":"ㄟ-ㄝ-ㄇ","mnemonic":"AM 代表從半夜 12:00 到中午 11:59。"},{"word":"PM","audio_url":"","image_url":"","pos":"n./abbr.","zh":"下午/晚上","forms":"p.m.|縮寫寫法","example_en":"It's 3:50 PM.","example_zh":"現在是下午 3:50。","phonics":"字母唸 P-M","fake_pron":"ㄆ-ㄧ-ㄝ-ㄇ","mnemonic":"PM 代表從中午 12:00 到半夜 11:59。"},{"word":"cuckoo","audio_url":"","image_url":"","pos":"n.","zh":"布穀鳥/咕咕鐘","forms":"cuckoos|布穀鳥(複數)","example_en":"The cuckoo in the clock.","example_zh":"時鐘裡的布穀鳥。","phonics":"oo 發「u」","fake_pron":"ㄎ-u-ㄎ-u","mnemonic":"布穀鳥 (cuckoo) 叫聲咕咕咕。"},{"word":"London","audio_url":"","image_url":"","pos":"n./city","zh":"倫敦","forms":"London|倫敦","example_en":"It's 12:00 PM in London.","example_zh":"倫敦現在是中午 12 點。","phonics":"o 發「ㄚ」, o 發「ㄣ」","fake_pron":"ㄌ-ㄚ-n-ㄉ-ㄣ","mnemonic":"英國首都倫敦 (London)。"},{"word":"Tokyo","audio_url":"","image_url":"","pos":"n./city","zh":"東京","forms":"Tokyo|東京","example_en":"What time is it in Tokyo?","example_zh":"東京現在幾點？","phonics":"o 發「ㄡ」","fake_pron":"ㄊ-ㄡ-ㄎ-ㄧ-ㄡ","mnemonic":"日本首都東京 (Tokyo)。"},{"word":"Taipei","audio_url":"","image_url":"","pos":"n./city","zh":"臺北","forms":"Taipei|臺北","example_en":"It's 4:00 PM in Taipei.","example_zh":"台北現在是下午 4 點。","phonics":"ai 發「ㄞ」, ei 發「ㄟ」","fake_pron":"ㄊ-ㄞ-ㄅ-ㄟ","mnemonic":"台灣北部大都市臺北 (Taipei)。"},{"word":"kit","audio_url":"","image_url":"","pos":"n.","zh":"工具包/急救箱","forms":"kits|工具包(複數)","example_en":"Where is the first aid kit?","example_zh":"急救箱在哪裡？","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄎ-ㄧ-ㄊ","mnemonic":"短母音 i 發 ㄧ，kit 是工具包。"},{"word":"kite","audio_url":"","image_url":"","pos":"n.","zh":"風箏","forms":"kites|風箏(複數)","example_en":"Tim can fly a kite.","example_zh":"Tim 會放風箏。","phonics":"長母音 i_e 發「ㄞ」","fake_pron":"ㄎ-ㄞ-ㄊ","mnemonic":"字尾加上魔法 e，i 發本音「ㄞ」，kite 是風箏。"},{"word":"pin","audio_url":"","image_url":"","pos":"n.","zh":"大頭針/大頭釘","forms":"pins|大頭針(複數)","example_en":"I need a pin.","example_zh":"我需要一支大頭針。","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄆ-ㄧ-n","mnemonic":"短母音 i 發 ㄧ，pin 是大頭針。"},{"word":"pine","audio_url":"","image_url":"","pos":"n.","zh":"松樹","forms":"pines|松樹(複數)","example_en":"Ride a bike to the pine.","example_zh":"騎腳踏車到松樹那裡。","phonics":"長母音 i_e 發「ㄞ」","fake_pron":"ㄆ-ㄞ-n","mnemonic":"字尾加上魔法 e，i 發本音「ㄞ」，pine 是松樹。"},{"word":"win","audio_url":"","image_url":"","pos":"v.","zh":"獲勝/贏","forms":"wins|獲勝(單三)","example_en":"We win the game!","example_zh":"我們贏了比賽！","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄨ-ㄧ-n","mnemonic":"短母音 i 發 ㄧ，win 是獲勝。"},{"word":"wine","audio_url":"","image_url":"","pos":"n.","zh":"葡萄酒/紅酒","forms":"wines|葡萄酒(複數)","example_en":"Red wine is made from grapes.","example_zh":"紅酒是由葡萄製成的。","phonics":"長母音 i_e 發「ㄞ」","fake_pron":"ㄨ-ㄞ-n","mnemonic":"字尾加上魔法 e，i 發本音「ㄞ」，wine 是葡萄酒。"},{"word":"Tim","audio_url":"","image_url":"","pos":"n.","zh":"人名 Tim","forms":"無","example_en":"Tim is my classmate.","example_zh":"Tim 是我的同班同學。","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄊ-ㄧ-ㄇ","mnemonic":"短母音 i 發 ㄧ，人名 Tim。"},{"word":"time","audio_url":"","image_url":"","pos":"n.","zh":"時間/幾點","forms":"times|次數","example_en":"What time is it?","example_zh":"幾點了？","phonics":"長母音 i_e 發「ㄞ」","fake_pron":"ㄊ-ㄞ-ㄇ","mnemonic":"字尾加上魔法 e，i 發本音「ㄞ」，time 是時間。"},{"word":"bit","audio_url":"","image_url":"","pos":"n./v.","zh":"一點點/咬(過去式)","forms":"bits|小碎片","example_en":"Just a little bit.","example_zh":"只要一點點。","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄅ-ㄧ-ㄊ","mnemonic":"短母音 i 發 ㄧ，bit 是一點點。"},{"word":"bite","audio_url":"","image_url":"","pos":"v.","zh":"咬","forms":"bites|咬(單三)","example_en":"Don't bite your nails.","example_zh":"不要咬指甲。","phonics":"長母音 i_e 發「ㄞ」","fake_pron":"ㄅ-ㄞ-ㄊ","mnemonic":"字尾加上魔法 e，i 發本音「ㄞ」，bite 是咬。"},{"word":"fin","audio_url":"","image_url":"","pos":"n.","zh":"魚鰭","forms":"fins|魚鰭(複數)","example_en":"The shark has a big fin.","example_zh":"這隻鯊魚有很大的魚鰭。","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄈ-ㄧ-n","mnemonic":"短母音 i 發 ㄧ，fin 是魚鰭。"},{"word":"fine","audio_url":"","image_url":"","pos":"adj.","zh":"很好的/晴朗的","forms":"無","example_en":"I'm fine, thank you.","example_zh":"我很好，謝謝你。","phonics":"長母音 i_e 發「ㄞ」","fake_pron":"ㄈ-ㄞ-n","mnemonic":"字尾加上魔法 e，i 發本音「ㄞ」，fine 是很好的。"},{"word":"rid","audio_url":"","image_url":"","pos":"v.","zh":"擺脫","forms":"rids|擺脫(單三)","example_en":"Get rid of the trash.","example_zh":"把垃圾扔掉/擺脫。","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄖ-ㄧ-ㄉ","mnemonic":"短母音 i 發 ㄧ，rid 是擺脫。"},{"word":"ride","audio_url":"","image_url":"","pos":"v.","zh":"騎(車/馬)","forms":"rides|騎(單三)","example_en":"I can ride a bike.","example_zh":"我會騎腳踏車。","phonics":"長母音 i_e 發「ㄞ」","fake_pron":"ㄖ-ㄞ-ㄉ","mnemonic":"字尾加上魔法 e，i 發本音「ㄞ」，ride 是騎車。"},{"word":"What time is it?","audio_url":"","image_url":"","pos":"sentence","zh":"現在幾點了？","forms":"What time|問時間","example_en":"What time is it? It's four o'clock.","example_zh":"幾點了？四點了。","phonics":"無","fake_pron":"ㄨ-ㄚ-ㄊ ㄊ-ㄞ-ㄇ ㄧ-ㄗ ㄧ-ㄊ","mnemonic":"詢問時間的最核心句型，字尾發音簡化連讀。"},{"word":"It's four o'clock.","audio_url":"","image_url":"","pos":"sentence","zh":"現在是四點鐘。","forms":"o'clock|整點","example_en":"Oh, it's four o'clock. Time to go home.","example_zh":"噢，四點了。該回家了。","phonics":"o'clock 發「ㄜ-ㄎ-ㄌ-ㄚ-ㄎ」","fake_pron":"ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄜ-ㄎ-ㄌ-ㄚ-ㄎ","mnemonic":"整點時間後面加 o'clock。"},{"word":"It's four fifteen.","audio_url":"","image_url":"","pos":"sentence","zh":"現在是四點十五分。","forms":"fifteen|15","example_en":"It's four fifteen. We must go home.","example_zh":"四點十五分了。我們必須回家。","phonics":"無","fake_pron":"ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n","mnemonic":"表達非整點：直接說「小時 + 分鐘」。"},{"word":"It's four fifty.","audio_url":"","image_url":"","pos":"sentence","zh":"現在是四點五十分。","forms":"fifty|50","example_en":"It's four fifty! We are late!","example_zh":"四點五十分了！我們遲到了！","phonics":"無","fake_pron":"ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄈ-ㄧ-ㄈ-ㄉ-ㄧ","mnemonic":"注意：fifty (50) 重音在前，fifteen (15) 重音在後。"},{"word":"Time to go home.","audio_url":"","image_url":"","pos":"sentence","zh":"該回家了。","forms":"Time to|該做...的時間到了","example_en":"It's four o'clock. Time to go home.","example_zh":"四點了。該回家了。","phonics":"無","fake_pron":"ㄊ-ㄞ-ㄇ ㄊ-u ㄍ-ㄡ ㄏ-ㄡ-ㄇ","mnemonic":"Time to + 原形動詞 表示「該做某事的時間到了」。"},{"word":"We must go home.","audio_url":"","image_url":"","pos":"sentence","zh":"我們必須回家。","forms":"must|必須","example_en":"It's four fifteen. We must go home.","example_zh":"四點十五分了。我們必須回家。","phonics":"無","fake_pron":"ㄨ-ㄧ ㄇ-ㄚ-ㄙ-ㄊ ㄍ-ㄡ ㄏ-ㄡ-ㄇ","mnemonic":"時間太晚了，我們必須回家。"},{"word":"Sorry, I'm late.","audio_url":"","image_url":"","pos":"sentence","zh":"抱歉，我遲到了。","forms":"late|遲到的","example_en":"Sorry, I'm late, Mom.","example_zh":"媽媽，抱歉我遲到了。","phonics":"無","fake_pron":"ㄙ-ㄚ-ㄖ-ㄧ ㄞ-ㄇ ㄌ-ㄟ-ㄊ","mnemonic":"遲到時有禮貌的致歉句型。"},{"word":"What time is it in Tokyo?","audio_url":"","image_url":"","pos":"sentence","zh":"東京現在幾點？","forms":"in [City]|在某城市","example_en":"What time is it in Tokyo? It's nine o'clock.","example_zh":"東京現在幾點？九點了。","phonics":"無","fake_pron":"ㄨ-ㄚ-ㄊ ㄊ-ㄞ-ㄇ ㄧ-ㄗ ㄧ-ㄊ ㄧ-ㄣ ㄊ-ㄡ-ㄎ-ㄧ-ㄡ","mnemonic":"詢問不同城市/時區時間的句型：in + 城市名稱。"},{"word":"What time is it in London?","audio_url":"","image_url":"","pos":"sentence","zh":"倫敦現在幾點？","forms":"London|倫敦","example_en":"What time is it in London? It's twelve o'clock.","example_zh":"倫敦現在幾點？十二點了。","phonics":"無","fake_pron":"ㄨ-ㄚ-ㄊ ㄊ-ㄞ-ㄇ ㄧ-ㄗ ㄧ-ㄊ ㄧ-ㄣ ㄌ-ㄚ-n-ㄉ-ㄣ","mnemonic":"詢問倫敦時區時間。"},{"word":"It's 10:25 AM.","audio_url":"","image_url":"","pos":"sentence","zh":"現在是上午 10 點 25 分。","forms":"AM|上午","example_en":"It's 10:25 AM. Time for class.","example_zh":"現在是上午 10:25。該上課了。","phonics":"無","fake_pron":"ㄧ-ㄊ-ㄙ ㄊ-ㄝ-n ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ ㄈ-ㄞ-v ㄟ-ㄝ-ㄇ","mnemonic":"結合 AM 表達上午時間。"},{"word":"It's 3:50 PM.","audio_url":"","image_url":"","pos":"sentence","zh":"現在是下午 3 點 50 分。","forms":"PM|下午","example_en":"It's 3:50 PM. Almost time to go home.","example_zh":"現在是下午 3:50。快要放學回家了。","phonics":"無","fake_pron":"ㄧ-ㄊ-ㄙ ㄙ-ㄖ-ㄧ ㄈ-ㄧ-ㄈ-ㄉ-ㄧ ㄆ-ㄧ-ㄝ-ㄇ","mnemonic":"結合 PM 表達下午時間。"},{"word":"Watch Your Time!","audio_url":"","image_url":"","pos":"sentence","zh":"注意你的時間！","forms":"Watch|注意/觀看","example_en":"Watch Your Time! Don't be late.","example_zh":"注意你的時間！不要遲到了。","phonics":"無","fake_pron":"ㄨ-ㄚ-ㄑ ㄧ-ㄨ-ㄦ ㄊ-ㄞ-ㄇ","mnemonic":"第二課單元標題：叮嚀要好好的管理時間。"},{"word":"Listen!","audio_url":"","image_url":"","pos":"Daily English","zh":"聽！/注意聽！","forms":"Listen|聽","example_en":"Listen! It's the school bell.","example_zh":"聽！那是下課鐘聲。","phonics":"t 不發音","fake_pron":"ㄌ-ㄧ-ㄙ-ㄣ","mnemonic":"提醒大家專心聽聲音（Listen 中的 t 不發音）。"},{"word":"Great!","audio_url":"","image_url":"","pos":"Daily English","zh":"太棒了！/很好！","forms":"Great|棒極了","example_en":"Great! Time to go home.","example_zh":"太棒了！該回家了。","phonics":"ea 發「ㄟ」","fake_pron":"ㄍ-ㄖ-ㄟ-ㄊ","mnemonic":"讚美與高興時的常用感嘆詞。"},{"word":"【觀念分析】13~19 (-teen) vs 20~90 (-ty) 差別","audio_url":"","image_url":"","pos":"Rule Analysis","zh":"數字後綴與重音分析","forms":"-teen vs -ty|數字後綴","example_en":"fifteen (15) vs fifty (50)","example_zh":"15 (重音在後) vs 50 (重音在前)","phonics":"分析解說","fake_pron":"ㄊ-ㄧ-n vs ㄉ-ㄧ","mnemonic":"1. 13-19 字尾是 -teen，音拉長且重音在【後面】；2. 20, 30..90 字尾是 -ty，音較短且重音在【前面】。"},{"word":"【拼寫防錯】forty (40) vs fourteen (14)","audio_url":"","image_url":"","pos":"Rule Analysis","zh":"40 與 14 拼寫陷阱分析","forms":"forty/fourteen|防錯","example_en":"14 is fourteen; 40 is forty.","example_zh":"14 有 u，40 沒有 u！","phonics":"分析解說","fake_pron":"ㄈ-ㄛ-ㄉ-ㄧ","mnemonic":"🔥考試最常考：four (4) 與 fourteen (14) 都有 u，但 forty (40) 必須【去掉 u】！"},{"word":"【字根分析】fifteen (15) 與 fifty (50)","audio_url":"","image_url":"","pos":"Rule Analysis","zh":"15 與 50 的 fif- 變音字根","forms":"fif- 字根|變化","example_en":"5 is five, but 15 is fifteen and 50 is fifty.","example_zh":"5 是 five，但 15 與 50 字根都變成 fif-！","phonics":"分析解說","fake_pron":"ㄈ-ㄧ-ㄈ","mnemonic":"數字 5 是 five (長母音)，但變成 15 (fifteen) 和 50 (fifty) 時，字根都要改寫為【fif-】(短母音)。"},{"word":"【發音規則】魔法 e (Magic e / Silent e)","audio_url":"","image_url":"","pos":"Phonics Analysis","zh":"短母音 i 變長母音 i_e 規則","forms":"i vs i_e|發音魔術","example_en":"kit (短音) + e -> kite (長音)","example_zh":"kit (工具包) 加上 e 變成 kite (風箏)。","phonics":"分析解說","fake_pron":"i 發「ㄧ」 -> i_e 發「ㄞ」","mnemonic":"當單字字尾出現不發音的魔法 e (Magic e) 時，前面的母音 i 會被『魔術施法』發出字母本音「ㄞ」/aɪ/。"},{"word":"【句型分析】What time is it? 的結構","audio_url":"","image_url":"","pos":"Sentence Analysis","zh":"問時間與答時間句型解析","forms":"What time + is it?|句型","example_en":"Q: What time is it? A: It's [時間].","example_zh":"問：現在幾點了？ 答：現在是 [時間]。","phonics":"分析解說","fake_pron":"What time (幾點) + is it (倒裝)","mnemonic":"1. 問時間用 What time 起頭；2. 回答一律用代名詞 It's (It is) 開頭，後面直接放「小時 + 分鐘」。"},{"word":"【時間常識】AM 與 PM 的區分","audio_url":"","image_url":"","pos":"Concept Analysis","zh":"十二小時制 AM 與 PM 觀念","forms":"AM / PM|時區常識","example_en":"AM = Morning/Before noon; PM = Afternoon/Evening.","example_zh":"AM 是半夜到中午；PM 是中午到半夜。","phonics":"分析解說","fake_pron":"AM (上午) / PM (下午)","mnemonic":"AM 來自拉丁文 Ante Meridiem (中午之前)；PM 來自 Post Meridiem (中午之後)。中午 12:00 是 12:00 PM。"},{"word":"【數字聽力辨析】15 (fifteen) vs 50 (fifty)","audio_url":"","image_url":"","pos":"Drill","zh":"聽音分辨 15 或 50","forms":"15 or 50|測驗","example_en":"Is it fifteen or fifty?","example_zh":"是 15 還是 50？","phonics":"聽力技巧","fake_pron":"重音在後=15; 重音在前=50","mnemonic":"【練習】聽到重音拉長在後面 (fif-TEEN) -> 選 15；聽到重音在前面快速收尾 (FIF-ty) -> 選 50。"},{"word":"【數字拼寫填空】f _ f t _ e n (15)","audio_url":"","image_url":"","pos":"Drill","zh":"填空練習：15 的英文拼寫","forms":"fifteen|填空","example_en":"f _ f t _ e n -> fifteen","example_zh":"補全字母：i 與 e (fifteen)。","phonics":"拼寫提示","fake_pron":"fif + teen","mnemonic":"【練習】15 的字根是 fif，字尾是 -teen，合起來是 fifteen。"},{"word":"【數字拼寫填空】f _ r t y (40)","audio_url":"","image_url":"","pos":"Drill","zh":"填空練習：40 的英文拼寫","forms":"forty|填空","example_en":"f _ r t y -> forty","example_zh":"補全字母：o (forty 沒有 u！)","phonics":"拼寫提示","fake_pron":"f-o-r-t-y","mnemonic":"【練習】注意！40 沒有 u，寫作 f-o-r-t-y！"},{"word":"【看圖問答練習】時間點 4:00","audio_url":"","image_url":"","pos":"Drill","zh":"時間問答：4點整","forms":"4:00|問答","example_en":"Q: What time is it? A: It's four o'clock.","example_zh":"問：現在幾點？ 答：現在是四點鐘。","phonics":"句型練習","fake_pron":"It's + 四 + o'clock","mnemonic":"【練習】整點回答要記得在數字後面加上 o'clock！"},{"word":"【看圖問答練習】時間點 4:15","audio_url":"","image_url":"","pos":"Drill","zh":"時間問答：4點15分","forms":"4:15|問答","example_en":"Q: What time is it? A: It's four fifteen.","example_zh":"問：現在幾點？ 答：現在是四點十五分。","phonics":"句型練習","fake_pron":"It's + four + fifteen","mnemonic":"【練習】非整點回答直接講小時 (four) 再講分鐘 (fifteen)！"},{"word":"【看圖問答練習】時間點 4:50","audio_url":"","image_url":"","pos":"Drill","zh":"時間問答：4點50分","forms":"4:50|問答","example_en":"Q: What time is it? A: It's four fifty.","example_zh":"問：現在幾點？ 答：現在是四點五十分。","phonics":"句型練習","fake_pron":"It's + four + fifty","mnemonic":"【練習】50 是 fifty，所以 4:50 說 It's four fifty."},{"word":"【時區問答練習】Tokyo (9:00)","audio_url":"","image_url":"","pos":"Drill","zh":"城市時區問答：東京 9點","forms":"Tokyo 9:00|問答","example_en":"Q: What time is it in Tokyo? A: It's nine o'clock.","example_zh":"問：東京現在幾點？ 答：九點了。","phonics":"句型練習","fake_pron":"What time is it in [城市]?","mnemonic":"【練習】詢問特定城市時間要用 in + 城市名稱！"},{"word":"【句子填空練習】_ _ _ t time is it?","audio_url":"","image_url":"","pos":"Drill","zh":"句型填空：疑問詞 What","forms":"What|填空","example_en":"What time is it?","example_zh":"現在幾點了？","phonics":"句型提示","fake_pron":"W-h-a-t","mnemonic":"【練習】詢問「幾點」要用疑問詞 What time 起頭！"},{"word":"【句子填空練習】Time _ _ go home.","audio_url":"","image_url":"","pos":"Drill","zh":"句型填空：片語 Time to","forms":"to|填空","example_en":"Time to go home.","example_zh":"該回家了。","phonics":"片語提示","fake_pron":"t-o","mnemonic":"【練習】「該做某事的時間到了」用 Time to + 動詞！"},{"word":"【句子填空練習】We _ _ _ t go home.","audio_url":"","image_url":"","pos":"Drill","zh":"句型填空：助動詞 must","forms":"must|填空","example_en":"We must go home.","example_zh":"我們必須回家。","phonics":"單字提示","fake_pron":"m-u-s-t","mnemonic":"【練習】「必須」的英文助動詞是 must！"},{"word":"【發音魔術轉換】pin (大頭針) -> ?","audio_url":"","image_url":"","pos":"Drill","zh":"發音轉換：pin 加上魔法 e","forms":"pin -> pine|發音","example_en":"pin (大頭針) + e = pine (松樹)","example_zh":"pin 變成了 pine！","phonics":"發音提示","fake_pron":"i 發「ㄧ」 -> i_e 發「ㄞ」","mnemonic":"【練習】pin (ㄆ-ㄧ-n) 加上魔法 e 之後，發音變成 pine (ㄆ-ㄞ-n)！"},{"word":"【發音魔術轉換】kit (工具包) -> ?","audio_url":"","image_url":"","pos":"Drill","zh":"發音轉換：kit 加上魔法 e","forms":"kit -> kite|發音","example_en":"kit (工具包) + e = kite (風箏)","example_zh":"kit 變成了 kite！","phonics":"發音提示","fake_pron":"i 發「ㄧ」 -> i_e 發「ㄞ」","mnemonic":"【練習】kit (ㄎ-ㄧ-ㄊ) 加上魔法 e 之後，發音變成 kite (ㄎ-ㄞ-ㄊ)！"},{"word":"【發音魔術轉換】win (獲勝) -> ?","audio_url":"","image_url":"","pos":"Drill","zh":"發音轉換：win 加上魔法 e","forms":"win -> wine|發音","example_en":"win (獲勝) + e = wine (葡萄酒)","example_zh":"win 變成了 wine！","phonics":"發音提示","fake_pron":"i 發「ㄧ」 -> i_e 發「ㄞ」","mnemonic":"【練習】win (ㄨ-ㄧ-n) 加上魔法 e 之後，發音變成 wine (ㄨ-ㄞ-n)！"}]},"lesson3":{"title":"四上 第三課","subtitle":"文具與失物招領","cards":[{"word":"pencil","audio_url":"","image_url":"","pos":"n.","zh":"鉛筆","forms":"pencils|鉛筆(複數)","example_en":"Is this your pencil?","example_zh":"這是你的鉛筆嗎？","phonics":"c 發「ㄙ」, il 發「ㄜ-ㄌ」","fake_pron":"ㄆ-ㄝ-ㄣ-ㄙ-ㄡ","mnemonic":"鉛筆 (pencil) 寫字尖尖的，筆芯斷了要削削看。"},{"word":"eraser","audio_url":"","image_url":"","pos":"n.","zh":"橡皮擦","forms":"erasers|橡皮擦(複數)","example_en":"Is this your eraser?","example_zh":"這是你的橡皮擦嗎？","phonics":"s 發「ㄗ」, er 發「ㄦ」","fake_pron":"ㄧ-ㄖ-ㄟ-ㄙ-ㄦ","mnemonic":"橡皮擦 (eraser) 字首 e 發長音「ㄧ」，能把鉛筆字擦得乾乾淨淨。"},{"word":"ruler","audio_url":"","image_url":"","pos":"n.","zh":"尺","forms":"rulers|尺(複數)","example_en":"It's my ruler.","example_zh":"它是我的尺。","phonics":"u 發「u」, er 發「ㄦ」","fake_pron":"ㄖ-u-ㄌ-ㄦ","mnemonic":"拿尺 (ruler) 畫直線，量長度好方便。"},{"word":"marker","audio_url":"","image_url":"","pos":"n.","zh":"彩色筆/白板筆/馬克筆","forms":"markers|彩色筆(複數)","example_en":"Is this your marker?","example_zh":"這是你的彩色筆嗎？","phonics":"ar 發「ㄚ」, er 發「ㄦ」","fake_pron":"ㄇ-ㄚ-ㄎ-ㄦ","mnemonic":"彩色筆 (marker) 畫出鮮豔色彩，馬克筆寫白板超清楚。"},{"word":"pen","audio_url":"","image_url":"","pos":"n.","zh":"原子筆/鋼筆","forms":"pens|原子筆(複數)","example_en":"Yes, it's my pen.","example_zh":"是的，它是我的原子筆。","phonics":"e 發「ㄝ」","fake_pron":"ㄆ-ㄝ-ㄣ","mnemonic":"原子筆 (pen) 的 e 發 ㄝ，拿筆寫作業好認真。"},{"word":"book","audio_url":"","image_url":"","pos":"n.","zh":"書/書本","forms":"books|書本(複數)","example_en":"Is this your book?","example_zh":"這是你的書嗎？","phonics":"oo 發短母音「u」","fake_pron":"ㄅ-u-ㄎ","mnemonic":"書本 (book) 的 oo 發短音 u，打開故事書看圖畫。"},{"word":"storybook","audio_url":"","image_url":"","pos":"n.","zh":"故事書","forms":"storybooks|故事書(複數)","example_en":"Wow! A storybook.","example_zh":"哇！一本故事書。","phonics":"story + book 複合字","fake_pron":"ㄙ-ㄊ-ㄛ-ㄖ-ㄧ ㄅ-u-ㄎ","mnemonic":"story (故事) 加 book (書) 就是深受小朋友喜愛的故事書 (storybook)。"},{"word":"honest","audio_url":"","image_url":"","pos":"adj.","zh":"誠實的","forms":"honesty|誠實(名詞)","example_en":"Be honest, please.","example_zh":"請保持誠實。","phonics":"h 不發音！o 發「ㄚ」","fake_pron":"ㄚ-ㄋ-ㄧ-ㄙ-ㄊ","mnemonic":"⚠️ 重要考點：honest 字首的 h 是啞巴字母不發音，誠實是美德！"},{"word":"dream","audio_url":"","image_url":"","pos":"n./v.","zh":"夢境/做夢","forms":"dreams|夢境(複數)","example_en":"Phew! It's just a dream.","example_zh":"呼！只是一場夢啊。","phonics":"ea 發長母音「ㄧ」","fake_pron":"ㄉ-ㄖ-ㄧ-ㄇ","mnemonic":"做了一個奇妙的夢 (dream)，醒來摸摸胸口鬆了一口氣。"},{"word":"Lost and Found","audio_url":"","image_url":"","pos":"n. phr.","zh":"失物招領處","forms":"lost|遺失的;found|找到的","example_en":"Take it to the Lost and Found.","example_zh":"把它送到失物招領處吧。","phonics":"lost + and + found","fake_pron":"ㄌ-ㄛ-ㄙ-ㄊ ㄢ-ㄉ ㄈ-ㄠ-ㄣ-ㄉ","mnemonic":"東西掉了 (lost) 在這裡被找到 (found)，就是學校的失物招領處！"},{"word":"just","audio_url":"","image_url":"","pos":"adv.","zh":"只是/剛好","forms":"無","example_en":"It's just a dream.","example_zh":"這只是一場夢。","phonics":"u 發「ㄚ」","fake_pron":"ㄐ-ㄚ-ㄙ-ㄊ","mnemonic":"just 表示「只是、僅僅」，不用害怕，這只是一場夢！"},{"word":"cool","audio_url":"","image_url":"","pos":"adj.","zh":"酷的/涼爽的","forms":"cooler|更酷/更涼爽","example_en":"They're so cool.","example_zh":"它們好酷喔。","phonics":"oo 發長母音「u」","fake_pron":"ㄎ-u-ㄌ","mnemonic":"鉛筆和橡皮擦造型好帥、好酷 (cool)！"},{"word":"happen","audio_url":"","image_url":"","pos":"v.","zh":"發生","forms":"happened|發生(過去式)","example_en":"What happened?","example_zh":"發生什麼事了？","phonics":"a 發「ㄞ」, en 發「ㄣ」","fake_pron":"ㄏ-ㄞ-ㄆ-ㄣ","mnemonic":"看到朋友臉色慌張，趕快上前關心：What happened? (發生什麼事了？)"},{"word":"ax","audio_url":"","image_url":"","pos":"n.","zh":"斧頭","forms":"axes|斧頭(複數)","example_en":"Is this your ax?","example_zh":"這是你的斧頭嗎？","phonics":"a 發短母音「ㄞ」","fake_pron":"ㄞ-ㄎ-ㄙ","mnemonic":"童話故事裡樵夫掉進水裡的斧頭 (ax)，有金斧頭和銀斧頭！"},{"word":"earthquake drill","audio_url":"","image_url":"","pos":"n. phr.","zh":"地震演習","forms":"drill|演練","example_en":"We have an earthquake drill today.","example_zh":"我們今天有地震演習。","phonics":"ea 發「ㄦ」, ill 發「ㄧ-ㄌ」","fake_pron":"ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ ㄉ-ㄖ-ㄧ-ㄌ","mnemonic":"學校舉辦的地震演習 (earthquake drill)，記得趴下、掩護、穩住！"},{"word":"true","audio_url":"","image_url":"","pos":"adj.","zh":"正確的/真實的","forms":"truly|真正地","example_en":"Is it true or false?","example_zh":"這是正確的還是錯誤的？","phonics":"ue 發長母音「u」","fake_pron":"ㄊ-ㄖ-u","mnemonic":"考試畫圈代表正確的 (true)，說實話就是做 true 的事情。"},{"word":"false","audio_url":"","image_url":"","pos":"adj.","zh":"錯誤的/虛假的","forms":"falsely|錯誤地","example_en":"The sentence is false.","example_zh":"這個句子是錯誤的。","phonics":"al 發「ㄛ」, se 發「ㄙ」","fake_pron":"ㄈ-ㄛ-ㄌ-ㄙ","mnemonic":"考試打叉代表錯誤的 (false)，誠實的孩子不說謊、不做 false 的事。"},{"word":"cod","audio_url":"","image_url":"","pos":"n.","zh":"鱈魚","forms":"cods|鱈魚(複數)","example_en":"A cod is in the sea.","example_zh":"一隻鱈魚在大海裡游。","phonics":"短母音 o 發「ㄚ」(/ɑ/)","fake_pron":"ㄎ-ㄚ-ㄉ","mnemonic":"短母音 o 發 ㄚ，cod 是深海好吃的鱈魚。"},{"word":"code","audio_url":"","image_url":"","pos":"n.","zh":"密碼/代碼","forms":"codes|密碼(複數)","example_en":"What is the secret code?","example_zh":"秘密密碼是什麼？","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄎ-ㄡ-ㄉ","mnemonic":"字尾有魔法 e，o 發本音 ㄡ，code 就是通關密碼！"},{"word":"hop","audio_url":"","image_url":"","pos":"v.","zh":"單腳跳/蹦跳","forms":"hops|跳躍(單三)","example_en":"Hop over the cone.","example_zh":"跳過那個圓錐體。","phonics":"短母音 o 發「ㄚ」(/ɑ/)","fake_pron":"ㄏ-ㄚ-ㄆ","mnemonic":"小兔子短母音 ㄚ 往前 hop (單腳蹦蹦跳)。"},{"word":"hope","audio_url":"","image_url":"","pos":"v./n.","zh":"希望/期盼","forms":"hopes|希望(單三)","example_en":"I hope you have a nice dream.","example_zh":"我希望你做個好夢。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄏ-ㄡ-ㄆ","mnemonic":"字尾魔法 e 讓母音變長音 ㄡ，滿懷 hope (希望) 迎向明天。"},{"word":"rob","audio_url":"","image_url":"","pos":"v.","zh":"搶劫/搶奪","forms":"robs|搶奪(單三)","example_en":"Do not rob others.","example_zh":"不要搶奪別人的東西。","phonics":"短母音 o 發「ㄚ」(/ɑ/)","fake_pron":"ㄖ-ㄚ-ㄅ","mnemonic":"短母音 ㄚ，rob 是搶奪，做人一定要誠實不可 rob。"},{"word":"robe","audio_url":"","image_url":"","pos":"n.","zh":"長袍/浴袍","forms":"robes|長袍(複數)","example_en":"He is wearing a blue robe.","example_zh":"他穿著一件藍色長袍。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄖ-ㄡ-ㄅ","mnemonic":"魔法 e 發威，o 唸 ㄡ，洗完澡穿上舒服的浴袍 (robe)。"},{"word":"not","audio_url":"","image_url":"","pos":"adv.","zh":"不/不是","forms":"no|不","example_en":"No, it's not.","example_zh":"不，它不是。","phonics":"短母音 o 發「ㄚ」(/ɑ/)","fake_pron":"ㄋ-ㄚ-ㄊ","mnemonic":"否定句必備單字 not，短母音發「ㄋ-ㄚ-ㄊ」。"},{"word":"note","audio_url":"","image_url":"","pos":"n.","zh":"筆記/便條","forms":"notes|筆記(複數)","example_en":"Write a note in your book.","example_zh":"在你的書上寫下一張便條紙。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄋ-ㄡ-ㄊ","mnemonic":"加上魔法 e 變長音 note，寫下提醒的便利貼或便條。"},{"word":"cone","audio_url":"","image_url":"","pos":"n.","zh":"圓錐體/甜筒/三角錐","forms":"cones|圓錐體(複數)","example_en":"Hop over the cone.","example_zh":"跳過三角錐。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄎ-ㄡ-ㄣ","mnemonic":"路上亮橘色的交通三角錐或冰淇淋甜筒都叫 cone！"},{"word":"hole","audio_url":"","image_url":"","pos":"n.","zh":"洞/洞穴","forms":"holes|洞穴(複數)","example_en":"Hop over the cone and the hole.","example_zh":"跳過三角錐和那個坑洞。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄏ-ㄡ-ㄌ","mnemonic":"地上有一個洞穴 (hole)，走路千萬小心不要掉下去。"},{"word":"bone","audio_url":"","image_url":"","pos":"n.","zh":"骨頭","forms":"bones|骨頭(複數)","example_en":"The dog has a big bone.","example_zh":"小狗咬著一根大骨頭。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄅ-ㄡ-ㄣ","mnemonic":"狗狗最愛啃骨頭 (bone)，字尾魔法 e 讓 o 發長音 ㄡ。"},{"word":"over","audio_url":"","image_url":"","pos":"prep.","zh":"越過/在...上方","forms":"無","example_en":"Hop over the cone.","example_zh":"跳躍跨過那個圓錐體。","phonics":"o 發長音「ㄡ」, er 發「ㄦ」","fake_pron":"ㄡ-v-ㄦ","mnemonic":"over 表示跨過、越過上方，如飛越或跳過障礙物。"},{"word":"with","audio_url":"","image_url":"","pos":"prep.","zh":"帶著/伴隨/用","forms":"without|沒有","example_en":"Hop with a bone.","example_zh":"帶著一根骨頭跳躍。","phonics":"i 發「ㄧ」, th 咬舌音","fake_pron":"ㄨ-ㄧ-ㄙ","mnemonic":"with 表示身上伴隨、攜帶或跟朋友在一起。"},{"word":"Is this your pencil?","audio_url":"","image_url":"","pos":"sentence","zh":"這是你的鉛筆嗎？","forms":"pencil|鉛筆","example_en":"Is this your pencil? No, it's not.","example_zh":"這是你的鉛筆嗎？不，它不是。","phonics":"詢問單數物品歸屬核心句型","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ ㄧ-ㄨ-ㄦ ㄆ-ㄝ-ㄣ-ㄙ-ㄡ","mnemonic":"拿著手邊近處的文具詢問對方是否為失主：Is this your [物品]？"},{"word":"Yes, it is.","audio_url":"","image_url":"","pos":"sentence","zh":"是的，它是。","forms":"it is|它是","example_en":"Is this your ruler? Yes, it is.","example_zh":"這是你的尺嗎？是的，它是我的尺。","phonics":"肯定答覆，it 代替前面詢問的單數物品","fake_pron":"ㄧ-ㄝ-ㄙ ㄧ-ㄊ ㄧ-ㄗ","mnemonic":"回答「Yes, it is.」，東西物歸原主！"},{"word":"No, it's not.","audio_url":"","image_url":"","pos":"sentence","zh":"不，它不是。","forms":"it's not|它不是","example_en":"Is this your eraser? No, it's not.","example_zh":"這是你的橡皮擦嗎？不，它不是。","phonics":"否定答覆，it's not 誠實表明不是自己的東西","fake_pron":"ㄋ-ㄡ ㄧ-ㄊ-ㄙ ㄋ-ㄚ-ㄊ","mnemonic":"誠實回答「No, it's not.」，不是自己的東西不能佔為己有。"},{"word":"Is this your eraser?","audio_url":"","image_url":"","pos":"sentence","zh":"這是你的橡皮擦嗎？","forms":"eraser|橡皮擦","example_en":"Is this your eraser? No, it's not.","example_zh":"這是你的橡皮擦嗎？不，它不是。","phonics":"詢問橡皮擦歸屬","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ ㄧ-ㄨ-ㄦ ㄧ-ㄖ-ㄟ-ㄙ-ㄦ","mnemonic":"撿到橡皮擦時有禮貌地詢問同學：Is this your eraser？"},{"word":"Is this your marker?","audio_url":"","image_url":"","pos":"sentence","zh":"這是你的彩色筆嗎？","forms":"marker|彩色筆","example_en":"Is this your marker? Yes, it is.","example_zh":"這是你的彩色筆嗎？是的，它是。","phonics":"詢問彩色筆歸屬","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ ㄧ-ㄨ-ㄦ ㄇ-ㄚ-ㄎ-ㄦ","mnemonic":"課本歌謠 (Song) 主題曲句型：Is this your marker？"},{"word":"Is this your ruler?","audio_url":"","image_url":"","pos":"sentence","zh":"這是你的尺嗎？","forms":"ruler|尺","example_en":"Is this your ruler? Yes, it is. Thank you.","example_zh":"這是你的尺嗎？是的，它是。謝謝你！","phonics":"詢問尺的歸屬","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ ㄧ-ㄨ-ㄦ ㄖ-u-ㄌ-ㄦ","mnemonic":"歌謠句型練習：Is this your ruler？"},{"word":"Is this your book?","audio_url":"","image_url":"","pos":"sentence","zh":"這是你的書嗎？","forms":"book|書本","example_en":"Is this your book? Yes, it is.","example_zh":"這是你的書嗎？是的，它是。","phonics":"課本猜猜看活動 (Guess, Ask, and Answer)","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ ㄧ-ㄨ-ㄦ ㄅ-u-ㄎ","mnemonic":"指著桌上的書詢問：Is this your book？"},{"word":"Is this your ax?","audio_url":"","image_url":"","pos":"sentence","zh":"這是你的斧頭嗎？","forms":"ax|斧頭","example_en":"Is this your ax? No, it's not.","example_zh":"這是你的斧頭嗎？不，它不是。","phonics":"延伸金斧頭銀斧頭故事","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ ㄧ-ㄨ-ㄦ ㄞ-ㄎ-ㄙ","mnemonic":"水神拿著金斧頭問樵夫：Is this your ax？誠實的樵夫說 No, it's not。"},{"word":"It's my ruler.","audio_url":"","image_url":"","pos":"sentence","zh":"它是我的尺。","forms":"my|我的","example_en":"It's my ruler. Thank you.","example_zh":"它是我的尺。謝謝你。","phonics":"陳述物品所有權歸我","fake_pron":"ㄧ-ㄊ-ㄙ ㄇ-ㄞ ㄖ-u-ㄌ-ㄦ","mnemonic":"my 代表「我的」，說明文具是屬於自己的。"},{"word":"It's not my pencil.","audio_url":"","image_url":"","pos":"sentence","zh":"它不是我的鉛筆。","forms":"not my|不是我的","example_en":"It's not my pencil. It's Kevin's.","example_zh":"它不是我的鉛筆。這是 Kevin 的。","phonics":"否定陳述物品歸屬","fake_pron":"ㄧ-ㄊ-ㄙ ㄋ-ㄚ-ㄊ ㄇ-ㄞ ㄆ-ㄝ-ㄣ-ㄙ-ㄡ","mnemonic":"誠實表明：It's not my pencil (這不是我的鉛筆)。"},{"word":"It's not your eraser.","audio_url":"","image_url":"","pos":"sentence","zh":"它不是你的橡皮擦。","forms":"your|你的","example_en":"It's not your eraser. Do not take it.","example_zh":"它不是你的橡皮擦，不可以拿回家喔。","phonics":"提醒對方注意物品歸屬","fake_pron":"ㄧ-ㄊ-ㄙ ㄋ-ㄚ-ㄊ ㄧ-ㄨ-ㄦ ㄧ-ㄖ-ㄟ-ㄙ-ㄦ","mnemonic":"提醒同學物歸原主：It's not your eraser。"},{"word":"Let's take them to the Lost and Found.","audio_url":"","image_url":"","pos":"sentence","zh":"我們把它們送到失物招領處吧。","forms":"take to|拿到...去","example_en":"They are not ours. Let's take them to the Lost and Found.","example_zh":"這不是我們的，我們拿去失物招領處吧。","phonics":"提議做好事的最佳句型","fake_pron":"ㄌ-ㄝ-ㄊ-ㄙ ㄊ-ㄟ-ㄎ ㄗ-ㄝ-ㄇ ㄊ-u ㄗ ㄌ-ㄛ-ㄙ-ㄊ ㄢ-ㄉ ㄈ-ㄠ-ㄣ-ㄉ","mnemonic":"拾金不昧的最佳示範：送到失物招領處 (Lost and Found)。"},{"word":"But they're so cool. I like them.","audio_url":"","image_url":"","pos":"sentence","zh":"但是它們好酷喔。我喜歡它們。","forms":"they're|they are 縮寫","example_en":"Look at the pens! But they're so cool. I like them.","example_zh":"看看那些筆！但是它們好帥喔，我好喜歡。","phonics":"課文對話中的內心掙扎與喜愛表達","fake_pron":"ㄅ-ㄚ-ㄊ ㄗ-ㄟ-ㄦ ㄙ-ㄡ ㄎ-u-ㄌ ㄞ ㄌ-ㄞ-ㄎ ㄗ-ㄝ-ㄇ","mnemonic":"看到漂亮的東西雖然喜歡，但依然要保持誠實喔！"},{"word":"What happened?","audio_url":"","image_url":"","pos":"sentence/Daily English","zh":"發生什麼事了？","forms":"happened|發生(過去式)","example_en":"You look surprised! What happened?","example_zh":"你你看起來好驚訝！發生什麼事了？","phonics":"關心他人生活用語 (Daily English)","fake_pron":"ㄨ-ㄚ-ㄊ ㄏ-ㄞ-ㄆ-ㄣ-ㄉ","mnemonic":"當看到同學神色慌張、做惡夢驚醒或物品掉落時，第一句關心的話！"},{"word":"Nice!","audio_url":"","image_url":"","pos":"sentence/Daily English","zh":"太棒了！/真不錯！","forms":"nice|美好的","example_en":"Nice! Thank you for your help.","example_zh":"真不錯！謝謝你的幫忙。","phonics":"讚美他人的生活用語","fake_pron":"ㄋ-ㄞ-ㄙ","mnemonic":"看到好的表現或受到幫助時開心地讚美：Nice！"},{"word":"Let me help you.","audio_url":"","image_url":"","pos":"sentence/Daily English","zh":"讓我來幫你。","forms":"help|幫助","example_en":"You dropped your books. Let me help you.","example_zh":"你的書掉了，讓我來幫你撿吧。","phonics":"熱心助人的日常美語","fake_pron":"ㄌ-ㄝ-ㄊ ㄇ-ㄧ ㄏ-ㄝ-ㄌ-ㄆ ㄧ-ㄨ","mnemonic":"展現同學愛、主動協助他人時最暖心的金句：Let me help you。"},{"word":"Thank you very much.","audio_url":"","image_url":"","pos":"sentence","zh":"非常感謝你。","forms":"very much|非常","example_en":"Is this your ruler? Yes! Thank you very much.","example_zh":"這是你的尺嗎？是的！非常感謝你。","phonics":"高規格表達感激的禮貌用語","fake_pron":"ㄙ-ㄞ-ㄣ-ㄎ ㄧ-ㄨ v-ㄝ-ㄖ-ㄧ ㄇ-ㄚ-ㄑ","mnemonic":"比單純的 Thank you 更熱情、更誠懇的感謝方式。"},{"word":"Do the right thing.","audio_url":"","image_url":"","pos":"sentence","zh":"做正確的事。","forms":"right|正確的;thing|事情","example_en":"Always be honest and do the right thing.","example_zh":"永遠保持誠實，做正確的事。","phonics":"第三課品格教育核心名句","fake_pron":"ㄉ-u ㄗ ㄖ-ㄞ-ㄊ ㄙ-ㄧ-ㄥ","mnemonic":"撿到東西不要私自帶回家 (Take it home)，要做正確的事 (Do the right thing)！"},{"word":"【觀念分析】my 與 your 的差別","audio_url":"","image_url":"","pos":"analysis","zh":"所有格：my (我的) vs your (你的)","forms":"my|我的;your|你的","example_en":"This is my pen. That is your pen.","example_zh":"這是我的原子筆。那是你的原子筆。","phonics":"人稱所有格對比","fake_pron":"ㄇ-ㄞ v.s. ㄧ-ㄨ-ㄦ","mnemonic":"my pen 代表「說話者自己的筆」；your pen 代表「對方的筆」。回答問題時要靈活轉換！"},{"word":"【觀念分析】this 與 that 的距離感","audio_url":"","image_url":"","pos":"analysis","zh":"指示代名詞：this (近) vs that (遠)","forms":"this|這個(近);that|那個(遠)","example_en":"This is my dog. Is that your dog?","example_zh":"這是我的小狗(近)。那是你的小狗嗎(遠)？","phonics":"空間距離感掌握","fake_pron":"ㄗ-ㄧ-ㄙ v.s. ㄗ-ㄞ-ㄊ","mnemonic":"this 指拿在手上或離自己很近的人事物；that 則指距離較遠、需要用手指比的事物。"},{"word":"【句型結構】Is this your...? 的疑問與答句","audio_url":"","image_url":"","pos":"analysis","zh":"疑問句倒裝與答句規範","forms":"Yes, it is.;No, it's not.","example_en":"Is this your book? -> Yes, it is. / No, it's not.","example_zh":"這是你的書嗎？-> 是的，它是。/ 不，它不是。","phonics":"be 動詞 Is 放句首形成問句","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ...","mnemonic":"用 Is this... 發問時，答句中的主詞必須用「it」代替該單數物品，不可回答 Yes, this is！"},{"word":"【代名詞受格】them 的用法解析","audio_url":"","image_url":"","pos":"analysis","zh":"受格代名詞：them 代替複數人事物","forms":"they|主格;them|受格","example_en":"Take them to the Lost and Found. I like them.","example_zh":"把它們拿到失物招領處。我很喜歡它們。","phonics":"動詞後方接代名詞受格","fake_pron":"ㄗ-ㄝ-ㄇ","mnemonic":"當鉛筆和橡皮擦有兩個以上時，要用複數代名詞 them 代替，放動詞 take 和 like 後面。"},{"word":"【發音規則】Magic e：o 與 o_e 的音變規律","audio_url":"","image_url":"","pos":"analysis","zh":"短母音 o (/ɑ/) vs 長母音 o_e (/oʊ/)","forms":"o 發「ㄚ」;o_e 發「ㄡ」","example_en":"hop (短音跳躍) + e -> hope (長音希望)","example_zh":"hop 加魔法 e 變成 hope。","phonics":"魔法 e 不發音但賦予前方母音唸本音","fake_pron":"ㄚ 變 ㄡ","mnemonic":"沒有 e 的時候 o 發短母音「ㄚ」(如 cod, hop, rob)；字尾加上 e 後變成字母本音「ㄡ」(如 code, hope, robe)！"},{"word":"【生活品格】Lost and Found 與誠實核心","audio_url":"","image_url":"","pos":"analysis","zh":"品格教育：拾金不昧的道德選擇","forms":"Be honest|保持誠實","example_en":"Do the right thing. Take it to the Lost and Found.","example_zh":"做正確的事，送去失物招領處。","phonics":"品格素養實踐","fake_pron":"ㄌ-ㄛ-ㄙ-ㄊ ㄢ-ㄉ ㄈ-ㄠ-ㄣ-ㄉ","mnemonic":"撿到別人的東西不要「Take it home」，而是送到「Lost and Found」，這就是誠實 (honest)！"},{"word":"【問答練習】Is this your eraser? (肯定)","audio_url":"","image_url":"","pos":"practice","zh":"情境問答：回答「是的，它是。」","forms":"Yes, it is.|肯定回答","example_en":"Q: Is this your eraser? -> A: Yes, it is.","example_zh":"問：這是你的橡皮擦嗎？-> 答：是的，它是。","phonics":"肯定回答訓練","fake_pron":"ㄧ-ㄝ-ㄙ ㄧ-ㄊ ㄧ-ㄗ","mnemonic":"翻面大聲唸出正確肯定回答：Yes, it is. Thank you！"},{"word":"【問答練習】Is this your marker? (否定)","audio_url":"","image_url":"","pos":"practice","zh":"情境問答：回答「不，它不是。」","forms":"No, it's not.|否定回答","example_en":"Q: Is this your marker? -> A: No, it's not.","example_zh":"問：這是你的彩色筆嗎？-> 答：不，它不是。","phonics":"否定回答訓練","fake_pron":"ㄋ-ㄡ ㄧ-ㄊ-ㄙ ㄋ-ㄚ-ㄊ","mnemonic":"誠實說出不是自己的東西：No, it's not. It's not my marker。"},{"word":"【聽力辨析】hop vs hope","audio_url":"","image_url":"","pos":"practice","zh":"母音辨析：短母音 /ɑ/ vs 長母音 /oʊ/","forms":"hop|單腳跳;hope|希望","example_en":"Hop over the cone. I hope so.","example_zh":"跳過三角錐。我希望如此。","phonics":"hop 發「ㄏ-ㄚ-ㄆ」; hope 發「ㄏ-ㄡ-ㄆ」","fake_pron":"ㄏ-ㄚ-ㄆ v.s. ㄏ-ㄡ-ㄆ","mnemonic":"注意嘴型！短音 hop 嘴巴張大發「ㄚ」，長音 hope 嘴唇收圓發「ㄡ」。"},{"word":"【聽力辨析】not vs note","audio_url":"","image_url":"","pos":"practice","zh":"母音辨析：短母音 /ɑ/ vs 長母音 /oʊ/","forms":"not|不是;note|筆記","example_en":"No, it is not. Write a note.","example_zh":"不，它不是。寫一張便條筆記。","phonics":"not 發「ㄋ-ㄚ-ㄊ」; note 發「ㄋ-ㄡ-ㄊ」","fake_pron":"ㄋ-ㄚ-ㄊ v.s. ㄋ-ㄡ-ㄊ","mnemonic":"否定詞 not 是短母音，筆記 note 是帶有魔法 e 的長母音。"},{"word":"【聽力辨析】cod vs code","audio_url":"","image_url":"","pos":"practice","zh":"母音辨析：短母音 /ɑ/ vs 長母音 /oʊ/","forms":"cod|鱈魚;code|代碼密碼","example_en":"The cod eats fish. Enter the secret code.","example_zh":"鱈魚吃小魚。請輸入通關密碼。","phonics":"cod 發「ㄎ-ㄚ-ㄉ」; code 發「ㄎ-ㄡ-ㄉ」","fake_pron":"ㄎ-ㄚ-ㄉ v.s. ㄎ-ㄡ-ㄉ","mnemonic":"海裡的鱈魚是短音 cod，手機解鎖密碼是長音 code！"},{"word":"【發音魔術轉換】rob (搶奪) -> ?","audio_url":"","image_url":"","pos":"practice","zh":"規則應用：加上魔法 e 會變成什麼？","forms":"robe|長袍","example_en":"rob (/rɑb/) + e -> robe (/roʊb/)","example_zh":"搶奪 (rob) 加上魔法 e 會變成浴袍 (robe)。","phonics":"字尾加 e 母音變長音","fake_pron":"ㄖ-ㄚ-ㄅ 變成 ㄖ-ㄡ-ㄅ","mnemonic":"思考題：rob 加上不發音的 e 後，發音會由「ㄖ-ㄚ-ㄅ」變成「ㄖ-ㄡ-ㄅ」(robe)！"},{"word":"【拼寫防錯填空】e _ a s e r","audio_url":"","image_url":"","pos":"practice","zh":"拼寫填空：中間缺少的字母是？","forms":"eraser|橡皮擦","example_en":"I need an eraser.","example_zh":"我需要一個橡皮擦。","phonics":"缺少字母 r","fake_pron":"ㄧ-ㄖ-ㄟ-ㄙ-ㄦ","mnemonic":"答案是 r！eraser 的拼法是 e-r-a-s-e-r，注意前後都有字母 r 喔！"},{"word":"【拼寫防錯填空】h _ n e s t","audio_url":"","image_url":"","pos":"practice","zh":"拼寫填空：誠實 (honest) 缺少的母音是？","forms":"honest|誠實的","example_en":"Be an honest student.","example_zh":"做個誠實的學生。","phonics":"缺少字母 o，字首 h 不發音","fake_pron":"ㄚ-ㄋ-ㄧ-ㄙ-ㄊ","mnemonic":"答案是 o！honest 的 h 是啞巴字母，拼法是 h-o-n-e-s-t。"},{"word":"【情境應用】撿到別人的文具時該怎麼做？","audio_url":"","image_url":"","pos":"practice","zh":"生活應用：拾金不昧的英文表達","forms":"Take it to the Lost and Found.","example_en":"Take it to the Lost and Found.","example_zh":"把它送到失物招領處。","phonics":"行動準則：送到失物招領處","fake_pron":"ㄊ-ㄟ-ㄎ ㄧ-ㄊ ㄊ-u ㄗ ㄌ-ㄛ-ㄙ-ㄊ ㄢ-ㄉ ㄈ-ㄠ-ㄣ-ㄉ","mnemonic":"不能帶回家 (Don't take it home)，正確答案是：Take it to the Lost and Found！"},{"word":"【情境應用】看到同學東西掉了，你想主動幫忙","audio_url":"","image_url":"","pos":"practice","zh":"生活美語應用：主動提供協助","forms":"Let me help you.|讓我來幫你","example_en":"Let me help you.","example_zh":"讓我來幫你吧。","phonics":"熱心金句","fake_pron":"ㄌ-ㄝ-ㄊ ㄇ-ㄧ ㄏ-ㄝ-ㄌ-ㄆ ㄧ-ㄨ","mnemonic":"這時候最有禮貌又貼心的說法就是：Let me help you！"},{"word":"【情境應用】看到朋友神情驚慌、不知所措時","audio_url":"","image_url":"","pos":"practice","zh":"生活美語應用：關心發生了什麼事","forms":"What happened?|發生什麼事了？","example_en":"What happened? Are you okay?","example_zh":"發生什麼事了？你還好嗎？","phonics":"關心慰問金句","fake_pron":"ㄨ-ㄚ-ㄊ ㄏ-ㄞ-ㄆ-ㄣ-ㄉ","mnemonic":"課本主角從惡夢驚醒時，朋友第一時間關心的話：What happened？"}]},"lesson4":{"title":"四上 第四課","subtitle":"位置與防災避難","cards":[{"word":"in","audio_url":"","image_url":"","pos":"prep.","zh":"在...裡面","forms":"inside|在裡面","example_en":"The cat is in the box.","example_zh":"貓咪在盒子裡面。","phonics":"短母音 i 發「ㄧ」","fake_pron":"ㄧ-ㄣ","mnemonic":"in 表示在空間或容器「裡面」，例如在盒子裡 (in the box)。"},{"word":"on","audio_url":"","image_url":"","pos":"prep.","zh":"在...上面","forms":"on the chair|在椅子上","example_en":"The schoolbag is on the chair.","example_zh":"書包在椅子上面。","phonics":"短母音 o 發「ㄚ」","fake_pron":"ㄚ-ㄣ","mnemonic":"on 表示在物體的表面「上面」，例如在書桌上 (on the desk)。"},{"word":"under","audio_url":"","image_url":"","pos":"prep.","zh":"在...下面","forms":"under the desk|在書桌下","example_en":"Jello, get under the desk.","example_zh":"Jello，快躲到書桌底下。","phonics":"u 發「ㄚ」, er 發「ㄦ」","fake_pron":"ㄤ-ㄉ-ㄦ","mnemonic":"under 表示在物體的「正下方/底下」，地震時要躲在桌子下 (under the desk)。"},{"word":"box","audio_url":"","image_url":"","pos":"n.","zh":"盒子/箱子","forms":"boxes|盒子(複數)","example_en":"Where's the box? It's on the desk.","example_zh":"盒子在哪裡？它在書桌上面。","phonics":"o 發「ㄚ」, x 發「ㄎ-ㄙ」","fake_pron":"ㄅ-ㄚ-ㄎ-ㄙ","mnemonic":"單音節字 box (盒子)，複數加 es 變成 boxes。"},{"word":"chair","audio_url":"","image_url":"","pos":"n.","zh":"椅子","forms":"chairs|椅子(複數)","example_en":"It's under the chair.","example_zh":"它在椅子下面。","phonics":"ch 發「ㄑ」, air 發「ㄝ-ㄦ」","fake_pron":"ㄑ-ㄝ-ㄦ","mnemonic":"上課坐的椅子是 chair，下課把書包放在椅子上 (on the chair)。"},{"word":"desk","audio_url":"","image_url":"","pos":"n.","zh":"書桌/辦公桌","forms":"desks|書桌(複數)","example_en":"Get under the desk.","example_zh":"到書桌底下躲好。","phonics":"e 發「ㄝ」, sk 發「ㄙ-ㄎ」","fake_pron":"ㄉ-ㄝ-ㄙ-ㄎ","mnemonic":"學校有抽屜的書桌是 desk，地震時最堅固的掩護處。"},{"word":"schoolbag","audio_url":"","image_url":"","pos":"n.","zh":"書包","forms":"schoolbags|書包(複數)","example_en":"Where's my schoolbag?","example_zh":"我的書包在哪裡？","phonics":"school (學校) + bag (袋子)","fake_pron":"ㄙ-ㄍ-u-ㄌ ㄅ-ㄞ-ㄍ","mnemonic":"上學背的書包是 schoolbag，複合字 school + bag 好記又好拼！"},{"word":"earthquake drill","audio_url":"","image_url":"","pos":"n. phr.","zh":"地震演習","forms":"earthquake|地震;drill|演習","example_en":"We have an earthquake drill today.","example_zh":"我們今天有地震演習。","phonics":"ea 發「ㄦ」, th 咬舌音, i 發「ㄧ」","fake_pron":"ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ ㄉ-ㄖ-ㄧ-ㄌ","mnemonic":"earthquake (地震) + drill (操練/演習)，學校演練防災的重要活動。"},{"word":"earthquake","audio_url":"","image_url":"","pos":"n.","zh":"地震","forms":"earthquakes|地震(複數)","example_en":"Earthquake! Please take cover.","example_zh":"地震！請迅速就地掩護。","phonics":"earth (地球) + quake (搖晃)","fake_pron":"ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ","mnemonic":"大地在搖晃就是地震 (earthquake)，保持冷靜不慌張！"},{"word":"take cover","audio_url":"","image_url":"","pos":"v. phr.","zh":"尋找掩護/躲避","forms":"cover|掩護","example_en":"Earthquake! Please take cover.","example_zh":"地震來了！請迅速尋找掩護。","phonics":"a_e 發「ㄟ」, o 發「ㄚ」","fake_pron":"ㄊ-ㄟ-ㄎ ㄎ-ㄚ-v-ㄦ","mnemonic":"take cover 是地震發生時最重要的自救動作：就地尋找堅固掩護。"},{"word":"drop","audio_url":"","image_url":"","pos":"v.","zh":"趴下/落下","forms":"drops|趴下(單三)","example_en":"Drop, cover, and hold on!","example_zh":"趴下、掩護、穩住！","phonics":"dr 發「ㄉㄖ」, o 發「ㄚ」","fake_pron":"ㄉ-ㄖ-ㄚ-ㄆ","mnemonic":"地震避難三步驟之第一步：Drop (迅速壓低重心趴下)。"},{"word":"cover","audio_url":"","image_url":"","pos":"v./n.","zh":"掩護/遮蓋","forms":"covers|掩護(單三)","example_en":"Cover your head and neck.","example_zh":"掩護住你的頭部與頸部。","phonics":"o 發「ㄚ」, er 發「ㄦ」","fake_pron":"ㄎ-ㄚ-v-ㄦ","mnemonic":"地震避難三步驟之第二步：Cover (躲進桌下保護頭頸)。"},{"word":"hold on","audio_url":"","image_url":"","pos":"v. phr.","zh":"穩住/抓緊","forms":"hold|抓住","example_en":"Hold on to the desk legs.","example_zh":"緊緊抓住桌腳。","phonics":"o 發「ㄡ」","fake_pron":"ㄏ-ㄡ-ㄌ-ㄉ ㄚ-ㄣ","mnemonic":"地震避難三步驟之第三步：Hold on (抓住桌腳隨桌移動維持掩護)。"},{"word":"go bag","audio_url":"","image_url":"","pos":"n. phr.","zh":"緊急避難包/防災包","forms":"emergency bag|急難包","example_en":"What's in the go bag?","example_zh":"緊急避難包裡面有什麼？","phonics":"go (走) + bag (袋子)","fake_pron":"ㄍ-ㄡ ㄅ-ㄞ-ㄍ","mnemonic":"發生災害準備逃生時拿了就走 (go) 的防災後背包就是 go bag。"},{"word":"first aid kit","audio_url":"","image_url":"","pos":"n. phr.","zh":"急救包/醫藥箱","forms":"aid|救援;kit|工具包","example_en":"The first aid kit is in the go bag.","example_zh":"急救包在避難背包裡。","phonics":"ir 發「ㄦ」, ai 發「ㄟ」, i 發「ㄧ」","fake_pron":"ㄈ-ㄦ-ㄙ-ㄊ ㄟ-ㄉ ㄎ-ㄧ-ㄊ","mnemonic":"first (第一時間) + aid (救助) + kit (工具包)，內含優碘、繃帶與紗布。"},{"word":"flashlight","audio_url":"","image_url":"","pos":"n.","zh":"手電筒","forms":"flashlights|手電筒(複數)","example_en":"Turn on the flashlight.","example_zh":"打開手電筒。","phonics":"flash (閃光) + light (光線)","fake_pron":"ㄈ-ㄌ-ㄞ-ㄒ-ㄌ-ㄞ-ㄊ","mnemonic":"停電時必備的照明工具 flashlight，flash (閃光) + light (燈)！"},{"word":"radio","audio_url":"","image_url":"","pos":"n.","zh":"收音機","forms":"radios|收音機(複數)","example_en":"Listen to the news on the radio.","example_zh":"用收音機收聽災情與廣播新聞。","phonics":"a 發「ㄟ」, i-o 發「ㄧ-ㄡ」","fake_pron":"ㄖ-ㄟ-ㄉ-ㄧ-ㄡ","mnemonic":"斷訊斷電時接收政府警報最可靠的收音機 (radio)。"},{"word":"food","audio_url":"","image_url":"","pos":"n.","zh":"食物/乾糧","forms":"foods|食物(複數)","example_en":"We have canned food in the bag.","example_zh":"我們避難包裡有罐頭乾糧。","phonics":"oo 發長母音「u」","fake_pron":"ㄈ-u-ㄉ","mnemonic":"維持生命能量的食物 (food)，防災時需準備不易腐壞的乾糧。"},{"word":"water","audio_url":"","image_url":"","pos":"n.","zh":"飲用水","forms":"bottled water|瓶裝水","example_en":"Drink some water.","example_zh":"喝一點水。","phonics":"a 發「ㄛ」, er 發「ㄦ」","fake_pron":"ㄨ-ㄛ-ㄊ-ㄦ","mnemonic":"避難包最重要的物資之一：乾淨的瓶裝飲用水 (water)。"},{"word":"get out","audio_url":"","image_url":"","pos":"v. phr.","zh":"出去/撤離","forms":"leave|離開","example_en":"Time to get out.","example_zh":"該出去/該撤離了。","phonics":"e 發「ㄝ」, ou 發「ㄠ」","fake_pron":"ㄍ-ㄝ-ㄊ ㄠ-ㄊ","mnemonic":"地震停止搖晃後，老師指揮同學迅速疏散：Time to get out！"},{"word":"look for","audio_url":"","image_url":"","pos":"v. phr.","zh":"尋找","forms":"search for|搜尋","example_en":"What's Kevin looking for?","example_zh":"Kevin 正在找什麼？","phonics":"oo 發短母音「u」, or 發「ㄛ」","fake_pron":"ㄌ-u-ㄎ ㄈ-ㄛ","mnemonic":"東西不見了在到處尋找叫做 look for。"},{"word":"Watch out!","audio_url":"","image_url":"","pos":"Daily English","zh":"小心！/當心！","forms":"Be careful!|小心！","example_en":"Watch out! A ball is coming.","example_zh":"小心！有一顆球飛過來了。","phonics":"ch 發「ㄑ」, ou 發「ㄠ」","fake_pron":"ㄨ-ㄚ-ㄑ ㄠ-ㄊ","mnemonic":"課本核心生活美語：提醒別人有突發危險時大喊 Watch out！"},{"word":"Give me a hand, please.","audio_url":"","image_url":"","pos":"Daily English","zh":"請幫我一把。","forms":"Help me, please.|請幫我","example_en":"I'm here. Give me a hand, please.","example_zh":"我在這裡，請拉我一把/幫幫我。","phonics":"hand 原意為手，借指「幫忙」","fake_pron":"ㄍ-ㄧ-v ㄇ-ㄧ ㄜ ㄏ-ㄞ-ㄣ-ㄉ ㄆ-ㄌ-ㄧ-ㄗ","mnemonic":"需要同儕伸出援手拉一把或搬東西時超道地的禮貌用語！"},{"word":"I'm sorry.","audio_url":"","image_url":"","pos":"Daily English","zh":"抱歉/對不起。","forms":"Sorry|抱歉","example_en":"I'm sorry. I didn't see you.","example_zh":"對不起，我剛才沒看到你。","phonics":"o 發「ㄚ」","fake_pron":"ㄞ-ㄇ ㄙ-ㄚ-ㄖ-ㄧ","mnemonic":"不小心撞到人或做錯事時真誠道歉的禮貌金句。"},{"word":"here","audio_url":"","image_url":"","pos":"adv.","zh":"在這裡","forms":"there|在那裡","example_en":"I'm here.","example_zh":"我在這裡。","phonics":"ere 發「ㄧ-ㄦ」","fake_pron":"ㄏ-ㄧ-ㄦ","mnemonic":"回答自己的位置或報到時說：I'm here (我在這裡)。"},{"word":"cub","audio_url":"","image_url":"","pos":"n.","zh":"幼獸(幼熊/幼獅/幼虎)","forms":"cubs|幼獸(複數)","example_en":"The bear cub is cute.","example_zh":"這隻小熊幼獸好可愛。","phonics":"短母音 u 發「ㄚ」","fake_pron":"ㄎ-ㄚ-ㄅ","mnemonic":"短母音 u 發 ㄚ，cub 是毛茸茸的動物寶寶幼獸。"},{"word":"cube","audio_url":"","image_url":"","pos":"n.","zh":"立方體/方塊/魔術方塊","forms":"cubes|方塊(複數)","example_en":"A duck is on the cube.","example_zh":"一隻鴨子在立方體方塊上面。","phonics":"長母音 u_e 發「ㄧu」","fake_pron":"ㄎ-ㄧu-ㄅ","mnemonic":"cub 加上魔法 e 變成 cube，母音拉長發「ㄎ-ㄧu-ㄅ」！"},{"word":"cut","audio_url":"","image_url":"","pos":"v.","zh":"剪/切","forms":"cuts|剪切(單三)","example_en":"Cut the paper with scissors.","example_zh":"用剪刀剪紙。","phonics":"短母音 u 發「ㄚ」","fake_pron":"ㄎ-ㄚ-ㄊ","mnemonic":"短母音 u 發 ㄚ，拿剪刀切一切、剪一剪 (cut)。"},{"word":"cute","audio_url":"","image_url":"","pos":"adj.","zh":"可愛的","forms":"cuter|更可愛","example_en":"The puppy is so cute.","example_zh":"這隻小狗好可愛喔。","phonics":"長母音 u_e 發「ㄧu」","fake_pron":"ㄎ-ㄧu-ㄊ","mnemonic":"cut 加上魔法 e 變成 cute (可愛的)，小朋友最喜歡的字！"},{"word":"duck","audio_url":"","image_url":"","pos":"n.","zh":"鴨子","forms":"ducks|鴨子(複數)","example_en":"A duck sings a tune.","example_zh":"一隻鴨子唱著美妙旋律。","phonics":"短母音 u 發「ㄚ」, ck 發「ㄎ」","fake_pron":"ㄉ-ㄚ-ㄎ","mnemonic":"短母音 u 發 ㄚ，呱呱叫的小鴨子 (duck)。"},{"word":"duke","audio_url":"","image_url":"","pos":"n.","zh":"公爵","forms":"dukes|公爵(複數)","example_en":"The duck sings for the duke.","example_zh":"鴨子為公爵唱歌。","phonics":"長母音 u_e 發「ㄧu」","fake_pron":"ㄉ-ㄧu-ㄎ","mnemonic":"duck 變形為 duke (貴族公爵)，u_e 發長母音「ㄉ-ㄧu-ㄎ」。"},{"word":"tub","audio_url":"","image_url":"","pos":"n.","zh":"浴缸/盆子","forms":"tubs|浴缸(複數)","example_en":"Take a bath in the tub.","example_zh":"在浴缸裡面泡澡。","phonics":"短母音 u 發「ㄚ」","fake_pron":"ㄊ-ㄚ-ㄅ","mnemonic":"短母音 u 發 ㄚ，洗澡玩水的大澡盆浴缸 (tub)。"},{"word":"tube","audio_url":"","image_url":"","pos":"n.","zh":"管子/軟管/試管","forms":"tubes|管子(複數)","example_en":"A tube of toothpaste.","example_zh":"一條牙膏/塑膠軟管。","phonics":"長母音 u_e 發「u」","fake_pron":"ㄊ-u-ㄅ","mnemonic":"tub 加魔法 e 變 tube (管子/試管)，發長母音「ㄊ-u-ㄅ」。"},{"word":"tune","audio_url":"","image_url":"","pos":"n.","zh":"曲調/旋律","forms":"tunes|旋律(複數)","example_en":"A duck sings a tune.","example_zh":"一隻鴨子唱出一首優美的旋律。","phonics":"長母音 u_e 發「u」","fake_pron":"ㄊ-u-ㄣ","mnemonic":"音樂課吹出好聽的曲調與旋律就是 tune。"},{"word":"mute","audio_url":"","image_url":"","pos":"adj./v.","zh":"靜音的/使靜音","forms":"muted|已靜音","example_en":"Please mute your microphone.","example_zh":"請將你的麥克風靜音。","phonics":"長母音 u_e 發「ㄧu」","fake_pron":"ㄇ-ㄧu-ㄊ","mnemonic":"電視遙控器上的靜音按鈕就是 mute。"},{"word":"mule","audio_url":"","image_url":"","pos":"n.","zh":"騾子","forms":"mules|騾子(複數)","example_en":"The mule is carrying boxes.","example_zh":"騾子正馱著箱子前進。","phonics":"長母音 u_e 發「ㄧu」","fake_pron":"ㄇ-ㄧu-ㄌ","mnemonic":"長得像驢子又能耐勞馱重物的就是騾子 (mule)。"},{"word":"ghost","audio_url":"","image_url":"","pos":"n.","zh":"鬼/幽靈","forms":"ghosts|幽靈(複數)","example_en":"Look! A white ghost.","example_zh":"看！一隻白色的幽靈。","phonics":"gh 發「ㄍ」, o 發「ㄡ」","fake_pron":"ㄍ-ㄡ-ㄙ-ㄊ","mnemonic":"萬聖節常裝扮的飄飄幽靈 ghost，注意 gh 發 ㄍ 的音！"},{"word":"jack-o'-lantern","audio_url":"","image_url":"","pos":"n.","zh":"南瓜燈","forms":"jack-o'-lanterns|南瓜燈(複數)","example_en":"Make a scary jack-o'-lantern.","example_zh":"做一個鬼臉南瓜燈。","phonics":"Jack + of + the + lantern","fake_pron":"ㄐ-ㄞ-ㄎ ㄜ ㄌ-ㄞ-ㄣ-ㄊ-ㄦ-ㄣ","mnemonic":"萬聖節最具代表性的刻面南瓜燈 jack-o'-lantern！"},{"word":"mummy","audio_url":"","image_url":"","pos":"n.","zh":"木乃伊","forms":"mummies|木乃伊(複數)","example_en":"Wrap up like a mummy.","example_zh":"用繃帶把自己包得像木乃伊一樣。","phonics":"u 發「ㄚ」, y 發「ㄧ」","fake_pron":"ㄇ-ㄚ-ㄇ-ㄧ","mnemonic":"全身纏滿白色繃帶的萬聖節角色木乃伊 (mummy)。"},{"word":"vampire","audio_url":"","image_url":"","pos":"n.","zh":"吸血鬼","forms":"vampires|吸血鬼(複數)","example_en":"Count Dracula is a vampire.","example_zh":"德古拉伯爵是一位吸血鬼。","phonics":"a 發「ㄞ」, i_e 發「ㄞ」","fake_pron":"v-ㄞ-ㄣ-ㄆ-ㄞ-ㄦ","mnemonic":"披著黑色紅裡斗篷、長著尖尖虎牙的吸血鬼 vampire。"},{"word":"witch","audio_url":"","image_url":"","pos":"n.","zh":"女巫/巫婆","forms":"witches|女巫(複數)","example_en":"The witch flies on a broom.","example_zh":"女巫騎著掃帚在夜空中飛翔。","phonics":"i 發「ㄧ」, tch 發「ㄑ」","fake_pron":"ㄨ-ㄧ-ㄑ","mnemonic":"戴著尖尖黑帽子、煮著魔法藥水的神奇女巫 (witch)。"},{"word":"Where's the eraser?","audio_url":"","image_url":"","pos":"sentence","zh":"橡皮擦在哪裡？","forms":"Where is|完整寫法","example_en":"Where's the eraser? It's under the chair.","example_zh":"橡皮擦在哪裡？它在椅子下面。","phonics":"Where's 發「ㄨ-ㄝ-ㄦ-ㄗ」","fake_pron":"ㄨ-ㄝ-ㄦ-ㄗ ㄗ ㄧ-ㄖ-ㄟ-ㄙ-ㄦ","mnemonic":"Where's 是 Where is 的縮寫，用來詢問單數人事物在哪裡。"},{"word":"It's under the chair.","audio_url":"","image_url":"","pos":"sentence","zh":"它在椅子下面。","forms":"under|在...下面","example_en":"Where's the eraser? It's under the chair.","example_zh":"橡皮擦在哪裡？它在椅子底下。","phonics":"under 發「ㄤ-ㄉ-ㄦ」","fake_pron":"ㄧ-ㄊ-ㄙ ㄤ-ㄉ-ㄦ ㄗ ㄑ-ㄝ-ㄦ","mnemonic":"回答物品位置：It's + 介系詞 + the + 地點/家具。"},{"word":"Where's my schoolbag?","audio_url":"","image_url":"","pos":"sentence","zh":"我的書包在哪裡？","forms":"my|我的","example_en":"Where's my schoolbag? It's on the chair.","example_zh":"我的書包在哪裡？它在椅子上面。","phonics":"Where's = Where is","fake_pron":"ㄨ-ㄝ-ㄦ-ㄗ ㄇ-ㄞ ㄙ-ㄍ-u-ㄌ ㄅ-ㄞ-ㄍ","mnemonic":"收拾書包準備撤離時的重要詢問句。"},{"word":"It's on the chair.","audio_url":"","image_url":"","pos":"sentence","zh":"它在椅子上面。","forms":"on|在...上面","example_en":"Where's my schoolbag? It's on the chair.","example_zh":"我的書包在哪裡？它在椅子上。","phonics":"on 發「ㄚ-ㄣ」","fake_pron":"ㄧ-ㄊ-ㄙ ㄚ-ㄣ ㄗ ㄑ-ㄝ-ㄦ","mnemonic":"介系詞 on 表表面接觸之上。"},{"word":"Where's the cat?","audio_url":"","image_url":"","pos":"sentence","zh":"貓咪在哪裡？","forms":"cat|貓","example_en":"Where's the cat? It's in the box.","example_zh":"貓咪在哪裡？它在盒子裡面。","phonics":"課本歌謠主句","fake_pron":"ㄨ-ㄝ-ㄦ-ㄗ ㄗ ㄎ-ㄞ-ㄊ","mnemonic":"課本改編倫敦鐵橋歌謠的核心問句。"},{"word":"It's in the box.","audio_url":"","image_url":"","pos":"sentence","zh":"它在盒子裡面。","forms":"in|在...裡面","example_en":"Where's the cat? It's in the box, my dear mommy.","example_zh":"貓咪在哪裡？它在盒子裡，親愛的媽咪。","phonics":"in 發「ㄧ-ㄣ」","fake_pron":"ㄧ-ㄊ-ㄙ ㄧ-ㄣ ㄗ ㄅ-ㄚ-ㄎ-ㄙ","mnemonic":"介系詞 in 表空間內部。"},{"word":"Where's the box?","audio_url":"","image_url":"","pos":"sentence","zh":"盒子在哪裡？","forms":"box|盒子","example_en":"Where's the box? It's on the desk.","example_zh":"盒子在哪裡？它在書桌上面。","phonics":"連鎖位置問答","fake_pron":"ㄨ-ㄝ-ㄦ-ㄗ ㄗ ㄅ-ㄚ-ㄎ-ㄙ","mnemonic":"貓在盒子裡，那盒子又在哪裡呢？就在書桌上！"},{"word":"Where's Boka?","audio_url":"","image_url":"","pos":"sentence","zh":"Boka 在哪裡？","forms":"Boka|課本人名吉祥物","example_en":"Where's Boka? I'm here. Give me a hand, please.","example_zh":"Boka 在哪裡？我在這裡，請拉我一把。","phonics":"詢問人物位置","fake_pron":"ㄨ-ㄝ-ㄦ-ㄗ ㄅ-ㄡ-ㄎ-ㄚ","mnemonic":"詢問人名時直接加在 Where's 後面，不加 the！"},{"word":"Drop! Cover! Hold on!","audio_url":"","image_url":"","pos":"sentence","zh":"趴下！掩護！穩住！","forms":"防震三大黃金準則","example_en":"Drop! Cover! Hold on! Stay safe.","example_zh":"趴下！掩護！穩住！確保安全。","phonics":"三個動作依序執行","fake_pron":"ㄉ-ㄖ-ㄚ-ㄆ ㄎ-ㄚ-v-ㄦ ㄏ-ㄡ-ㄌ-ㄉ ㄚ-ㄣ","mnemonic":"教育部與消防署防震宣導第一口訣，全體師生必背自救心法。"},{"word":"Earthquake! Please take cover.","audio_url":"","image_url":"","pos":"sentence","zh":"地震！請迅速找掩護。","forms":"take cover|找掩護","example_en":"Earthquake! Please take cover under the desk.","example_zh":"地震！請迅速到書桌下找掩護。","phonics":"警報應變金句","fake_pron":"ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ ㄆ-ㄌ-ㄧ-ㄗ ㄊ-ㄟ-ㄎ ㄎ-ㄚ-v-ㄦ","mnemonic":"警報響起時老師的第一道廣播指令。"},{"word":"Time to get out.","audio_url":"","image_url":"","pos":"sentence","zh":"該出去了/該撤離了。","forms":"Time to|該做...的時候了","example_en":"Earthquake stopped. Time to get out.","example_zh":"地震停了，該迅速撤離到操場了。","phonics":"疏散指令","fake_pron":"ㄊ-ㄞ-ㄇ ㄊ-u ㄍ-ㄝ-ㄊ ㄠ-ㄊ","mnemonic":"搖晃結束後遵照「不推、不跑、不語」迅速疏散到安全空曠處。"},{"word":"【觀念分析】空間介系詞三劍客：in, on, under","audio_url":"","image_url":"","pos":"analysis","zh":"位置關係比較：in (裡) vs on (上) vs under (下)","forms":"in|裡面;on|上面;under|底下","example_en":"The cat is in the box, on the chair, and under the desk.","example_zh":"貓咪在盒子裡、在椅子上、在書桌下。","phonics":"空間方位掌握","fake_pron":"ㄧ-ㄣ / ㄚ-ㄣ / ㄤ-ㄉ-ㄦ","mnemonic":"in 代表在封閉或半封閉容器「裡面」；on 代表與平面接觸的「上方」；under 代表在物體正下方遮蔽處。"},{"word":"【句型結構】Where's... 的問答縮寫與規則","audio_url":"","image_url":"","pos":"analysis","zh":"Where is 縮寫為 Where's，答句主詞用 It's","forms":"Where's|Where is 縮寫;It's|It is 縮寫","example_en":"Where's the cat? -> It's in the box. (不可回答 It in the box)","example_zh":"貓咪在哪裡？-> 它在盒子裡。","phonics":"be 動詞不可省略","fake_pron":"ㄨ-ㄝ-ㄦ-ㄗ ... ㄧ-ㄊ-ㄙ","mnemonic":"問句 Where's = Where is。回答單數物品或動物時，主詞統一用代名詞 It's (It is)，後方必須緊接介系詞片語！"},{"word":"【發音規則】Magic e：短母音 u vs 長母音 u_e","audio_url":"","image_url":"","pos":"analysis","zh":"短母音 /ʌ/ (ㄚ) 遇到魔法 e 變長母音 /juː/ (ㄧu) 或 /uː/ (u)","forms":"cub 變 cube;cut 變 cute;tub 變 tube","example_en":"A cute cub cuts a cube.","example_zh":"一隻可愛的幼獸切開一個立方體。","phonics":"魔法 e 不發音但讓前面母音唱名","fake_pron":"ㄚ 變成 ㄧu 或 u","mnemonic":"沒有 e 時 u 發短音「ㄚ」(如 cut, cub, tub, duck)；加上魔法 e 後發長音「ㄧu」或「u」(如 cute, cube, tube, tune)！"},{"word":"【語言常識】音節（Syllable）與母音判斷法","audio_url":"","image_url":"","pos":"analysis","zh":"一個母音發音代表一個音節 (拍手節奏法)","forms":"1音節:box,desk;2音節:under,marker;3音節:octopus,umbrella","example_en":"box has 1 syllable; under has 2 syllables; octopus has 3 syllables.","example_zh":"box 是單音節，under 是雙音節，octopus 是三音節。","phonics":"聽聽看單字有幾拍","fake_pron":"音節拍手法","mnemonic":"課本 Learn with Boka 重點：跟著拍手數數看！母音發音次數就是音節數。例：box (1拍)、un-der (2拍)、oc-to-pus (3拍)。"},{"word":"【生活安全】地震避難三步驟：Drop, Cover, Hold on","audio_url":"","image_url":"","pos":"analysis","zh":"黃金避難守則：趴下、掩護、穩住","forms":"Drop|趴下;Cover|掩護;Hold on|穩住","example_en":"Drop to the ground, take cover under a sturdy desk, and hold on tight.","example_zh":"壓低趴在地上，在堅固桌下找掩護，緊緊抓穩桌腳。","phonics":"防災素養落實","fake_pron":"保命三部曲","mnemonic":"地震來襲切記不要慌亂奔跑！先趴下 (Drop)，保護頭部找掩護 (Cover)，並抓住桌腳穩住身體 (Hold on)，等搖晃停止。"},{"word":"【急難準備】緊急避難包 (Go Bag) 必備五寶","audio_url":"","image_url":"","pos":"analysis","zh":"Go Bag 必備物資：食物、水、手電筒、收音機、急救包","forms":"food|水;water|水;flashlight|手電筒;radio|收音機;first aid kit|急救包","example_en":"A go bag should have food, water, a flashlight, a radio, and a first aid kit.","example_zh":"緊急避難包內應備妥食物、飲水、手電筒、收音機與急救醫藥箱。","phonics":"防災常識記憶","fake_pron":"救命五寶","mnemonic":"平時將 Go Bag 放在玄關或隨手可拿之處，每半年檢查一次水與食物的有效期限！"},{"word":"【位置問答練習】Where's the cat? (在盒子裡)","audio_url":"","image_url":"","pos":"practice","zh":"情境問答：請回答「它在盒子裡面。」","forms":"It's in the box.|標準回答","example_en":"Q: Where's the cat? -> A: It's in the box.","example_zh":"問：貓咪在哪裡？-> 答：它在盒子裡面。","phonics":"介系詞 in 的應用","fake_pron":"ㄧ-ㄊ-ㄙ ㄧ-ㄣ ㄗ ㄅ-ㄚ-ㄎ-ㄙ","mnemonic":"翻面大聲回答：It's in the box！"},{"word":"【位置問答練習】Where's my schoolbag? (在椅子上)","audio_url":"","image_url":"","pos":"practice","zh":"情境問答：請回答「它在椅子上面。」","forms":"It's on the chair.|標準回答","example_en":"Q: Where's my schoolbag? -> A: It's on the chair.","example_zh":"問：我的書包在哪裡？-> 答：它在椅子上面。","phonics":"介系詞 on 的應用","fake_pron":"ㄧ-ㄊ-ㄙ ㄚ-ㄣ ㄗ ㄑ-ㄝ-ㄦ","mnemonic":"翻面大聲回答：It's on the chair！"},{"word":"【位置問答練習】Where's the eraser? (在椅子下)","audio_url":"","image_url":"","pos":"practice","zh":"情境問答：請回答「它在椅子下面。」","forms":"It's under the chair.|標準回答","example_en":"Q: Where's the eraser? -> A: It's under the chair.","example_zh":"問：橡皮擦在哪裡？-> 答：它在椅子下面。","phonics":"介系詞 under 的應用","fake_pron":"ㄧ-ㄊ-ㄙ ㄤ-ㄉ-ㄦ ㄗ ㄑ-ㄝ-ㄦ","mnemonic":"翻面大聲回答：It's under the chair！"},{"word":"【聽力辨析】cub (幼獸) vs cube (立方體)","audio_url":"","image_url":"","pos":"practice","zh":"母音辨析：短母音 /ʌ/ vs 長母音 /juː/","forms":"cub|幼獸;cube|立方體","example_en":"The cub plays with a wooden cube.","example_zh":"小幼獸正在玩一個木製立方體。","phonics":"cub 發「ㄎ-ㄚ-ㄅ」; cube 發「ㄎ-ㄧu-ㄅ」","fake_pron":"ㄎ-ㄚ-ㄅ v.s. ㄎ-ㄧu-ㄅ","mnemonic":"注意嘴型！短音 cub 嘴巴放鬆發「ㄚ」，長音 cube 帶有 y 的滑音發「ㄧu」。"},{"word":"【聽力辨析】cut (剪切) vs cute (可愛的)","audio_url":"","image_url":"","pos":"practice","zh":"母音辨析：短母音 /ʌ/ vs 長母音 /juː/","forms":"cut|剪/切;cute|可愛的","example_en":"Cut out the picture of the cute duck.","example_zh":"把這隻可愛小鴨的圖片剪下來。","phonics":"cut 發「ㄎ-ㄚ-ㄊ」; cute 發「ㄎ-ㄧu-ㄊ」","fake_pron":"ㄎ-ㄚ-ㄊ v.s. ㄎ-ㄧu-ㄊ","mnemonic":"短音 cut 是剪切，字尾加上魔法 e 變成讚美別人好可愛的 cute！"},{"word":"【聽力辨析】tub (浴缸) vs tube (軟管/管子)","audio_url":"","image_url":"","pos":"practice","zh":"母音辨析：短母音 /ʌ/ vs 長母音 /uː/","forms":"tub|浴缸;tube|管子","example_en":"There is a tube in the bathtub.","example_zh":"大浴缸裡放著一條塑膠軟管。","phonics":"tub 發「ㄊ-ㄚ-ㄅ」; tube 發「ㄊ-u-ㄅ」","fake_pron":"ㄊ-ㄚ-ㄅ v.s. ㄊ-u-ㄅ","mnemonic":"短音 tub 嘴巴張開是浴缸；長音 tube 嘴唇收圓嘟起發「u」是管子。"},{"word":"【發音魔術轉換】hug (擁抱) -> ?","audio_url":"","image_url":"","pos":"practice","zh":"規則應用：加上魔法 e 會變成什麼單字與發音？","forms":"huge|巨大的","example_en":"hug (/hʌɡ/) + e -> huge (/hjuːdʒ/)","example_zh":"擁抱 (hug) 加上魔法 e 會變成龐大/巨大的 (huge)。","phonics":"字尾加 e 母音變長音，g 轉發軟音 /dʒ/","fake_pron":"ㄏ-ㄚ-ㄍ 變成 ㄏ-ㄧu-ㄐ","mnemonic":"思考題：hug 加上不發音的 e 後，母音變長音，發音會變成 huge (巨大的)！"},{"word":"【避難步驟排序】地震發生時的三大保命動作順序？","audio_url":"","image_url":"","pos":"practice","zh":"安全準則：依序排列三大英文指令","forms":"Drop -> Cover -> Hold on","example_en":"1. Drop (趴下) -> 2. Cover (掩護) -> 3. Hold on (穩住)","example_zh":"第一趴下，第二掩護，第三穩住！","phonics":"動作口訣排序","fake_pron":"ㄉ-ㄖ-ㄚ-ㄆ -> ㄎ-ㄚ-v-ㄦ -> ㄏ-ㄡ-ㄌ-ㄉ ㄚ-ㄣ","mnemonic":"翻面檢驗：順序是 Drop (趴下) -> Cover (找掩護) -> Hold on (抓穩桌腳)！"},{"word":"【音節數挑戰】octopus 有幾個音節？","audio_url":"","image_url":"","pos":"practice","zh":"節奏拍手：octopus 的音節數是？","forms":"3 個音節|oc-to-pus","example_en":"oc-to-pus has 3 syllables.","example_zh":"章魚 octopus 共有 3 個音節。","phonics":"跟著拍手打 3 拍","fake_pron":"ㄚ-ㄎ - ㄊ-ㄡ - ㄆ-ㄚ-ㄙ","mnemonic":"答案是 3 個音節！oc(1)-to(2)-pus(3)，課本音節分類代表單字！"},{"word":"【情境應用】看到朋友快撞到桌角或有球飛來時","audio_url":"","image_url":"","pos":"practice","zh":"生活美語應用：提醒他人注意危險","forms":"Watch out!|小心/當心","example_en":"Watch out! The floor is wet.","example_zh":"小心！地板是濕的。","phonics":"警示金句","fake_pron":"ㄨ-ㄚ-ㄑ ㄠ-ㄊ","mnemonic":"這時候要大聲喊出課本生活美語：Watch out！（小心！/當心！）"},{"word":"【情境應用】看到同學搬重物跌倒需要拉他一把時","audio_url":"","image_url":"","pos":"practice","zh":"生活美語應用：向人求助或提供援手","forms":"Give me a hand, please.|請幫我一把","example_en":"Give me a hand, please. The box is heavy.","example_zh":"請拉我一把/幫個忙，這個箱子好重。","phonics":"求援與互助金句","fake_pron":"ㄍ-ㄧ-v ㄇ-ㄧ ㄜ ㄏ-ㄞ-ㄣ-ㄉ","mnemonic":"在故事中 Boka 被壓住時喊的話：Give me a hand, please.（請幫我一把）"}]},"review_all":{"title":"四上 全冊總複習","subtitle":"完整重點反覆練","cards":[{"word":"sunny","audio_url":"","image_url":"","pos":"adj.","zh":"晴朗的","forms":"sun|太陽","example_en":"It is sunny today.","example_zh":"今天天氣晴朗。","phonics":"y 發「ㄧ」","fake_pron":"ㄙ-ㄢ-ㄋ-ㄧ","mnemonic":"晴朗的 (sunny) 天空有大太陽 (sun)。"},{"word":"rainy","audio_url":"","image_url":"","pos":"adj.","zh":"下雨的","forms":"rain|雨","example_en":"It is rainy today.","example_zh":"今天下雨了。","phonics":"ay 發「ㄟ」","fake_pron":"ㄖ-ㄟ-ㄋ-ㄧ","mnemonic":"下雨的 (rainy) 天氣出門要帶傘。"},{"word":"cloudy","audio_url":"","image_url":"","pos":"adj.","zh":"多雲的/陰天的","forms":"cloud|雲","example_en":"It's cloudy in Taichung.","example_zh":"台中的天氣是多雲的。","phonics":"ou 發「ㄠ」","fake_pron":"ㄎ-ㄌ-ㄠ-ㄉ-ㄧ","mnemonic":"多雲的 (cloudy) 天空有很多白雲 (cloud)。"},{"word":"windy","audio_url":"","image_url":"","pos":"adj.","zh":"風大的","forms":"wind|風","example_en":"It is windy today.","example_zh":"今天風很大。","phonics":"y 發「ㄧ」","fake_pron":"ㄨ-ㄧ-n-ㄉ-ㄧ","mnemonic":"風大的 (windy) 天氣有強風 (wind) 吹過。"},{"word":"hot","audio_url":"","image_url":"","pos":"adj.","zh":"炎熱的","forms":"cold|寒冷的(反義)","example_en":"It's sunny and hot.","example_zh":"天氣晴朗且炎熱。","phonics":"o 發「ㄚ」","fake_pron":"ㄏ-ㄚ-ㄊ","mnemonic":"炎熱的 (hot) 夏天想吃冰淇淋。"},{"word":"cold","audio_url":"","image_url":"","pos":"adj.","zh":"寒冷的","forms":"hot|炎熱的(反義)","example_en":"It's cold today.","example_zh":"今天天氣很冷。","phonics":"o 發「ㄡ」","fake_pron":"ㄎ-ㄡ-ㄌ-ㄉ","mnemonic":"寒冷的 (cold) 冬天要穿厚大衣。"},{"word":"weather forecast","audio_url":"","image_url":"","pos":"n.","zh":"天氣預報","forms":"weather|天氣;forecast|預報","example_en":"Look at the weather forecast.","example_zh":"看那段天氣預報。","phonics":"ea 發「ㄝ」, or 發「ㄛ」","fake_pron":"ㄨ-ㄝ-ㄗ-ㄦ ㄈ-ㄛ-ㄎ-ㄞ-ㄙ-ㄊ","mnemonic":"看天氣預報 (weather forecast) 決定出門穿著。"},{"word":"sun","audio_url":"","image_url":"","pos":"n.","zh":"太陽","forms":"sunny|晴朗的","example_en":"The sun is hot.","example_zh":"太陽很熱。","phonics":"u 發「ㄚ」","fake_pron":"ㄙ-ㄢ","mnemonic":"太陽 (sun) 公公照耀大地。"},{"word":"rain","audio_url":"","image_url":"","pos":"n./v.","zh":"雨/下雨","forms":"rainy|下雨的","example_en":"It rains in Yilan.","example_zh":"宜蘭下雨了。","phonics":"ai 發「ㄟ」","fake_pron":"ㄖ-ㄟ-ㄣ","mnemonic":"雨 (rain) 水滴滴答答落下來。"},{"word":"cloud","audio_url":"","image_url":"","pos":"n.","zh":"雲","forms":"cloudy|多雲的","example_en":"Look at the white cloud.","example_zh":"看那朵白雲。","phonics":"ou 發「ㄠ」","fake_pron":"ㄎ-ㄌ-ㄠ-ㄉ","mnemonic":"白雲 (cloud) 漂浮在藍天。"},{"word":"wind","audio_url":"","image_url":"","pos":"n.","zh":"風","forms":"windy|風大的","example_en":"The wind is blowing.","example_zh":"風正在吹著。","phonics":"i 發「ㄧ」","fake_pron":"ㄨ-ㄧ-ㄣ-ㄉ","mnemonic":"大風 (wind) 吹走了鴨舌帽。"},{"word":"Taipei","audio_url":"","image_url":"","pos":"n./city","zh":"臺北","forms":"Taipei|臺北","example_en":"How's the weather in Taipei?","example_zh":"台北的天氣如何？","phonics":"地名專有名詞","fake_pron":"ㄊ-ㄞ-ㄅ-ㄟ","mnemonic":"台灣北部大都市臺北 (Taipei)。"},{"word":"Taichung","audio_url":"","image_url":"","pos":"n./city","zh":"臺中","forms":"Taichung|臺中","example_en":"It's cloudy in Taichung.","example_zh":"台中的天氣是多雲的。","phonics":"地名專有名詞","fake_pron":"ㄊ-ㄞ-ㄑ-ㄨ-ㄥ","mnemonic":"⚠️ 考試重點：課本第20頁以此句示範多雲。"},{"word":"Yilan","audio_url":"","image_url":"","pos":"n./city","zh":"宜蘭","forms":"Yilan|宜蘭","example_en":"It's rainy in Yilan.","example_zh":"宜蘭天氣是下雨的。","phonics":"地名專有名詞","fake_pron":"ㄧ-ㄌ-ㄢ","mnemonic":"台灣東部美麗的宜蘭 (Yilan)。"},{"word":"Tainan","audio_url":"","image_url":"","pos":"n./city","zh":"臺南","forms":"Tainan|臺南","example_en":"It's 30°C in Tainan.","example_zh":"台南氣溫是 30 度。","phonics":"地名專有名詞","fake_pron":"ㄊ-ㄞ-ㄋ-ㄢ","mnemonic":"台灣南部古都臺南 (Tainan)。"},{"word":"Chiayi","audio_url":"","image_url":"","pos":"n./city","zh":"嘉義","forms":"Chiayi|嘉義","example_en":"How's the weather in Chiayi?","example_zh":"嘉義的天氣如何？","phonics":"地名專有名詞","fake_pron":"ㄐ-ㄧ-ㄚ-ㄧ","mnemonic":"句型練習地圖新增城市：阿里山所在的嘉義。"},{"word":"Kaohsiung","audio_url":"","image_url":"","pos":"n./city","zh":"高雄","forms":"Kaohsiung|高雄","example_en":"It's hot in Kaohsiung.","example_zh":"高雄天氣很熱。","phonics":"地名專有名詞","fake_pron":"ㄍ-ㄠ-ㄒ-ㄧ-ㄨ-ㄥ","mnemonic":"句型練習地圖新增城市：南部港都高雄。"},{"word":"Taitung","audio_url":"","image_url":"","pos":"n./city","zh":"臺東","forms":"Taitung|臺東","example_en":"How's the weather in Taitung?","example_zh":"台東的天氣如何？","phonics":"地名專有名詞","fake_pron":"ㄊ-ㄞ-ㄉ-ㄨ-ㄥ","mnemonic":"句型練習地圖新增城市：東部海岸美景臺東。"},{"word":"fifteen","audio_url":"","image_url":"","pos":"n.","zh":"十五 / 15","forms":"15|數字","example_en":"It's four fifteen.","example_zh":"現在是四點十五分。","phonics":"ee 發「ㄧ」","fake_pron":"ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n","mnemonic":"13-19 字尾都是 -teen，fifteen 的 fif 來自 five。"},{"word":"twenty","audio_url":"","image_url":"","pos":"n.","zh":"二十 / 20","forms":"20|數字","example_en":"It's ten twenty.","example_zh":"現在是十點二十分。","phonics":"y 發「ㄧ」","fake_pron":"ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ","mnemonic":"20, 30... 90 字尾都是 -ty。"},{"word":"twenty-five","audio_url":"","image_url":"","pos":"n.","zh":"二十五 / 25","forms":"25|數字","example_en":"It's 10:25 AM.","example_zh":"現在是上午 10 點 25 分。","phonics":"y 發「ㄧ」","fake_pron":"ㄊ-ㄨ-ㄝ-n-ㄉ-ㄧ ㄈ-ㄞ-v","mnemonic":"二十五 (twenty-five) 中間有連字號。"},{"word":"thirty","audio_url":"","image_url":"","pos":"n.","zh":"三十 / 30","forms":"30|數字","example_en":"It's five thirty.","example_zh":"現在是五點三十分。","phonics":"ir 發「ㄦ」","fake_pron":"ㄙ-ㄦ-ㄉ-ㄧ","mnemonic":"30 是 thirty (-ty 結尾，重音在前)。"},{"word":"forty","audio_url":"","image_url":"","pos":"n.","zh":"四十 / 40","forms":"40|數字","example_en":"It's two forty.","example_zh":"現在是兩點四十。","phonics":"or 發「ㄛ」","fake_pron":"ㄈ-ㄛ-ㄉ-ㄧ","mnemonic":"⚠️ 易錯考點：forty 沒有 u，千萬別寫成 fourty！"},{"word":"fifty","audio_url":"","image_url":"","pos":"n.","zh":"五十 / 50","forms":"50|數字","example_en":"It's four fifty!","example_zh":"四點五十分了！","phonics":"i 發「ㄧ」","fake_pron":"ㄈ-ㄧ-ㄈ-ㄉ-ㄧ","mnemonic":"50 是 fifty，重音在第一個音節。"},{"word":"sixty","audio_url":"","image_url":"","pos":"n.","zh":"六十 / 60","forms":"60|數字","example_en":"There are sixty minutes in an hour.","example_zh":"一小時有六十分鐘。","phonics":"i 發「ㄧ」","fake_pron":"ㄙ-ㄧ-ㄍ-ㄙ-ㄉ-ㄧ","mnemonic":"six + ty = sixty。"},{"word":"seventy","audio_url":"","image_url":"","pos":"n.","zh":"七十 / 70","forms":"70|數字","example_en":"Seventy is after sixty.","example_zh":"七十在六十之後。","phonics":"e 發「ㄝ」","fake_pron":"ㄙ-ㄝ-v-ㄣ-ㄉ-ㄧ","mnemonic":"seven + ty = seventy。"},{"word":"eighty","audio_url":"","image_url":"","pos":"n.","zh":"八十 / 80","forms":"80|數字","example_en":"Eighty is 80.","example_zh":"八十是 80。","phonics":"eigh 發「ㄟ」","fake_pron":"ㄟ-ㄉ-ㄧ","mnemonic":"eight + y = eighty。"},{"word":"ninety","audio_url":"","image_url":"","pos":"n.","zh":"九十 / 90","forms":"90|數字","example_en":"Ninety comes before one hundred.","example_zh":"九十在一百之前。","phonics":"i_e 發「ㄞ」","fake_pron":"ㄋ-ㄞ-n-ㄉ-ㄧ","mnemonic":"nine + ty = ninety (保留 e)。"},{"word":"time","audio_url":"","image_url":"","pos":"n.","zh":"時間/幾點","forms":"times|次數","example_en":"What time is it?","example_zh":"現在幾點了？","phonics":"i_e 發長母音「ㄞ」","fake_pron":"ㄊ-ㄞ-ㄇ","mnemonic":"時間很寶貴，What time is it 是問時間核心。"},{"word":"o'clock","audio_url":"","image_url":"","pos":"adv.","zh":"...點鐘(整點)","forms":"clock|時鐘","example_en":"It's four o'clock.","example_zh":"現在是四點整。","phonics":"o 發「ㄜ」","fake_pron":"ㄜ-ㄎ-ㄌ-ㄚ-ㄎ","mnemonic":"整點時間後面加上 o'clock。"},{"word":"go back home","audio_url":"","image_url":"","pos":"phrase","zh":"回家","forms":"go home|回家","example_en":"We must go back home.","example_zh":"我們必須回家了。","phonics":"a_e 發「ㄟ」, o_e 發「ㄡ」","fake_pron":"ㄍ-ㄡ ㄅ-ㄞ-ㄎ ㄏ-ㄡ-ㄇ","mnemonic":"放學或時間到了該回家 (go back home)。"},{"word":"bell","audio_url":"","image_url":"","pos":"n.","zh":"鐘聲/鈴聲","forms":"school bell|下課鐘聲","example_en":"It's the school bell.","example_zh":"那是下課/放學鐘聲。","phonics":"e 發「ㄝ」","fake_pron":"ㄅ-ㄝ-ㄌ","mnemonic":"下課鐘聲叮叮響 (bell)。"},{"word":"routine","audio_url":"","image_url":"","pos":"n.","zh":"日常作息/常規","forms":"routines|作息(複數)","example_en":"Which routine is better?","example_zh":"哪一種作息比較好？","phonics":"ou 發「u」, i_e 發「ㄧ」","fake_pron":"ㄖ-u-ㄊ-ㄧ-n","mnemonic":"規律良好的日常作息 (routine) 讓你健康。"},{"word":"AM","audio_url":"","image_url":"","pos":"n./abbr.","zh":"上午","forms":"a.m.|縮寫寫法","example_en":"It's 10:25 AM.","example_zh":"現在是上午 10:25。","phonics":"字母讀音","fake_pron":"ㄟ-ㄝ-ㄇ","mnemonic":"AM 代表午夜 12 點到中午 12 點前。"},{"word":"PM","audio_url":"","image_url":"","pos":"n./abbr.","zh":"下午/晚上","forms":"p.m.|縮寫寫法","example_en":"It's 3:50 PM.","example_zh":"現在是下午 3:50。","phonics":"字母讀音","fake_pron":"ㄆ-ㄧ-ㄝ-ㄇ","mnemonic":"PM 代表中午 12 點到午夜 12 點前。"},{"word":"London","audio_url":"","image_url":"","pos":"n./city","zh":"倫敦","forms":"London|倫敦","example_en":"It's 12:00 PM in London.","example_zh":"倫敦現在是中午 12 點。","phonics":"專有名詞","fake_pron":"ㄌ-ㄚ-n-ㄉ-ㄣ","mnemonic":"英國首都倫敦 (London)，時區比台灣慢。"},{"word":"Tokyo","audio_url":"","image_url":"","pos":"n./city","zh":"東京","forms":"Tokyo|東京","example_en":"What time is it in Tokyo?","example_zh":"東京現在幾點？","phonics":"專有名詞","fake_pron":"ㄊ-ㄡ-ㄎ-ㄧ-ㄡ","mnemonic":"日本首都東京 (Tokyo)，時區比台灣快一小時。"},{"word":"pencil","audio_url":"","image_url":"","pos":"n.","zh":"鉛筆","forms":"pencils|鉛筆(複數)","example_en":"Is this your pencil?","example_zh":"這是你的鉛筆嗎？","phonics":"c 發「ㄙ」, il 發「ㄜ-ㄌ」","fake_pron":"ㄆ-ㄝ-ㄣ-ㄙ-ㄡ","mnemonic":"鉛筆 (pencil) 寫字尖尖的，削削筆芯好寫字。"},{"word":"eraser","audio_url":"","image_url":"","pos":"n.","zh":"橡皮擦","forms":"erasers|橡皮擦(複數)","example_en":"Is this your eraser?","example_zh":"這是你的橡皮擦嗎？","phonics":"s 發「ㄗ」, er 發「ㄦ」","fake_pron":"ㄧ-ㄖ-ㄟ-ㄙ-ㄦ","mnemonic":"橡皮擦 (eraser) 字首發長音「ㄧ」，把錯字擦乾淨。"},{"word":"ruler","audio_url":"","image_url":"","pos":"n.","zh":"尺","forms":"rulers|尺(複數)","example_en":"It's my ruler.","example_zh":"它是我的尺。","phonics":"u 發「u」, er 發「ㄦ」","fake_pron":"ㄖ-u-ㄌ-ㄦ","mnemonic":"拿尺 (ruler) 畫直線，量長度好方便。"},{"word":"marker","audio_url":"","image_url":"","pos":"n.","zh":"彩色筆/白板筆/馬克筆","forms":"markers|彩色筆(複數)","example_en":"Is this your marker?","example_zh":"這是你的彩色筆嗎？","phonics":"ar 發「ㄚ」, er 發「ㄦ」","fake_pron":"ㄇ-ㄚ-ㄎ-ㄦ","mnemonic":"彩色筆 (marker) 畫出鮮豔色彩，寫白板超清楚。"},{"word":"pen","audio_url":"","image_url":"","pos":"n.","zh":"原子筆/鋼筆","forms":"pens|原子筆(複數)","example_en":"Yes, it's my pen.","example_zh":"是的，它是我的原子筆。","phonics":"e 發「ㄝ」","fake_pron":"ㄆ-ㄝ-ㄣ","mnemonic":"原子筆 (pen) 的 e 發 ㄝ，拿筆寫作業好認真。"},{"word":"book","audio_url":"","image_url":"","pos":"n.","zh":"書/書本","forms":"books|書本(複數)","example_en":"Is this your book?","example_zh":"這是你的書嗎？","phonics":"oo 發短母音「u」","fake_pron":"ㄅ-u-ㄎ","mnemonic":"書本 (book) 的 oo 發短音 u，打開故事書看圖畫。"},{"word":"storybook","audio_url":"","image_url":"","pos":"n.","zh":"故事書","forms":"storybooks|故事書(複數)","example_en":"Wow! A storybook.","example_zh":"哇！一本故事書。","phonics":"story + book 複合字","fake_pron":"ㄙ-ㄊ-ㄛ-ㄖ-ㄧ ㄅ-u-ㄎ","mnemonic":"story (故事) 加 book (書) 就是有趣的故事書。"},{"word":"honest","audio_url":"","image_url":"","pos":"adj.","zh":"誠實的","forms":"honesty|誠實(名詞)","example_en":"Be honest, please.","example_zh":"請保持誠實。","phonics":"h 不發音！o 發「ㄚ」","fake_pron":"ㄚ-ㄋ-ㄧ-ㄙ-ㄊ","mnemonic":"⚠️ 重要考點：honest 字首的 h 是啞巴字母不發音！"},{"word":"dream","audio_url":"","image_url":"","pos":"n./v.","zh":"夢境/做夢","forms":"dreams|夢境(複數)","example_en":"Phew! It's just a dream.","example_zh":"呼！只是一場夢啊。","phonics":"ea 發長母音「ㄧ」","fake_pron":"ㄉ-ㄖ-ㄧ-ㄇ","mnemonic":"做了一個奇妙的夢 (dream)，醒來摸摸胸口鬆口氣。"},{"word":"Lost and Found","audio_url":"","image_url":"","pos":"n. phr.","zh":"失物招領處","forms":"lost|遺失的;found|找到的","example_en":"Take it to the Lost and Found.","example_zh":"把它送到失物招領處吧。","phonics":"lost + and + found","fake_pron":"ㄌ-ㄛ-ㄙ-ㄊ ㄢ-ㄉ ㄈ-ㄠ-ㄣ-ㄉ","mnemonic":"撿到東西送到失物招領處 (Lost and Found)。"},{"word":"in","audio_url":"","image_url":"","pos":"prep.","zh":"在...裡面","forms":"into|進入","example_en":"The cat is in the box.","example_zh":"小貓在盒子裡面。","phonics":"i 發短母音「ㄧ」","fake_pron":"ㄧ-ㄣ","mnemonic":"在內部或容器裡面用 in。"},{"word":"on","audio_url":"","image_url":"","pos":"prep.","zh":"在...上面","forms":"onto|到...之上","example_en":"The book is on the desk.","example_zh":"書本在書桌上面。","phonics":"o 發短母音「ㄚ」","fake_pron":"ㄚ-ㄣ","mnemonic":"在物體表面接觸上方用 on。"},{"word":"under","audio_url":"","image_url":"","pos":"prep.","zh":"在...下面/底下","forms":"below|在...下方","example_en":"It's under the chair.","example_zh":"它在椅子底下。","phonics":"u 發短母音「ㄚ」","fake_pron":"ㄚ-ㄣ-ㄉ-ㄦ","mnemonic":"在物體垂直下方或遮蔽處用 under。"},{"word":"box","audio_url":"","image_url":"","pos":"n.","zh":"盒子/箱子","forms":"boxes|盒子(複數)","example_en":"The cat is in the box.","example_zh":"貓咪在盒子裡。","phonics":"o 發短母音「ㄚ」","fake_pron":"ㄅ-ㄚ-ㄎ-ㄙ","mnemonic":"四四方方的盒子、箱子叫 box。"},{"word":"chair","audio_url":"","image_url":"","pos":"n.","zh":"椅子","forms":"chairs|椅子(複數)","example_en":"Sit on the chair.","example_zh":"坐在椅子上。","phonics":"air 發「ㄝ-ㄦ」","fake_pron":"ㄑ-ㄝ-ㄦ","mnemonic":"有椅背可以坐的椅子叫 chair。"},{"word":"desk","audio_url":"","image_url":"","pos":"n.","zh":"書桌/辦公桌","forms":"desks|書桌(複數)","example_en":"Get under the desk.","example_zh":"進到書桌底下。","phonics":"e 發短母音「ㄝ」","fake_pron":"ㄉ-ㄝ-ㄙ-ㄎ","mnemonic":"上課讀書寫字用的書桌叫 desk。"},{"word":"schoolbag","audio_url":"","image_url":"","pos":"n.","zh":"書包","forms":"schoolbags|書包(複數)","example_en":"Where's my schoolbag?","example_zh":"我的書包在哪裡？","phonics":"school + bag 複合字","fake_pron":"ㄙ-ㄍ-u-ㄌ-ㄅ-ㄞ-ㄍ","mnemonic":"上學背的書包叫 schoolbag。"},{"word":"earthquake drill","audio_url":"","image_url":"","pos":"n. phr.","zh":"地震演習","forms":"earthquake|地震;drill|演習","example_en":"We have an earthquake drill.","example_zh":"我們進行地震演習。","phonics":"綜合拼讀","fake_pron":"ㄦ-ㄙ-ㄎ-ㄨ-ㄟ-ㄎ ㄉ-ㄖ-ㄧ-ㄌ","mnemonic":"校園防災必備：地震演習 (earthquake drill)。"},{"word":"take cover","audio_url":"","image_url":"","pos":"phrase","zh":"尋找掩護","forms":"cover|遮蓋/掩護","example_en":"Please take cover.","example_zh":"請就地尋找掩護。","phonics":"a_e 發「ㄟ」","fake_pron":"ㄊ-ㄟ-g ㄎ-ㄚ-v-ㄦ","mnemonic":"地震發生時保護頭部、尋找掩護。"},{"word":"Drop","audio_url":"","image_url":"","pos":"v./imperative","zh":"趴下！","forms":"drops|趴下(單三)","example_en":"Drop! Cover! Hold on!","example_zh":"趴下！掩護！穩住！","phonics":"o 發短母音「ㄚ」","fake_pron":"ㄉ-ㄖ-ㄚ-ㄆ","mnemonic":"地震避難第一步：身體趴下降低重心。"},{"word":"Cover","audio_url":"","image_url":"","pos":"v./imperative","zh":"掩護！","forms":"covers|掩護(單三)","example_en":"Cover your head.","example_zh":"保護遮掩你的頭頸部。","phonics":"o 發「ㄚ」","fake_pron":"ㄎ-ㄚ-v-ㄦ","mnemonic":"地震避難第二步：躲在桌下掩護頭部。"},{"word":"Hold on","audio_url":"","image_url":"","pos":"v. phr./imperative","zh":"穩住！/抓住！","forms":"hold|握住","example_en":"Hold on to the desk leg.","example_zh":"緊緊抓住桌腳穩住身體。","phonics":"o 發長母音「ㄡ」","fake_pron":"ㄏ-ㄡ-ㄌ-ㄉ ㄚ-ㄣ","mnemonic":"地震避難第三步：穩住抓住桌腳。"},{"word":"go bag","audio_url":"","image_url":"","pos":"n. phr.","zh":"緊急避難包/救難包","forms":"bags|包包(複數)","example_en":"What's in the go bag?","example_zh":"避難包裡面有什麼？","phonics":"go + bag","fake_pron":"ㄍ-ㄡ ㄅ-ㄞ-ㄍ","mnemonic":"平時備妥、災難時抓了就跑的緊急避難包。"},{"word":"first aid kit","audio_url":"","image_url":"","pos":"n. phr.","zh":"急救箱/醫藥包","forms":"kits|急救箱(複數)","example_en":"Where is the first aid kit?","example_zh":"急救箱在哪裡？","phonics":"first aid + kit","fake_pron":"ㄈ-ㄦ-ㄙ-ㄊ ㄟ-ㄉ ㄎ-ㄧ-ㄊ","mnemonic":"包含紗布、優碘等藥品的急救箱。"},{"word":"flashlight","audio_url":"","image_url":"","pos":"n.","zh":"手電筒","forms":"flashlights|手電筒(複數)","example_en":"Turn on the flashlight.","example_zh":"打開手電筒照亮。","phonics":"flash + light 複合字","fake_pron":"ㄈ-ㄌ-ㄞ-ㄕ-ㄌ-ㄞ-ㄊ","mnemonic":"停電或災難時照明必備手電筒。"},{"word":"radio","audio_url":"","image_url":"","pos":"n.","zh":"收音機","forms":"radios|收音機(複數)","example_en":"Listen to the radio for news.","example_zh":"聽收音機了解最新災情。","phonics":"a 發「ㄟ」, o 發「ㄡ」","fake_pron":"ㄖ-ㄟ-ㄉ-ㄧ-ㄡ","mnemonic":"斷訊時接收官方防災廣播的收音機。"},{"word":"Halloween","audio_url":"","image_url":"","pos":"n./festival","zh":"萬聖節","forms":"Happy Halloween!|萬聖節快樂","example_en":"Happy Halloween!","example_zh":"萬聖節快樂！","phonics":"ee 發長母音「ㄧ」","fake_pron":"ㄏ-ㄞ-ㄌ-ㄡ-ㄨ-ㄧ-ㄣ","mnemonic":"每年 10 月 31 日小朋友扮裝要糖果的節日。"},{"word":"trick or treat","audio_url":"","image_url":"","pos":"phrase","zh":"不給糖就搗蛋","forms":"trick-or-treating|要糖果活動","example_en":"Let's go trick-or-treating!","example_zh":"我們一起去不給糖就搗蛋吧！","phonics":"i 發「ㄧ」, ea 發「ㄧ」","fake_pron":"ㄊ-ㄖ-ㄧ-ㄎ ㄛ ㄊ-ㄖ-ㄧ-ㄊ","mnemonic":"小朋友萬聖節敲門要糖果最經典的口號。"},{"word":"ghost","audio_url":"","image_url":"","pos":"n.","zh":"鬼魂/幽靈","forms":"ghosts|鬼魂(複數)","example_en":"Look! It's a ghost.","example_zh":"看！是一隻幽靈。","phonics":"gh 發「ㄍ」, o 發「ㄡ」","fake_pron":"ㄍ-ㄡ-ㄙ-ㄊ","mnemonic":"披著白床單浮在空中的幽靈 (ghost)。"},{"word":"jack-o'-lantern","audio_url":"","image_url":"","pos":"n.","zh":"南瓜燈","forms":"jack-o'-lanterns|南瓜燈(複數)","example_en":"I make a jack-o'-lantern.","example_zh":"我做了一個南瓜燈。","phonics":"複合字","fake_pron":"ㄐ-ㄞ-ㄎ ㄛ ㄌ-ㄞ-ㄣ-ㄊ-ㄦ-ㄣ","mnemonic":"在南瓜上刻出搞怪五官並點蠟燭的南瓜燈。"},{"word":"mummy","audio_url":"","image_url":"","pos":"n.","zh":"木乃伊","forms":"mummies|木乃伊(複數)","example_en":"The mummy is walking.","example_zh":"木乃伊正在走路。","phonics":"u 發短音「ㄚ」","fake_pron":"ㄇ-ㄚ-ㄇ-ㄧ","mnemonic":"全身纏滿白色繃帶的古埃及木乃伊。"},{"word":"vampire","audio_url":"","image_url":"","pos":"n.","zh":"吸血鬼","forms":"vampires|吸血鬼(複數)","example_en":"You're a vampire.","example_zh":"你扮成吸血鬼。","phonics":"i_e 發長母音「ㄞ」","fake_pron":"v-ㄞ-ㄇ-ㄆ-ㄞ-ㄦ","mnemonic":"長著尖牙齒、穿著黑色披風的吸血鬼。"},{"word":"witch","audio_url":"","image_url":"","pos":"n.","zh":"女巫","forms":"witches|女巫(複數)","example_en":"She's a witch.","example_zh":"她扮成女巫。","phonics":"tch 發「ㄑ」","fake_pron":"ㄨ-ㄧ-ㄑ","mnemonic":"戴著尖帽子、騎著掃把飛天的女巫。"},{"word":"degrees Celsius","audio_url":"","image_url":"","pos":"n. phr.","zh":"攝氏溫度","forms":"°C|符號寫法","example_en":"It's twenty-five degrees Celsius.","example_zh":"現在是攝氏 25 度。","phonics":"C 發「ㄙ」","fake_pron":"ㄉ-ㄧ-ㄍ-ㄖ-ㄧ-ㄗ ㄙ-ㄝ-ㄌ-ㄙ-ㄧ-ㄜ-ㄙ","mnemonic":"台灣日常量測氣溫採用的攝氏度數 (°C)。"},{"word":"Big Ben","audio_url":"","image_url":"","pos":"n./prop.","zh":"大笨鐘","forms":"famous clocks|著名時鐘","example_en":"Big Ben is in the UK.","example_zh":"大笨鐘位於英國倫敦。","phonics":"專有名詞","fake_pron":"ㄅ-ㄧ-ㄍ ㄅ-ㄝ-ㄣ","mnemonic":"英國倫敦泰晤士河畔世界著名的巨大報時鐘。"},{"word":"cap","audio_url":"","image_url":"","pos":"n.","zh":"便帽/鴨舌帽","forms":"caps|帽子(複數)","example_en":"Oh, no! My cap!","example_zh":"喔，不！我的鴨舌帽！","phonics":"短母音 a 發「ㄞ」(/æ/)","fake_pron":"ㄎ-ㄞ-ㄆ","mnemonic":"短音 a 發「ㄞ」，大風把 cap 吹跑了。"},{"word":"cape","audio_url":"","image_url":"","pos":"n.","zh":"披風","forms":"capes|披風(複數)","example_en":"He wears a red cape.","example_zh":"他披著紅色披風。","phonics":"長母音 a_e 發「ㄟ」(/eɪ/)","fake_pron":"ㄎ-ㄟ-ㄆ","mnemonic":"cap 加魔法 e 變長音 cape (披風)。"},{"word":"mat","audio_url":"","image_url":"","pos":"n.","zh":"墊子/地墊","forms":"mats|墊子(複數)","example_en":"Sit on the mat.","example_zh":"坐在地墊上。","phonics":"短母音 a 發「ㄞ」(/æ/)","fake_pron":"ㄇ-ㄞ-ㄊ","mnemonic":"短音 a 發「ㄞ」，鋪在地上的 mat。"},{"word":"mate","audio_url":"","image_url":"","pos":"n.","zh":"夥伴/同伴","forms":"mates|同伴(複數)","example_en":"He is my classmate and mate.","example_zh":"他是我的同學與夥伴。","phonics":"長母音 a_e 發「ㄟ」(/eɪ/)","fake_pron":"ㄇ-ㄟ-ㄊ","mnemonic":"mat 加魔法 e 變長音 mate (夥伴)。"},{"word":"pet","audio_url":"","image_url":"","pos":"n.","zh":"寵物","forms":"pets|寵物(複數)","example_en":"I have a cute pet.","example_zh":"我有一隻可愛的寵物。","phonics":"短母音 e 發「ㄝ」(/ɛ/)","fake_pron":"ㄆ-ㄝ-ㄊ","mnemonic":"短音 e 發「ㄝ」，家裡養的小寵物 (pet)。"},{"word":"Pete","audio_url":"","image_url":"","pos":"n./name","zh":"皮特(人名)","forms":"Peter|彼得","example_en":"I see Pete.","example_zh":"我看見皮特。","phonics":"長母音 e_e/ee 發「ㄧ」(/i/)","fake_pron":"ㄆ-ㄧ-ㄊ","mnemonic":"pet 加魔法 e 變長音 Pete (人名)。"},{"word":"kit","audio_url":"","image_url":"","pos":"n.","zh":"工具包/急救箱","forms":"first aid kit|急救箱","example_en":"Where is the first aid kit?","example_zh":"急救箱在哪裡？","phonics":"短母音 i 發「ㄧ」(/ɪ/)","fake_pron":"ㄎ-ㄧ-ㄊ","mnemonic":"短音 i 發「ㄧ」，kit 是工具包。"},{"word":"kite","audio_url":"","image_url":"","pos":"n.","zh":"風箏","forms":"fly a kite|放風箏","example_en":"Tim can fly a kite.","example_zh":"Tim 會放風箏。","phonics":"長母音 i_e 發「ㄞ」(/aɪ/)","fake_pron":"ㄎ-ㄞ-ㄊ","mnemonic":"kit 加魔法 e 變長音 kite (風箏)。"},{"word":"pin","audio_url":"","image_url":"","pos":"n.","zh":"大頭針/別針","forms":"pins|別針(複數)","example_en":"I need a pin.","example_zh":"我需要一支大頭針。","phonics":"短母音 i 發「ㄧ」(/ɪ/)","fake_pron":"ㄆ-ㄧ-n","mnemonic":"短音 i 發「ㄧ」，pin 是大頭針。"},{"word":"pine","audio_url":"","image_url":"","pos":"n.","zh":"松樹","forms":"pines|松樹(複數)","example_en":"Ride a bike to the pine.","example_zh":"騎腳踏車到松樹那裡。","phonics":"長母音 i_e 發「ㄞ」(/aɪ/)","fake_pron":"ㄆ-ㄞ-n","mnemonic":"pin 加魔法 e 變長音 pine (松樹)。"},{"word":"win","audio_url":"","image_url":"","pos":"v.","zh":"獲勝/贏","forms":"wins|獲勝(單三)","example_en":"We win the game!","example_zh":"我們贏了比賽！","phonics":"短母音 i 發「ㄧ」(/ɪ/)","fake_pron":"ㄨ-ㄧ-n","mnemonic":"短音 i 發「ㄧ」，win 是獲勝。"},{"word":"wine","audio_url":"","image_url":"","pos":"n.","zh":"葡萄酒/紅酒","forms":"wines|葡萄酒(複數)","example_en":"Red wine is made from grapes.","example_zh":"紅酒是由葡萄製成的。","phonics":"長母音 i_e 發「ㄞ」(/aɪ/)","fake_pron":"ㄨ-ㄞ-n","mnemonic":"win 加魔法 e 變長音 wine (葡萄酒)。"},{"word":"hop","audio_url":"","image_url":"","pos":"v.","zh":"單腳跳/跳躍","forms":"hops|單腳跳(單三)","example_en":"Hop over the cone.","example_zh":"跳過圓錐體。","phonics":"短母音 o 發「ㄚ」(/ɑ/)","fake_pron":"ㄏ-ㄚ-ㄆ","mnemonic":"短音 o 嘴巴張大發「ㄚ」，兔子單腳跳 hop。"},{"word":"hope","audio_url":"","image_url":"","pos":"v./n.","zh":"希望","forms":"hopes|希望(複數/單三)","example_en":"I hope so.","example_zh":"我希望如此。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄏ-ㄡ-ㄆ","mnemonic":"hop 加魔法 e 變長音 hope (希望)。"},{"word":"cod","audio_url":"","image_url":"","pos":"n.","zh":"鱈魚","forms":"cods|鱈魚(複數)","example_en":"The cod swims fast.","example_zh":"鱈魚游得很快。","phonics":"短母音 o 發「ㄚ」(/ɑ/)","fake_pron":"ㄎ-ㄚ-ㄉ","mnemonic":"短音 o 發「ㄚ」，深海美味鱈魚 cod。"},{"word":"code","audio_url":"","image_url":"","pos":"n.","zh":"密碼/代碼","forms":"codes|密碼(複數)","example_en":"Enter the secret code.","example_zh":"請輸入通關密碼。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄎ-ㄡ-ㄉ","mnemonic":"cod 加魔法 e 變長音 code (密碼)。"},{"word":"not","audio_url":"","image_url":"","pos":"adv.","zh":"不/不是","forms":"no|不","example_en":"No, it is not.","example_zh":"不，它不是。","phonics":"短母音 o 發「ㄚ」(/ɑ/)","fake_pron":"ㄋ-ㄚ-ㄊ","mnemonic":"短音 o 發「ㄚ」，否定詞 not。"},{"word":"note","audio_url":"","image_url":"","pos":"n.","zh":"便條/筆記","forms":"notes|筆記(複數)","example_en":"Write a note.","example_zh":"寫一張便條紙。","phonics":"長母音 o_e 發「ㄡ」(/oʊ/)","fake_pron":"ㄋ-ㄡ-ㄊ","mnemonic":"not 加魔法 e 變長音 note (筆記)。"},{"word":"cub","audio_url":"","image_url":"","pos":"n.","zh":"(獅、熊等)幼獸","forms":"cubs|幼獸(複數)","example_en":"Look at the lion cub.","example_zh":"看那隻小獅子幼獸。","phonics":"短母音 u 發「ㄚ」(/ʌ/)","fake_pron":"ㄎ-ㄚ-ㄅ","mnemonic":"短音 u 發「ㄚ」，熊或獅子的小寶寶叫 cub。"},{"word":"cube","audio_url":"","image_url":"","pos":"n.","zh":"立方體/魔術方塊","forms":"cubes|立方體(複數)","example_en":"Solve the Rubik's cube.","example_zh":"解開魔術方塊。","phonics":"長母音 u_e 發「ㄧu」(/ju/)","fake_pron":"ㄎ-ㄧ-u-ㄅ","mnemonic":"cub 加魔法 e 變長音 cube (立方體)。"},{"word":"cut","audio_url":"","image_url":"","pos":"v.","zh":"剪/切","forms":"cuts|剪切(單三)","example_en":"Cut the paper, please.","example_zh":"請把紙張剪開。","phonics":"短母音 u 發「ㄚ」(/ʌ/)","fake_pron":"ㄎ-ㄚ-ㄊ","mnemonic":"短音 u 發「ㄚ」，用剪刀切剪叫 cut。"},{"word":"cute","audio_url":"","image_url":"","pos":"adj.","zh":"可愛的","forms":"cuter|更可愛","example_en":"The rabbit is very cute.","example_zh":"那隻兔子非常可愛。","phonics":"長母音 u_e 發「ㄧu」(/ju/)","fake_pron":"ㄎ-ㄧ-u-ㄊ","mnemonic":"cut 加魔法 e 變長音 cute (可愛的)。"},{"word":"duck","audio_url":"","image_url":"","pos":"n.","zh":"鴨子","forms":"ducks|鴨子(複數)","example_en":"A duck sings a tune.","example_zh":"一隻鴨子哼著旋律。","phonics":"短母音 u 發「ㄚ」(/ʌ/)","fake_pron":"ㄉ-ㄚ-ㄎ","mnemonic":"短音 u 發「ㄚ」，黃色小鴨 duck。"},{"word":"duke","audio_url":"","image_url":"","pos":"n.","zh":"公爵","forms":"dukes|公爵(複數)","example_en":"The duke lives in a castle.","example_zh":"公爵住在城堡裡。","phonics":"長母音 u_e 發「u」(/u/)","fake_pron":"ㄉ-u-ㄎ","mnemonic":"duck 變為長音 duke (英國貴族公爵)。"},{"word":"tub","audio_url":"","image_url":"","pos":"n.","zh":"浴缸/盆子","forms":"tubs|浴缸(複數)","example_en":"Wash the dog in the tub.","example_zh":"在浴缸裡幫小狗洗澡。","phonics":"短母音 u 發「ㄚ」(/ʌ/)","fake_pron":"ㄊ-ㄚ-ㄅ","mnemonic":"短音 u 發「ㄚ」，洗澡的大澡盆 tub。"},{"word":"tube","audio_url":"","image_url":"","pos":"n.","zh":"管子/軟管","forms":"tubes|管子(複數)","example_en":"A tube of toothpaste.","example_zh":"一條牙膏管。","phonics":"長母音 u_e 發「u」(/u/)","fake_pron":"ㄊ-u-ㄅ","mnemonic":"tub 加魔法 e 變長音 tube (管子)。"},{"word":"How's the weather?","audio_url":"","image_url":"","pos":"sentence","zh":"天氣如何？","forms":"How's|How is 縮寫","example_en":"How's the weather? It's sunny.","example_zh":"天氣如何？天氣晴朗。","phonics":"句型詢問","fake_pron":"ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ","mnemonic":"第一課核心問句：詢問天氣現況。"},{"word":"How's the weather in Taipei?","audio_url":"","image_url":"","pos":"sentence","zh":"台北的天氣如何？","forms":"in [City]|在某城市","example_en":"How's the weather in Taipei? It's sunny.","example_zh":"台北的天氣如何？天氣晴朗。","phonics":"地點介系詞 in","fake_pron":"ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ ㄧ-ㄣ ㄊ-ㄞ-ㄅ-ㄟ","mnemonic":"詢問特定城市天氣時，地點前面一定要加 in！"},{"word":"What time is it?","audio_url":"","image_url":"","pos":"sentence","zh":"現在幾點了？","forms":"What time|幾點","example_en":"What time is it? It's four o'clock.","example_zh":"幾點了？四點了。","phonics":"時間核心句型","fake_pron":"ㄨ-ㄚ-ㄊ ㄊ-ㄞ-ㄇ ㄧ-ㄗ ㄧ-ㄊ","mnemonic":"第二課核心問句：詢問現在時間。"},{"word":"It's four fifteen.","audio_url":"","image_url":"","pos":"sentence","zh":"現在是四點十五分。","forms":"15|fifteen","example_en":"It's four fifteen. We must go home.","example_zh":"四點十五分了。我們必須回家。","phonics":"時間表達法","fake_pron":"ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n","mnemonic":"鐘面時間表達法：直接讀「小時 + 分鐘」。"},{"word":"Is this your pencil?","audio_url":"","image_url":"","pos":"sentence","zh":"這是你的鉛筆嗎？","forms":"your|你的","example_en":"Is this your pencil? Yes, it is.","example_zh":"這是你的鉛筆嗎？是的，它是。","phonics":"疑問句倒裝","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ ㄧ-ㄨ-ㄦ ㄆ-ㄝ-ㄣ-ㄙ-ㄡ","mnemonic":"第三課核心問句：確認單數物品的所有權。"},{"word":"Yes, it is.","audio_url":"","image_url":"","pos":"sentence","zh":"是的，它是。","forms":"it|代替單數物","example_en":"Is this your eraser? Yes, it is.","example_zh":"這是你的橡皮擦嗎？是的，它是。","phonics":"肯定答句","fake_pron":"ㄧ-ㄝ-ㄙ ㄧ-ㄊ ㄧ-ㄗ","mnemonic":"⚠️ 答句一定要用代名詞 it，不能說 Yes, this is。"},{"word":"No, it's not.","audio_url":"","image_url":"","pos":"sentence","zh":"不，它不是。","forms":"it's not|縮寫","example_en":"Is this your marker? No, it's not.","example_zh":"這是你的彩色筆嗎？不，它不是。","phonics":"否定答句","fake_pron":"ㄋ-ㄡ ㄧ-ㄊ-ㄙ ㄋ-ㄚ-ㄊ","mnemonic":"否定回答時誠實表達不是自己的物品。"},{"word":"Where's the eraser?","audio_url":"","image_url":"","pos":"sentence","zh":"橡皮擦在哪裡？","forms":"Where's|Where is 縮寫","example_en":"Where's the eraser? It's under the chair.","example_zh":"橡皮擦在哪裡？它在椅子底下。","phonics":"地點問句","fake_pron":"ㄨ-ㄝ-ㄦ-ㄙ ㄗ ㄧ-ㄖ-ㄟ-ㄙ-ㄦ","mnemonic":"第四課核心問句：尋找物品的位置在哪裡。"},{"word":"It's under the chair.","audio_url":"","image_url":"","pos":"sentence","zh":"它在椅子底下。","forms":"under|在...底下","example_en":"Where's the eraser? It's under the chair.","example_zh":"橡皮擦在哪裡？它在椅子底下。","phonics":"空間回答","fake_pron":"ㄧ-ㄊ-ㄙ ㄚ-ㄣ-ㄉ-ㄦ ㄗ ㄑ-ㄝ-ㄦ","mnemonic":"回答物品位置：It's + 介系詞 + the + 家具。"},{"word":"Be quiet.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"請保持安靜。","forms":"quiet|安靜的","example_en":"Be quiet, please.","example_zh":"請保持安靜。","phonics":"課室英語指令","fake_pron":"ㄅ-ㄧ ㄎ-ㄨ-ㄞ-ㄜ-ㄊ","mnemonic":"上課鐘響、老師講課時大家要保持安靜。"},{"word":"Raise your hand.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"舉起你的手。","forms":"hand|手","example_en":"Raise your hand if you know.","example_zh":"如果你知道答案就請舉手。","phonics":"課室英語指令","fake_pron":"ㄖ-ㄟ-ㄗ ㄧ-ㄨ-ㄦ ㄏ-ㄞ-ㄣ-ㄉ","mnemonic":"課堂發言前要先舉手表達尊重。"},{"word":"Go back to your seat.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"回到你的座位。","forms":"seat|座位","example_en":"Go back to your seat, please.","example_zh":"請回座位坐好。","phonics":"課室英語指令","fake_pron":"ㄍ-ㄡ ㄅ-ㄞ-ㄎ ㄊ-u ㄧ-ㄨ-ㄦ ㄙ-ㄧ-ㄊ","mnemonic":"下課活動結束或鐘響時回到座位上。"},{"word":"Show me your homework.","audio_url":"","image_url":"","pos":"classroom sentence","zh":"出示你的作業。","forms":"homework|功課","example_en":"Show me your homework, Kevin.","example_zh":"Kevin，請把作業拿給我看。","phonics":"課室英語指令","fake_pron":"ㄕ-ㄡ ㄇ-ㄧ ㄧ-ㄨ-ㄦ ㄏ-ㄡ-ㄇ-ㄨ-ㄦ-ㄎ","mnemonic":"老師檢查作業時的日常課室指令。"},{"word":"Line up, please.","audio_url":"","image_url":"","pos":"Daily English","zh":"請排隊。","forms":"line up|排隊","example_en":"Line up, please. Let's go to the park.","example_zh":"請排隊。我們去公園吧。","phonics":"生活美語","fake_pron":"ㄌ-ㄞ-n ㄚ-ㄆ ㄆ-ㄌ-ㄧ-ㄗ","mnemonic":"放學、去操場或去戶外活動時集合排隊。"},{"word":"Let's go.","audio_url":"","image_url":"","pos":"Daily English","zh":"我們走吧！","forms":"Let's|我們一起","example_en":"Time to go. Let's go!","example_zh":"時間到了，我們走吧！","phonics":"生活美語","fake_pron":"ㄌ-ㄝ-ㄊ-ㄙ ㄍ-ㄡ","mnemonic":"出發或前往下一個地點時呼朋引伴的用語。"},{"word":"I can't wait.","audio_url":"","image_url":"","pos":"Daily English","zh":"我等不及了！","forms":"can't wait|迫不及待","example_en":"We're going to the theme park. I can't wait!","example_zh":"我們要去主題樂園了。我等不及了！","phonics":"生活美語","fake_pron":"ㄞ ㄎ-ㄞ-ㄣ-ㄊ ㄨ-ㄟ-ㄊ","mnemonic":"⚠️ 考試易錯題：代表興奮期待、迫不及待，絕非「不能在這裡等」！"},{"word":"Time to go home.","audio_url":"","image_url":"","pos":"Daily English","zh":"該回家了。","forms":"Time to|該做...的時候了","example_en":"Oh, it's four o'clock. Time to go home.","example_zh":"噢，已經四點了。該回家了。","phonics":"生活美語","fake_pron":"ㄊ-ㄞ-ㄇ ㄊ-u ㄍ-ㄡ ㄏ-ㄡ-ㄇ","mnemonic":"⚠️ 考試易錯題：課本放學鐘響最標準說法，非 We go back house。"},{"word":"Sorry, I'm late.","audio_url":"","image_url":"","pos":"Daily English","zh":"抱歉，我遲到了。","forms":"late|遲到的","example_en":"Sorry, I'm late, Mom.","example_zh":"媽媽，對不起我回來晚了。","phonics":"禮貌道歉用語","fake_pron":"ㄙ-ㄚ-ㄖ-ㄧ ㄞ-ㄇ ㄌ-ㄟ-ㄊ","mnemonic":"放學晚回家或上課遲到時有禮貌的道歉。"},{"word":"What happened?","audio_url":"","image_url":"","pos":"Daily English","zh":"發生什麼事了？","forms":"happened|發生(過去)","example_en":"You look surprised! What happened?","example_zh":"你看起來好驚訝！發生什麼事了？","phonics":"生活美語關心","fake_pron":"ㄨ-ㄚ-ㄊ ㄏ-ㄞ-ㄆ-ㄣ-ㄉ","mnemonic":"看到同學神情慌張或做惡夢驚醒時的關心金句。"},{"word":"Let me help you.","audio_url":"","image_url":"","pos":"Daily English","zh":"讓我來幫你。","forms":"help|幫助","example_en":"You dropped your books. Let me help you.","example_zh":"你的書掉了，讓我來幫你撿吧。","phonics":"熱心助人美語","fake_pron":"ㄌ-ㄝ-ㄊ ㄇ-ㄧ ㄏ-ㄝ-ㄌ-ㄆ ㄧ-ㄨ","mnemonic":"看到同學需要協助時主動伸出援手的暖心金句。"},{"word":"Watch out!","audio_url":"","image_url":"","pos":"Daily English","zh":"小心！/當心！","forms":"look out|小心","example_en":"Watch out! An earthquake is happening.","example_zh":"小心！地震發生了。","phonics":"警示提醒金句","fake_pron":"ㄨ-ㄚ-ㄑ ㄚ-ㄨ-ㄊ","mnemonic":"提醒他人避開眼前危險的最直接用語。"},{"word":"Give me a hand, please.","audio_url":"","image_url":"","pos":"Daily English","zh":"請幫我一把/拉我一把。","forms":"give a hand|協助","example_en":"I can't stand up. Give me a hand, please.","example_zh":"我站不起來，請拉我一把。","phonics":"求助禮貌美語","fake_pron":"ㄍ-ㄧ-v ㄇ-ㄧ ㄜ ㄏ-ㄞ-ㄣ-ㄉ ㄆ-ㄌ-ㄧ-ㄗ","mnemonic":"需要他人拉一把或共同出力時的道地英文。"},{"word":"【觀念分析】Magic e 魔法字母發音總覽","audio_url":"","image_url":"","pos":"analysis","zh":"Magic e (長短母音轉換總整理)","forms":"a, e, i, o, u|五大母音","example_en":"hop -> hope; cut -> cute; pin -> pine; cap -> cape","example_zh":"跳躍->希望; 剪切->可愛; 別針->松樹; 鴨舌帽->披風","phonics":"母音字母音變規律","fake_pron":"ㄇ-ㄞ-ㄐ-ㄧ-ㄎ ㄧ","mnemonic":"單字字尾出現不發音的魔法 e 時，前方母音由短母音改發為字母本音（長母音）！"},{"word":"【觀念分析】-teen 與 -ty 數字聽力與拼寫對比","audio_url":"","image_url":"","pos":"analysis","zh":"數字字尾規律：-teen (13-19) vs -ty (20-90)","forms":"-teen (13-19); -ty (20-90)","example_en":"thirteen (13) vs thirty (30); fifteen (15) vs fifty (50)","example_zh":"十三 vs 三十; 十五 vs 五十","phonics":"重音位置差異辨析","fake_pron":"ㄊ-ㄧ-n v.s. ㄉ-ㄧ","mnemonic":"1. 13-19 是 -teen，重音在第二音節；2. 20, 30-90 是 -ty，重音在第一音節！"},{"word":"【拼寫防錯】forty (40) 與 fifteen (15) 的拼寫陷阱","audio_url":"","image_url":"","pos":"analysis","zh":"數字拼寫避坑指南","forms":"forty (40); fifteen (15)","example_en":"four (4) and fourteen (14) have 'u', but forty (40) has NO 'u'.","example_zh":"4 和 14 都有 u，但 40 絕對沒有 u！","phonics":"拼寫防錯規則","fake_pron":"ㄈ-ㄛ-ㄉ-ㄧ","mnemonic":"⚠️ 考試最常錯：forty 沒有字母 u！此外 5 (five) 變 15 (fifteen) 和 50 (fifty) 時改為 fif-。"},{"word":"【文法分析】Is this your...? 的代名詞回答規範","audio_url":"","image_url":"","pos":"analysis","zh":"問句指示代名詞轉答句人稱代名詞","forms":"Yes, it is.; No, it's not.","example_en":"Is this your pen? -> Yes, it is. (不可說 Yes, this is)","example_zh":"這是你的筆嗎？是的，它是。","phonics":"文法代名詞替換","fake_pron":"ㄧ-ㄗ ㄗ-ㄧ-ㄙ...","mnemonic":"用 Is this your...? 發問時，回答時必須用代名詞 it 取代該單數物品，絕不可回答 Yes, this is！"},{"word":"【文法分析】Where's... 與三大空間介系詞 (in, on, under)","audio_url":"","image_url":"","pos":"analysis","zh":"空間位置問答與介系詞方位解析","forms":"in|在...裡; on|在...上; under|在...下","example_en":"Where's the cat? -> It's in the box / on the desk / under the chair.","example_zh":"貓咪在哪裡？在盒子裡/在書桌上/在椅子底下。","phonics":"空間方位系統","fake_pron":"ㄧ-ㄣ / ㄚ-ㄣ / ㄚ-ㄣ-ㄉ-ㄦ","mnemonic":"in 是在內部或容器中；on 是與物體表面接觸在上方；under 是在垂直遮蔽下方。"},{"word":"【音節分析】Syllables 音節數量的母音判斷法","audio_url":"","image_url":"","pos":"analysis","zh":"英語音節分類 (Syllable Sort)","forms":"1, 2, 3 syllables","example_en":"1: box, desk, pen; 2: un-der, ru-ler; 3: e-ra-ser, oc-to-pus","example_zh":"1音節: 盒子, 書桌; 2音節: 底下, 尺; 3音節: 橡皮擦, 章魚","phonics":"音節拍手節奏法","fake_pron":"ㄧ-ㄣ ㄐ-ㄧ-ㄝ","mnemonic":"一個母音發音代表一個音節。拍拍手數節奏：box (1拍), under (2拍), eraser (3拍)！"},{"word":"【常識解析】台灣主要城市天氣預報分佈","audio_url":"","image_url":"","pos":"analysis","zh":"課本台灣 7 大城市地理位置與氣象","forms":"Taipei, Yilan, Taichung, Tainan, Chiayi, Kaohsiung, Taitung","example_en":"It's cloudy in Taichung (28°C). It's rainy in Yilan (24°C).","example_zh":"台中多雲(28度)。宜蘭下雨(24度)。","phonics":"地理與英文整合","fake_pron":"ㄊ-ㄞ-ㄨ-ㄢ ㄔ-ㄥ-ㄕ","mnemonic":"北部: Taipei; 東部: Yilan, Taitung; 中部: Taichung; 南部: Tainan, Chiayi, Kaohsiung。"},{"word":"【防災解析】地震黃金自救三步驟與避難包","audio_url":"","image_url":"","pos":"analysis","zh":"地震保命三部曲與緊急避難包五寶","forms":"Drop, Cover, Hold on; Go Bag","example_en":"Earthquake! Drop! Cover! Hold on! Check your go bag.","example_zh":"地震！趴下！掩護！穩住！檢查你的避難包。","phonics":"防災應變常識","fake_pron":"ㄉ-ㄖ-ㄚ-ㄆ ㄎ-ㄚ-v-ㄦ ㄏ-ㄡ-ㄌ-ㄉ","mnemonic":"1. 趴下(Drop) 2. 掩護頭頸(Cover) 3. 穩住抓桌腳(Hold on)；避難包常備水、食物、手電筒、急救箱、收音機。"},{"word":"【錯題重溫】課本第 20 頁示範多雲的城市是？","audio_url":"","image_url":"","pos":"practice","zh":"情境檢測：It's cloudy in _____.","forms":"Taichung|臺中","example_en":"It's cloudy in Taichung. (台中的天氣是多雲的)","example_zh":"台中的天氣是多雲的。","phonics":"城市天氣考點","fake_pron":"ㄊ-ㄞ-ㄑ-ㄨ-ㄥ","mnemonic":"翻面確認：答案是 Taichung！課本特別以台中的天氣預報示範 cloudy。"},{"word":"【錯題重溫】鐘聲響了四點整，放學該回家了英文怎麼說？","audio_url":"","image_url":"","pos":"practice","zh":"生活情境：聽到鐘聲說「該回家了」","forms":"Time to go home.|該回家了","example_en":"Oh, it's four o'clock. Time to go home.","example_zh":"噢，四點了。該回家了。","phonics":"課本故事金句","fake_pron":"ㄊ-ㄞ-ㄇ ㄊ-u ㄍ-ㄡ ㄏ-ㄡ-ㄇ","mnemonic":"翻面確認：答案是「Time to go home.」！絕不能直譯為 We go back house。"},{"word":"【錯題重溫】生活美語「I can't wait.」的正確中文是？","audio_url":"","image_url":"","pos":"practice","zh":"生活美語理解：興奮期待的表達","forms":"我等不及了！|迫不及待","example_en":"We're going to the park. I can't wait!","example_zh":"我們要去公園了。我等不及了！","phonics":"日常生活美語","fake_pron":"ㄞ ㄎ-ㄞ-ㄣ-ㄊ ㄨ-ㄟ-ㄊ","mnemonic":"翻面確認：答案是「我等不及了！/迫不及待」！絕不是「我不能在這裡等」。"},{"word":"【錯題重溫】Tim 與 pine 的母音發音有何不同？","audio_url":"","image_url":"","pos":"practice","zh":"自然發音辨析：短母音 /ɪ/ vs 長母音 /aɪ/","forms":"Tim 短音 /ɪ/; pine 長音 /aɪ/","example_en":"Tim can ride a bike to the pine.","example_zh":"Tim 可以騎腳踏車到松樹那裡。","phonics":"Phonics 辨析","fake_pron":"ㄊ-ㄧ-ㄇ v.s. ㄆ-ㄞ-n","mnemonic":"翻面確認：Tim 發短母音 /ɪ/（ㄧ），pine 帶有魔法 e，發長母音 /aɪ/（ㄞ）！"},{"word":"【錯題重溫】詢問「嘉義的天氣如何？」正確句型是？","audio_url":"","image_url":"","pos":"practice","zh":"句型結構檢測：詢問特定地點天氣","forms":"How's the weather in Chiayi?","example_en":"How's the weather in Chiayi? It's sunny.","example_zh":"嘉義的天氣如何？天氣晴朗。","phonics":"介系詞 in 考點","fake_pron":"ㄏ-ㄠ-ㄙ ㄗ ㄨ-ㄝ-ㄗ-ㄦ ㄧ-ㄣ ㄐ-ㄧ-ㄚ-ㄧ","mnemonic":"翻面確認：正確句型是「How's the weather in Chiayi?」，地點前一定要有 in！"},{"word":"【聽力辨析】15 (fifteen) vs 50 (fifty)","audio_url":"","image_url":"","pos":"practice","zh":"聽力辨析：重音位置與發音區別","forms":"fifteen (15); fifty (50)","example_en":"fif-TEEN (重音在後) vs FIF-ty (重音在前)","example_zh":"15 重音在後 vs 50 重音在前","phonics":"數字聽力難點","fake_pron":"ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n v.s. ㄈ-ㄧ-ㄈ-ㄉ-ㄧ","mnemonic":"翻面檢測：聽到長音 teen 且重音在後是 15；短促 ty 且重音在第一音節是 50！"},{"word":"【母音辨析】hop (單腳跳) vs hope (希望)","audio_url":"","image_url":"","pos":"practice","zh":"聽力辨析：短母音 /ɑ/ vs 長母音 /oʊ/","forms":"hop|單腳跳; hope|希望","example_en":"Hop over the cone. I hope so.","example_zh":"跳過圓錐體。我希望如此。","phonics":"o vs o_e","fake_pron":"ㄏ-ㄚ-ㄆ v.s. ㄏ-ㄡ-ㄆ","mnemonic":"翻面檢測：hop 嘴巴張大發「ㄚ」；hope 嘴唇收圓發長音「ㄡ」！"},{"word":"【母音辨析】cut (剪切) vs cute (可愛的)","audio_url":"","image_url":"","pos":"practice","zh":"聽力辨析：短母音 /ʌ/ vs 長母音 /ju/","forms":"cut|剪切; cute|可愛的","example_en":"Please cut the paper. The rabbit is cute.","example_zh":"請剪紙。兔子很可愛。","phonics":"u vs u_e","fake_pron":"ㄎ-ㄚ-ㄊ v.s. ㄎ-ㄧ-u-ㄊ","mnemonic":"翻面檢測：cut 發短音「ㄚ」；cute 帶有魔法 e，發「ㄧu」！"},{"word":"【拼寫挑戰】數字 40 的正確英文拼寫是？","audio_url":"","image_url":"","pos":"practice","zh":"單字拼寫檢測：易錯數字拼法","forms":"forty|40","example_en":"forty (沒有 u！)","example_zh":"四十是 forty，不可寫 fourty","phonics":"拼寫防錯考題","fake_pron":"ㄈ-ㄛ-ㄉ-ㄧ","mnemonic":"翻面確認：答案是「f-o-r-t-y」！請記住 forty 絕對沒有字母 u！"},{"word":"【情境問答】Where's the cat? (看圖：在盒子裡)","audio_url":"","image_url":"","pos":"practice","zh":"空間位置回答訓練","forms":"It's in the box.","example_en":"Where's the cat? It's in the box.","example_zh":"貓咪在哪裡？它在盒子裡面。","phonics":"位置介系詞練習","fake_pron":"ㄧ-ㄊ-ㄙ ㄧ-ㄣ ㄗ ㄅ-ㄚ-ㄎ-ㄙ","mnemonic":"翻面大聲回答：It's in the box.！"},{"word":"【情境問答】Is this your eraser? (誠實回答：是的)","audio_url":"","image_url":"","pos":"practice","zh":"歸屬問答訓練","forms":"Yes, it is.","example_en":"Is this your eraser? Yes, it is. Thank you.","example_zh":"這是你的橡皮擦嗎？是的，它是。謝謝你。","phonics":"所有權肯定回答","fake_pron":"ㄧ-ㄝ-ㄙ ㄧ-ㄊ ㄧ-ㄗ","mnemonic":"翻面大聲回答：Yes, it is.！代名詞一定要用 it 喔！"},{"word":"【情境問答】What time is it? (看時鐘：4:15)","audio_url":"","image_url":"","pos":"practice","zh":"非整點時間回答訓練","forms":"It's four fifteen.","example_en":"What time is it? It's four fifteen.","example_zh":"現在幾點？現在是四點十五分。","phonics":"時間表達練習","fake_pron":"ㄧ-ㄊ-ㄙ ㄈ-ㄛ ㄈ-ㄧ-ㄈ-ㄊ-ㄧ-n","mnemonic":"翻面大聲回答：It's four fifteen.！先讀小時 4，再讀分鐘 15。"},{"word":"【安全常識】地震發生時的三大自救動作順序是？","audio_url":"","image_url":"","pos":"practice","zh":"校園防災排序挑戰","forms":"Drop -> Cover -> Hold on","example_en":"Drop! Cover! Hold on!","example_zh":"趴下！掩護！穩住！","phonics":"防災自救口訣","fake_pron":"ㄉ-ㄖ-ㄚ-ㄆ ㄎ-ㄚ-v-ㄦ ㄏ-ㄡ-ㄌ-ㄉ","mnemonic":"翻面確認：第一步 Drop (趴下) ➔ 第二步 Cover (掩護頭部) ➔ 第三步 Hold on (穩住抓住桌腳)！"}]}};
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('app-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        let deck = [];
+        let fullDeck = [];
+        let currentDeckTitle = '';
+        let totalCards = 0;
+        let isFlipped = false;
+        let stats = { again: 0, hard: 0, good: 0, easy: 0 };
+
+        const speedModes = [
+            { name: "慢", rate: 0.5 },
+            { name: "一般", rate: 0.7 },
+            { name: "正常", rate: 1.0 }
+        ];
+        let currentSpeedIndex = 1;
+
+        // 字體大小控制陣列（預設：大字，隱藏圖片讓標準文字填滿一頁）
+        const fontSizeModes = [
+            { key: "normal", name: "標準" },
+            { key: "large",  name: "大字" },
+            { key: "xlarge", name: "超大" }
+        ];
+        const FONT_SIZE_KEY = 'ai_flashcard_font_size_v2';
+        let currentFontIndex = 1;
+
+        function applyFontSize(idx) {
+            currentFontIndex = idx;
+            const mode = fontSizeModes[currentFontIndex];
+            document.body.setAttribute('data-font-size', mode.key);
+            const lbl = document.getElementById('fontsize-label');
+            if (lbl) lbl.textContent = mode.name;
+            try { localStorage.setItem(FONT_SIZE_KEY, mode.key); } catch (e) {}
+        }
+
+        function toggleFontSize() {
+            const nextIdx = (currentFontIndex + 1) % fontSizeModes.length;
+            applyFontSize(nextIdx);
+            showToast('🔠 字體大小已切換為：' + fontSizeModes[nextIdx].name);
+        }
+
+        let isAutoPlaying = false;
+        let autoPlayTimer = null;
+        const AUTO_PLAY_FRONT_TIME = 3000;
+        const AUTO_PLAY_BACK_TIME = 12000;
+        const STORAGE_KEY = 'ai_flashcard_save_data_v2';
+
+        let isTTSUnlocked = false;
+        function unlockTTS() {
+            if (!isTTSUnlocked) {
+                try {
+                    if ('speechSynthesis' in window) {
+                        let silentUtterance = new SpeechSynthesisUtterance('');
+                        silentUtterance.volume = 0;
+                        window.speechSynthesis.speak(silentUtterance);
+                    }
+                } catch (e) {}
+                isTTSUnlocked = true;
+                document.removeEventListener('click', unlockTTS);
+                document.removeEventListener('touchstart', unlockTTS);
+            }
+        }
+        document.addEventListener('click', unlockTTS);
+        document.addEventListener('touchstart', unlockTTS);
+
+        function safeGetStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+        function safeSetStorage(obj) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+        }
+        function clearProgress() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+
+        const LESSON_THEMES = {
+            lesson1:    { cls: 'theme-l1',  emoji: '☀️' },
+            lesson2:    { cls: 'theme-l2',  emoji: '⏰' },
+            lesson3:    { cls: 'theme-l3',  emoji: '✏️' },
+            lesson4:    { cls: 'theme-l4',  emoji: '🧭' },
+            review_all: { cls: 'theme-all', emoji: '🏆' }
+        };
+
+        function spawnConfetti(count) {
+            const emojis = ['⭐', '✨', '🎉', '🌟', '💫', '🎈'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'confetti-piece';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const startX = 25 + Math.random() * 50;
+                const startY = 65 + Math.random() * 15;
+                el.style.left = startX + 'vw';
+                el.style.top = startY + 'vh';
+                el.style.setProperty('--dx', ((Math.random() - 0.5) * 220) + 'px');
+                el.style.setProperty('--dy', (-120 - Math.random() * 180) + 'px');
+                el.style.setProperty('--rot', ((Math.random() - 0.5) * 320) + 'deg');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 900);
+            }
+        }
+
+        function renderLessonMenu() {
+            const grid = document.getElementById('lesson-grid');
+            grid.innerHTML = '';
+            Object.keys(BUILTIN_DECKS).forEach(key => {
+                const info = BUILTIN_DECKS[key];
+                const theme = LESSON_THEMES[key] || { cls: 'theme-l1', emoji: '📘' };
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'lesson-btn ' + theme.cls;
+                btn.innerHTML =
+                    '<div class="lesson-left">' +
+                        '<span class="lesson-emoji">' + theme.emoji + '</span>' +
+                        '<div><span class="lesson-title">' + info.title + '</span>' +
+                        '<span class="lesson-sub">' + info.subtitle + '</span></div>' +
+                    '</div>' +
+                    '<span class="lesson-count">' + info.cards.length + ' 題</span>';
+                btn.addEventListener('click', () => loadBuiltinDeck(key));
+                grid.appendChild(btn);
+            });
+        }
+
+        function refreshResumeBanner() {
+            const savedData = safeGetStorage();
+            const panel = document.getElementById('resume-panel');
+            if (savedData && savedData.deck && savedData.deck.length > 0) {
+                const label = savedData.title ? ('「' + savedData.title + '」') : '上次練習';
+                document.getElementById('resume-info').innerHTML =
+                    '📌 偵測到未完成進度：' + label + '，剩餘 <b style="color:var(--btn-again);font-size:1.12em;">' + savedData.deck.length + '</b> 題';
+                panel.style.display = 'block';
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        window.onload = function() {
+            try {
+                const savedFont = localStorage.getItem(FONT_SIZE_KEY);
+                const foundIdx = fontSizeModes.findIndex(m => m.key === savedFont);
+                applyFontSize(foundIdx >= 0 ? foundIdx : 1);
+            } catch (e) {
+                applyFontSize(1);
+            }
+            renderLessonMenu();
+            refreshResumeBanner();
+        };
+
+        function loadBuiltinDeck(key) {
+            const info = BUILTIN_DECKS[key];
+            if (!info || !info.cards || info.cards.length === 0) return;
+            stopAutoPlay();
+            deck = JSON.parse(JSON.stringify(info.cards));
+            fullDeck = JSON.parse(JSON.stringify(info.cards));
+            currentDeckTitle = info.title;
+            startPractice();
+        }
+
+        function goHome() {
+            stopAutoPlay();
+            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+            document.getElementById('card-container').style.display = 'none';
+            document.getElementById('srs-controls').style.display = 'none';
+            document.getElementById('finish-screen').style.display = 'none';
+            document.getElementById('welcome-screen').style.display = 'flex';
+            document.getElementById('btn-home').style.display = 'none';
+            const pb = document.getElementById('progress-bar-wrap'); if (pb) pb.style.display = 'none';
+            document.getElementById('current-deck-badge').style.display = 'none';
+            refreshResumeBanner();
+        }
+
+        function saveProgress() {
+            safeSetStorage({
+                title: currentDeckTitle,
+                deck: deck,
+                fullDeck: fullDeck,
+                totalCards: totalCards,
+                stats: stats
+            });
+        }
+
+        function resumeProgress() {
+            const savedData = safeGetStorage();
+            if (savedData && savedData.deck && savedData.deck.length > 0) {
+                deck = savedData.deck;
+                fullDeck = savedData.fullDeck || [...savedData.deck];
+                currentDeckTitle = savedData.title || '自訂題庫';
+                totalCards = savedData.totalCards;
+                stats = savedData.stats;
+                enterPracticeView();
+                showCard();
+            }
+        }
+
+        function restartProgress() {
+            const savedData = safeGetStorage();
+            if (savedData && savedData.fullDeck && savedData.fullDeck.length > 0) {
+                deck = JSON.parse(JSON.stringify(savedData.fullDeck));
+                fullDeck = JSON.parse(JSON.stringify(savedData.fullDeck));
+                currentDeckTitle = savedData.title || '自訂題庫';
+                totalCards = fullDeck.length;
+                stats = { again: 0, hard: 0, good: 0, easy: 0 };
+                saveProgress();
+                enterPracticeView();
+                showCard();
+            } else {
+                showToast('找不到完整題庫，請點選下方課別開始練習。');
+            }
+        }
+
+        document.getElementById('csv-upload-main').addEventListener('change', function(e) {
+            handleFileUpload(e.target.files[0]);
+            e.target.value = '';
+        });
+
+        function handleFileUpload(file) {
+            if (!file) return;
+            if (file.name && !/\.(csv|txt)$/i.test(file.name)) {
+                showToast('請選取結尾為 .csv 的題庫檔案喔！');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    parseCSV(event.target.result);
+                    currentDeckTitle = file.name.replace(/\.csv$/i, '');
+                    startPractice();
+                } catch (e) {
+                    showToast('檔案解析失敗，請確保是正確的 CSV 格式。');
+                }
+            };
+            reader.readAsText(file, "UTF-8");
+        }
+
+        function enterPracticeView() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('finish-screen').style.display = 'none';
+            document.getElementById('card-container').style.display = 'flex';
+            document.getElementById('btn-home').style.display = 'flex';
+            const badge = document.getElementById('current-deck-badge');
+            if (currentDeckTitle) {
+                badge.textContent = currentDeckTitle;
+                badge.style.display = 'inline-block';
+            }
+        }
+
+        function startPractice() {
+            if (deck.length === 0) {
+                showToast('讀取到的題庫為空，或是格式不符！');
+                return;
+            }
+            totalCards = deck.length;
+            stats = { again: 0, hard: 0, good: 0, easy: 0 };
+            saveProgress();
+            enterPracticeView();
+            showCard();
+        }
+
+        function parseCSV(text) {
+            const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
+            deck = [];
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i].trim()) continue;
+                const row = lines[i].split(/,(?=(?:(?:[^"]*")2)*[^"]*$)/);
+                if (row.length >= 11) {
+                    deck.push({
+                        word: row[0].replace(/^"|"$/g, '').trim(),
+                        audio_url: row[1].replace(/^"|"$/g, '').trim(),
+                        image_url: row[2].replace(/^"|"$/g, '').trim(),
+                        pos: row[3].replace(/^"|"$/g, '').trim(),
+                        zh: row[4].replace(/^"|"$/g, '').trim(),
+                        forms: row[5].replace(/^"|"$/g, '').trim(),
+                        example_en: row[6].replace(/^"|"$/g, '').trim(),
+                        example_zh: row[7].replace(/^"|"$/g, '').trim(),
+                        phonics: row[8].replace(/^"|"$/g, '').trim(),
+                        fake_pron: row[9].replace(/^"|"$/g, '').trim(),
+                        mnemonic: row[10].replace(/^"|"$/g, '').trim()
+                    });
+                }
+            }
+            fullDeck = JSON.parse(JSON.stringify(deck));
+        }
+
+        function preloadImages() {
+            const container = document.getElementById('preload-container');
+            container.innerHTML = '';
+            for (let i = 1; i <= 3 && i < deck.length; i++) {
+                if (deck[i].image_url) {
+                    let img = new Image();
+                    img.src = deck[i].image_url;
+                    container.appendChild(img);
+                }
+            }
+        }
+
+        function toggleSpeed() {
+            currentSpeedIndex = (currentSpeedIndex + 1) % speedModes.length;
+            const currentMode = speedModes[currentSpeedIndex];
+            document.getElementById('speed-label').innerText = currentMode.name;
+            const btn = document.getElementById('speed-label').parentElement;
+            btn.style.color = 'var(--btn-auto)';
+            setTimeout(() => btn.style.color = 'var(--text-sub)', 300);
+            showToast('🔊 語速已切換為「' + currentMode.name + '」');
+        }
+
+        function playAudio(type, textOverride = null) {
+            if (deck.length === 0) return;
+            const currentCard = deck[0];
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                setTimeout(() => {
+                    let textToSpeak = "";
+                    if (textOverride) {
+                        textToSpeak = textOverride;
+                    } else if (type === 'word') {
+                        textToSpeak = currentCard.word;
+                    } else if (type === 'sentence') {
+                        textToSpeak = currentCard.example_en;
+                        if (!textToSpeak || textToSpeak === '無例句') return;
+                    }
+                    if (textToSpeak && textToSpeak.trim() !== '') {
+                        let utterance = new SpeechSynthesisUtterance(textToSpeak);
+                        utterance.lang = 'en-US';
+                        utterance.rate = speedModes[currentSpeedIndex].rate;
+                        window.speechSynthesis.speak(utterance);
+                    }
+                }, 50);
+            } catch (e) {}
+        }
+
+        function showCard() {
+            updateStats();
+            const backView = document.getElementById('back-view');
+            if (backView) backView.scrollTop = 0;
+
+            if (deck.length === 0) {
+                stopAutoPlay();
+                clearProgress();
+                document.getElementById('card-container').style.display = 'none';
+                document.getElementById('srs-controls').style.display = 'none';
+                document.getElementById('finish-msg').textContent = '你已經背完「' + (currentDeckTitle || '本次題庫') + '」所有單字了，太棒了！';
+                document.getElementById('finish-screen').style.display = 'flex';
+                return;
+            }
+
+            isFlipped = false;
+            const currentCard = deck[0];
+            document.getElementById('flashcard').classList.remove('flipped');
+            document.getElementById('word-text').innerText = currentCard.word;
+            document.getElementById('word-zh').innerText = currentCard.zh;
+            document.getElementById('word-pos').innerText = currentCard.pos ? '(' + currentCard.pos + ')' : '';
+
+            const mnemonicBox = document.getElementById('mnemonic-container');
+            let hasMnemonic = false;
+            if (currentCard.phonics && currentCard.phonics !== '無' && currentCard.phonics !== '') {
+                document.getElementById('word-phonics').innerText = '🧩 ' + currentCard.phonics;
+                hasMnemonic = true;
+            } else {
+                document.getElementById('word-phonics').innerText = '';
+            }
+            if (currentCard.fake_pron && currentCard.fake_pron !== '無' && currentCard.fake_pron !== '') {
+                document.getElementById('word-fake-pron').innerText = '🗣️ ' + currentCard.fake_pron;
+                document.getElementById('word-mnemonic').innerText = '📖 ' + currentCard.mnemonic;
+                hasMnemonic = true;
+            } else {
+                document.getElementById('word-fake-pron').innerText = '';
+                document.getElementById('word-mnemonic').innerText = '';
+            }
+            mnemonicBox.style.display = hasMnemonic ? 'flex' : 'none';
+
+            const formsContainer = document.getElementById('word-forms-container');
+            formsContainer.innerHTML = '';
+            if (currentCard.forms && currentCard.forms !== '無' && currentCard.forms !== '') {
+                const synPairs = currentCard.forms.split(';');
+                synPairs.forEach(pair => {
+                    const parts = pair.split('|');
+                    if (parts.length === 2) {
+                        const enText = parts[0];
+                        const zhText = parts[1];
+                        const div = document.createElement('div');
+                        div.className = 'synonym-item';
+                        const btn = document.createElement('button');
+                        btn.className = 'audio-btn small';
+                        btn.innerHTML = '<i class="fa-solid fa-volume-low"></i>';
+                        btn.onclick = (e) => { e.stopPropagation(); playAudio('custom', enText); };
+                        const spanEn = document.createElement('span');
+                        spanEn.className = 'clickable-text synonym-en';
+                        spanEn.innerText = enText;
+                        spanEn.onclick = (e) => { e.stopPropagation(); playAudio('custom', enText); };
+                        const spanZh = document.createElement('span');
+                        spanZh.className = 'synonym-zh';
+                        spanZh.innerText = '(' + zhText + ')';
+                        div.appendChild(btn); div.appendChild(spanEn); div.appendChild(spanZh);
+                        formsContainer.appendChild(div);
+                    }
+                });
+            } else {
+                formsContainer.innerText = '無';
+            }
+
+            document.getElementById('word-example-en').innerText = currentCard.example_en || '無例句';
+            document.getElementById('word-example-zh').innerText = currentCard.example_zh || '';
+
+            const imgEl = document.getElementById('card-img');
+            const makePlaceholder = () => {
+                const safeWord = currentCard.word.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+                const fontSize = safeWord.length > 14 ? 36 : (safeWord.length > 8 ? 48 : 60);
+                const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' rx='16' fill='#f1f5f9'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='${fontSize}' font-weight='bold' fill='#475569'>${safeWord}</text></svg>`;
+                return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+            };
+            if (currentCard.image_url) {
+                imgEl.src = currentCard.image_url;
+                imgEl.onerror = function() { this.src = makePlaceholder(); this.onerror = null; };
+            } else {
+                imgEl.src = makePlaceholder();
+            }
+
+            document.getElementById('srs-controls').style.display = 'none';
+            playAudio('word');
+            preloadImages();
+
+            if (isAutoPlaying) {
+                clearTimeout(autoPlayTimer);
+                autoPlayTimer = setTimeout(() => { flipCard(); }, AUTO_PLAY_FRONT_TIME);
+            }
+        }
+
+        function flipCard() {
+            if (deck.length === 0 || isFlipped) return;
+            isFlipped = true;
+            document.getElementById('flashcard').classList.add('flipped');
+            if (!isAutoPlaying) {
+                document.getElementById('srs-controls').style.display = 'flex';
+            }
+            playAudio('sentence');
+            if (isAutoPlaying) {
+                clearTimeout(autoPlayTimer);
+                autoPlayTimer = setTimeout(() => { handleSRS('good'); }, AUTO_PLAY_BACK_TIME);
+            }
+        }
+
+        function handleSRS(rating) {
+            if (!isFlipped || deck.length === 0) return;
+            const card = deck.shift();
+            stats[rating]++;
+            if (rating === 'again') {
+                deck.splice(Math.min(1, deck.length), 0, card);
+            } else if (rating === 'hard') {
+                deck.splice(Math.floor(deck.length / 2), 0, card);
+            } else if (rating === 'good') {
+                deck.push(card);
+            } else if (rating === 'easy') {
+                spawnConfetti(deck.length === 0 ? 22 : 8);
+            }
+            saveProgress();
+            showCard();
+        }
+
+        function toggleAutoPlay() {
+            if (deck.length === 0) return;
+            const btn = document.getElementById('btn-autoplay');
+            isAutoPlaying = !isAutoPlaying;
+            if (isAutoPlaying) {
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fa-solid fa-circle-pause"></i>';
+                document.getElementById('srs-controls').style.display = 'none';
+                if (!isFlipped) {
+                    playAudio('word');
+                    clearTimeout(autoPlayTimer);
+                    autoPlayTimer = setTimeout(() => { flipCard(); }, AUTO_PLAY_FRONT_TIME);
+                } else {
+                    playAudio('sentence');
+                    clearTimeout(autoPlayTimer);
+                    autoPlayTimer = setTimeout(() => { handleSRS('good'); }, AUTO_PLAY_BACK_TIME);
+                }
+            } else {
+                stopAutoPlay();
+            }
+        }
+
+        function stopAutoPlay() {
+            isAutoPlaying = false;
+            clearTimeout(autoPlayTimer);
+            const btn = document.getElementById('btn-autoplay');
+            btn.classList.remove('active');
+            btn.innerHTML = '<i class="fa-solid fa-circle-play"></i>';
+            if (isFlipped && deck.length > 0) {
+                document.getElementById('srs-controls').style.display = 'flex';
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('stat-remain').innerText = deck.length + '/' + totalCards;
+            document.getElementById('count-again').innerText = stats.again;
+            document.getElementById('count-hard').innerText = stats.hard;
+            document.getElementById('count-good').innerText = stats.good;
+            document.getElementById('count-easy').innerText = stats.easy;
+            const barWrap = document.getElementById('progress-bar-wrap');
+            const barFill = document.getElementById('progress-bar-fill');
+            if (barWrap && barFill) {
+                if (totalCards > 0 && document.getElementById('card-container').style.display !== 'none') {
+                    barWrap.style.display = 'block';
+                    const pct = Math.max(0, Math.min(100, Math.round(((totalCards - deck.length) / totalCards) * 100)));
+                    barFill.style.width = pct + '%';
+                } else {
+                    barWrap.style.display = 'none';
+                }
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (deck.length === 0 || isAutoPlaying) return;
+            if (event.code === 'Space' || event.code === 'Enter') {
+                event.preventDefault();
+                if (!isFlipped) {
+                    flipCard();
+                } else {
+                    playAudio('sentence');
+                }
+            } else if (isFlipped) {
+                if (event.key === '1') handleSRS('again');
+                if (event.key === '2') handleSRS('hard');
+                if (event.key === '3') handleSRS('good');
+                if (event.key === '4') handleSRS('easy');
+            }
+        });
+    </script>
+</body>
+</html>
