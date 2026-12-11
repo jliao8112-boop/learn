@@ -99,6 +99,78 @@
       "span": 1
     },
     {
+      "id": "d_f68f667f",
+      "group": "國小英語",
+      "subgroup": "國小生活主題",
+      "title": "起床與早晨",
+      "subtitle": "",
+      "file": "decks/國小英語/國小生活主題/1_起床與早晨.csv",
+      "count": 24,
+      "emoji": "☀️",
+      "theme": "theme-l1",
+      "span": 1
+    },
+    {
+      "id": "d_6979d42a",
+      "group": "國小英語",
+      "subgroup": "國小生活主題",
+      "title": "校園的一天",
+      "subtitle": "",
+      "file": "decks/國小英語/國小生活主題/2_校園的一天.csv",
+      "count": 24,
+      "emoji": "⏰",
+      "theme": "theme-l2",
+      "span": 1
+    },
+    {
+      "id": "d_375e38d3",
+      "group": "國小英語",
+      "subgroup": "國小生活主題",
+      "title": "美食大集合",
+      "subtitle": "",
+      "file": "decks/國小英語/國小生活主題/3_美食大集合.csv",
+      "count": 24,
+      "emoji": "✏️",
+      "theme": "theme-l3",
+      "span": 1
+    },
+    {
+      "id": "d_b04de555",
+      "group": "國小英語",
+      "subgroup": "國小生活主題",
+      "title": "心情與感受",
+      "subtitle": "",
+      "file": "decks/國小英語/國小生活主題/4_心情與感受.csv",
+      "count": 24,
+      "emoji": "🧭",
+      "theme": "theme-l4",
+      "span": 1
+    },
+    {
+      "id": "d_48f63169",
+      "group": "國小英語",
+      "subgroup": "國小生活主題",
+      "title": "假日去哪玩",
+      "subtitle": "",
+      "file": "decks/國小英語/國小生活主題/5_假日去哪玩.csv",
+      "count": 24,
+      "emoji": "📘",
+      "theme": "theme-l1",
+      "span": 1
+    },
+    {
+      "id": "d_f5b49f5c",
+      "group": "國小英語",
+      "subgroup": "國小生活主題",
+      "title": "生活主題特訓題庫",
+      "subtitle": "",
+      "file": "decks/國小英語/國小生活主題/生活主題特訓題庫.csv",
+      "count": 120,
+      "emoji": "🚀",
+      "theme": "theme-l2",
+      "span": 1
+    },
+    {
       "id": "d_fcf4d305",
       "group": "國小英語",
       "subgroup": "國小總複習",

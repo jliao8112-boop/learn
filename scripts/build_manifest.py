@@ -63,6 +63,23 @@ def group_sort_key(group: str):
     return (3, 999, 9, group)
 
 
+def subgroup_sort_key(subgroup: str):
+    """自然排序子分類：核心單字／編號前綴 → 中文年級學期（三→四→五→六）→ 主題延伸（如 國小生活主題）→ 總複習"""
+    if not subgroup or subgroup == "核心單字":
+        return (0, 0, 0, subgroup or "")
+    m_num = re.match(r"^(\d+)[_\-\s]+(.+)$", subgroup)
+    if m_num:
+        return (0, int(m_num.group(1)), 0, m_num.group(2))
+    if "總複習" in subgroup or subgroup.endswith("複習"):
+        return (4, 999, 9, subgroup)
+    m_zh = re.match(r"^([一二三四五六七八九十])(年級)?([上下])?", subgroup)
+    if m_zh:
+        grade_num = ZH_GRADE_MAP.get(m_zh.group(1), 99)
+        term_num = 0 if m_zh.group(3) == "上" else (1 if m_zh.group(3) == "下" else 2)
+        return (2, grade_num, term_num, subgroup)
+    return (3, 999, 9, subgroup)
+
+
 def item_natural_sort_key(order: int, stem: str, title: str):
     """依檔名前綴編號、中文序數（第一階段 < 第二階段 < 第三階段）、數字前綴（7年級 < 8年級 < 9年級）自然排序"""
     if order < 999:
@@ -190,7 +207,7 @@ def build_manifest_data() -> dict:
     discovered.sort(
         key=lambda x: (
             group_sort_key(x["group"]),
-            group_sort_key(x["subgroup"]),
+            subgroup_sort_key(x["subgroup"]),
             item_natural_sort_key(x["order"], x["stem"], x["title"]),
         )
     )

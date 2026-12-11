@@ -1,0 +1,121 @@
+word,audio_url,image_url,pos,zh,forms,example_en,example_zh,phonics,fake_pron,mnemonic
+morning,,,n.,早上/早安,mornings|早上(複數),"Good morning, sleepyhead! Did you sleep well?",早安，小懶蟲！昨晚睡得好嗎？,or 發「ㄛ」,ㄇ-ㄛ-ㄋ-ㄧ-ㄍ,「摸你」 (morning) 額頭：早上起來摸摸你的額頭，看看有沒有發燒。
+bed,,,n.,床,beds|床(複數),"Get out of bed right now, or you'll be late!",立刻給我下床，不然你就要遲到了！,e 發「ㄝ」,ㄅ-ㄝ-ㄉ,「被」 (bed) 子鋪在床上，賴在床上好溫暖。
+bedroom,,,n.,臥室,bedrooms|臥室(複數),Go back to your bedroom and clean up your toys!,回你的臥室去，把你的玩具收拾乾淨！,oo 發「u」,ㄅ-ㄝ-ㄉ-ㄖ-u-ㄇ,bed (床) + room (房間) = 放床的房間就是臥室。
+bathroom,,,n.,浴室/廁所,bathrooms|浴室(複數),Hurry up! Someone is waiting to use the bathroom.,快一點！有人在等著要用廁所啦。,oo 發「u」,ㄅ-ㄞ-ㄙ-ㄖ-u-ㄇ,bath (洗澡) + room (房間) = 洗澡的房間就是浴室。
+kitchen,,,n.,廚房,kitchens|廚房(複數),Mom is making your favorite fried chicken in the kitchen.,媽媽正在廚房做你最愛吃的炸雞喔。,tch 發「ㄑ」,ㄎ-ㄧ-ㄑ-ㄧ-n,「去親」 (kitchen) 媽媽：去廚房親媽媽一下，謝謝她做飯。
+clock,,,n.,鬧鐘/時鐘,clocks|時鐘(複數),"The alarm clock is ringing! Turn it off, please.",鬧鐘一直在響！請把它關掉啦。,o 發「ㄚ」,ㄎ-ㄌ-ㄚ-g,「可樂」 (clock) 罐倒了：鬧鐘一響，嚇得可樂罐都倒了。
+time,,,n.,時間/該...的時候,times|次數(複數),Wake up! It's time for school.,醒醒呀！上學的時間到囉。,i_e 發「ㄞ」,ㄊ-ㄞ-ㄇ,「彈」 (time) 琴：練習鋼琴的時間到了，快去彈琴。
+wake,,,v.,醒來,wakes|醒來(單三),Wake up! The sun is already shining.,快醒醒！太陽已經曬屁股囉。,a_e 發「ㄟ」,ㄨ-ㄟ-g,「餵客」 (wake) 人：大清早醒來，忙著準備早餐餵客人。
+up,,,adv./prep.,起床/向上,無,Are you up yet? We need to leave in ten minutes.,你起床了沒？我們再過十分鐘就要出發了。,u 發「ㄚ」,ㄚ-ㄆ,「阿婆」 (up) 叫我起床：阿婆大清早叫我起床吃早餐。
+get,,,v.,起床/得到,gets|拿到(單三),It is so hard to get up on cold winter mornings.,在寒冷的冬天早上起床真的太痛苦了。,e 發「ㄝ」,ㄍ-ㄝ-ㄊ,「給」 (get) 他：快點起床，我給你準備了好吃的早餐。
+wash,,,v.,洗/洗滌,washes|洗(單三),Go wash your hands before you touch the food!,拿食物吃之前，先去把你的手洗乾淨！,a 發「ㄚ」,ㄨ-ㄚ-ㄕ,「我洗」 (wash)：我自己洗臉，洗得乾乾淨淨。
+face,,,n.,臉,faces|臉(複數),You have some chocolate sauce on your face.,你臉上沾到巧克力醬了啦。,a_e 發「ㄟ」,ㄈ-ㄟ-ㄙ,「非死」 (face)：臉是面子，不洗臉真是不好看。
+brush,,,n.,刷/牙刷,brushes|刷子(複數),Don't forget to brush your teeth after eating sweet cake.,吃完甜蛋糕後，別忘了去刷牙喔。,u 發「ㄚ」,ㄅ-ㄖ-ㄚ-ㄕ,「不刷」 (brush) 牙：如果不刷牙，牙齒就會長蟲蛀掉。
+milk,,,n.,牛奶,無,"Drink your warm milk, and then go to sleep.",把這杯溫牛奶喝完，然後就乖乖去睡覺。,i 發「ㄧ」,ㄇ-ㄧ-ㄌ-ㄎ,「秒刻」 (milk)：牛奶要趁熱秒刻喝完，營養才最好。
+bread,,,n.,麵包,breads|麵包(複數),Do you want some strawberry jam on your bread?,你的麵包要塗點草莓果醬嗎？,ea 發「ㄝ」,ㄅ-ㄖ-ㄝ-ㄉ,「不來的」 (bread) 麵包：這家麵包店太好吃了，晚來就買不到。
+egg,,,n.,蛋,eggs|蛋(複數),I cooked a soft-boiled egg for your breakfast today.,我今天早餐幫你煮了一顆半熟溫泉蛋喔。,e 發「ㄝ」,ㄝ-ㄍ,「挨個」 (egg) 吃：茶葉蛋太香了，大家挨個排隊買來吃。
+juice,,,n.,果汁,juices|果汁(複數),Be careful! Don't spill the orange juice on your clean shirt.,小心點！別把柳橙汁灑在你乾淨的襯衫上。,ui 發「ㄨ」,ㄐ-ㄨ-ㄙ,「祝賀」 (juice) 乾杯：大家拿著果汁祝賀生日快樂，乾杯！
+breakfast,,,n.,早餐,breakfasts|早餐(複數),Hurry up and eat your breakfast! The bus is waiting.,快點把早餐吃完！校車已經在等了。,ea 發「ㄝ」,ㄅ-ㄖ-ㄝ-ㄎ-ㄈ-ㄜ-ㄙ-ㄊ,break (打破) + fast (禁食) = 打破整晚沒吃東西的狀態，就是早餐。
+jacket,,,n.,夾克/外衣,jackets|夾克(複數),Put on your jacket! It's very chilly outside today.,穿上你的夾克！今天外面非常冷喔。,ck 發「ㄎ」,ㄐ-ㄞ-ㄎ-ㄧ-ㄊ,「這客」 (jacket) 夾克：這件夾克是送給客人的禮物。
+pants,,,n.,褲子,無,"You wore your pants inside out today, silly!",你今天把褲子穿反了啦，小笨蛋！,a 發「ㄞ」,ㄆ-ㄞ-n-ㄊ-ㄙ,「噴子」 (pants) 褲子：這條漂亮的褲子一穿上，大家都噴噴讚賞。
+socks,,,n.,襪子,sock|襪子(單數),Why are your smelly socks on the living room floor?,為什麼你臭烘烘的襪子會丟在客廳地板上？,o 發「ㄚ」,ㄙ-ㄚ-ㄎ-ㄙ,「鯊客」 (socks) 襪子：這雙襪子上有可愛的鯊魚圖案。
+shoe,,,n.,鞋子,shoes|鞋子(複數),Put on your shoes quickly! Let's go to the park.,快點穿上鞋子！我們去公園玩。,oe 發「ㄨ」,ㄕ-ㄨ,「叔」 (shoe) 叔的鞋：叔叔送我一雙漂亮的紅色鞋子。
+late,,,adj./adv.,遲到的,無,Hurry up! We are going to be late for school!,快一點！我們上學要遲到了！,a_e 發「ㄟ」,ㄌ-ㄟ-ㄊ,「累的」 (late) 遲到：因為睡得太累了，結果今天遲到了。
+backpack,,,n.,書包/背包,backpacks|背包(複數),Your backpack is so heavy! What's inside?,你的書包也太重了吧！裡面到底裝了什麼？,a 發「ㄞ」,ㄅ-ㄞ-ㄎ-ㄆ-ㄞ-ㄎ,back (背) + pack (包裹) = 背在背上的包裹，就是書包。
+book,,,n.,書/書本,books|書本(複數),Go read a book instead of playing video games all day.,去讀本書，不要整天都在打電動。,oo 發「ㄨ」,ㄅ-ㄨ-ㄍ,「不可」 (book) 不讀書：小學生不可以一天不讀書。
+pencil,,,n.,鉛筆,pencils|鉛筆(複數),Can you lend me a pencil? I forgot my pencil box.,你可以借我一支鉛筆嗎？我忘了帶筆袋了。,e 發「ㄝ」,ㄆ-ㄝ-ㄣ-ㄙ-ㄛ,「噴手」 (pencil) 鉛筆：鉛筆太好寫了，寫得手都停不下來。
+pen,,,n.,原子筆/鋼筆,pens|筆(複數),You cannot write on this test with a pencil. Use a blue pen.,這次考試不能用鉛筆寫喔，要用藍色原子筆。,e 發「ㄝ」,ㄆ-ㄝ-ㄣ,「噴」 (pen) 水筆：這支原子筆不小心噴出墨水來了。
+bag,,,n.,袋子/包包,bags|書包(複數),I put my lunch box in my yellow school bag.,我把我的便當盒放進我那台黃色的書包裡了。,a 發「ㄞ」,ㄅ-ㄞ-ㄍ,「被蓋」 (bag)：包包拉鍊沒拉，裡面的東西都被蓋住了。
+desk,,,n.,書桌,desks|書桌(複數),There are too many wrappers on your study desk. Clean it up!,你書桌上垃圾也太多了吧，動手整理一下！,e 發「ㄝ」,ㄉ-ㄝ-ㄙ-ㄎ,「得思考」 (desk)：坐在書桌前，寫作業時得認真思考。
+chair,,,n.,椅子,chairs|椅子(複數),Sit properly on your chair! Don't swing back and forth.,在椅子上坐好！不要前後搖來搖去，很危險。,air 發「ㄝㄦ」,ㄑ-ㄝ-ㄦ,「去兒」 (chair) 坐下：去，兒子，乖乖去椅子上坐好。
+eraser,,,n.,橡皮擦,erasers|橡皮擦(複數),Can I use your eraser? I made a spelling mistake.,我可以用你的橡皮擦嗎？我單字拼錯了。,er 發「ㄦ」,ㄧ-ㄖ-ㄟ-ㄙ-ㄦ,「一路刷」 (eraser)：拿橡皮擦一路刷，把寫錯的字全部擦乾淨。
+ruler,,,n.,尺,rulers|尺(複數),Use a ruler to draw a straight line on your paper.,用尺在紙上畫一條直線喔。,u 發「u」,ㄖ-u-ㄌ-ㄦ,「路樂」 (ruler)：用尺在路上畫格子玩跳格子，好快樂。
+teacher,,,n.,老師,teachers|老師(複數),Our English teacher was very proud of us today.,我們英文老師今天對我們讚不絕口喔！,"ea 發「ㄧ」, er 發「ㄦ」",ㄊ-ㄧ-ㄑ-ㄦ,teach (教) + er (人) = 教導大家知識的人，就是老師。
+student,,,n.,學生,students|學生(複數),"Students, please hand in your homework now.",同學們，現在請把你們的作業交上來。,u 發「ㄧu」,ㄙ-ㄉ-u-ㄉ-ㄣ-ㄊ,study (學習) 的人 = 認真學習的人，就是學生。
+library,,,n.,圖書館,libraries|圖書館(複數),You must speak softly because we are in the library.,你必須小聲說話，因為我們現在在圖書館。,i 發「ㄞ」,ㄌ-ㄞ-ㄅ-ㄖ-ㄝ-ㄖ-ㄧ,「來抱理」 (library)：來圖書館抱著大堆書，研究大道理。
+play,,,v./classroom verb,玩耍/打球/玩遊戲,plays|玩(單三),Can I go outside and play with my classmates?,我可以去外面跟同學一起玩嗎？,ay 發「ㄟ」,ㄆ-ㄌ-ㄟ,「陪」 (play) 我玩：放學後，媽媽陪我一起玩積木。
+run,,,v.,跑步,runs|跑步(單三),Stop! Don't run in the school hallway!,停！不要在學校走廊上奔跑！會撞到人。,u 發「ㄚ」,ㄖ-ㄚ-ㄣ,「亂」 (run) 跑：不要在大馬路上亂跑，要走斑馬線。
+jump,,,v.,跳躍,jumps|跳(單三),Look how high I can jump! I can touch the ceiling.,看我能跳多高！我差點能摸到天花板了。,u 發「ㄚ」,ㄐ-ㄚ-ㄇ-ㄆ,「沾潑」 (jump)：跳進水坑裡，泥巴水沾潑得滿身都是。
+sing,,,v./classroom verb,唱歌,sings|唱歌(單三),My sister loves to sing in the shower. It is so loud!,我姐姐很愛在洗澡時唱歌，而且唱得超大聲！,i 發「ㄧ」,ㄙ-ㄧ-n,「行」 (sing) 的歌：你唱歌唱得太棒了，真是太行了！
+draw,,,v./classroom verb,畫畫/繪製,draws|畫畫(單三),"Mom, look at this cute cat I drew in art class today!",媽媽，你看這是我今天在美術課畫的可愛小貓！,aw 發「ㄛ」,ㄉ-ㄖ-ㄛ,「抓」 (draw) 筆畫：用手抓著彩色筆，在紙上開心地畫畫。
+write,,,v./classroom verb,寫字/寫作,writes|寫字(單三),You have to write your name on the test paper first.,你一定要先在試卷上寫上自己的名字喔。,i_e 發「ㄞ」，w不發音,ㄖ-ㄞ-ㄊ,「外特」 (write)：外國特使在條約上寫下他的大名。
+read,,,v./classroom verb,閱讀/讀書,reads|讀書(單三),I read a very funny storybook yesterday.,我昨天讀了一本超級搞笑的故事書。,ea 發「ㄧ」,ㄖ-ㄧ-ㄉ,「路的」 (read) 故事：一邊走路一邊讀書，真是愛讀書的孩子。
+speak,,,v.,說話/講語言,speaks|說話(單三),Our teacher told us to speak only English in class today.,我們老師今天規定我們在課堂上只能說英文。,ea 發「ㄧ」,ㄙ-ㄅ-ㄧ-g,「私奔客」 (speak) 說話：深夜裡的旅客在小聲地說話。
+listen,,,v./classroom verb,聽/傾聽,listens|傾聽(單三),Listen carefully to the instructions before you answer.,作答之前，先仔細聽清楚說明喔。,i 發「ㄧ」，t不發音,ㄌ-ㄧ-ㄙ-n,「理他」 (listen)：老師在說話，你要認真聽、理他才對。
+ask,,,v.,問/詢問,asks|問(單三),"If you don't understand the question, raise your hand and ask.",如果你不懂這題，就舉手問老師。,a 發「ㄞ」,ㄞ-ㄙ-ㄎ,「艾斯」 (ask) 提問：海賊王裡的艾斯常常向大家提問。
+answer,,,v./classroom verb,回答/答案,answers|回答(單三),Do you know the answer to this math question?,你知道這題數學題的答案是什麼嗎？,er 發「ㄦ」,ㄞ-ㄣ-ㄙ-ㄦ,「暗鎖」 (answer)：密室的答案藏在暗鎖裡面，要回答對才能開。
+thank,,,v./n.,感謝/謝謝,thanks|謝謝(複數/動詞單三),Remember to say thank you when someone helps you.,有人幫忙你時，記得要說謝謝喔。,"th 發「ㄙ」/「ㄗ」, a 發「ㄞ」",ㄙ-ㄞ-ㄣ-ㄎ,「三塊」 (thank)：只用三塊錢就買到大玩具，太感謝了。
+door,,,n.,門,doors|門(複數),Please close the door behind you. The air conditioner is on.,請隨手關門。冷氣正開著呢。,oor 發「ㄛ」,ㄉ-ㄛ,「多」 (door) 門：這棟大房子有好多扇美麗的門。
+hungry,,,adj.,肚子餓的,無,"Mom, I'm so hungry! When will dinner be ready?",媽，我肚子好餓喔！晚餐到底什麼時候好？,u 發「ㄚ」,ㄏ-ㄚ-ㄣ-ㄍ-ㄖ-ㄧ,「喊哥」 (hungry) 送飯：肚子餓得直喊哥哥快點拿飯給我吃。
+thirsty,,,adj.,口渴的,無,"I played basketball for two hours, and now I'm super thirsty.",我打了兩個小時籃球，現在喉嚨快渴扁了。,ir 發「ㄦ」,ㄙ-ㄦ-ㄙ-ㄊ-ㄧ,「三十」 (thirsty) 杯水：口渴得不得了，連喝三十杯水才夠。
+eat,,,v.,吃/食用,eats|吃(單三),Don't talk with your mouth full! Eat your food first.,嘴巴塞滿食物時不要講話！先把東西吃下去。,ea 發「ㄧ」,ㄧ-ㄊ,「一特」 (eat) 特好吃：這家餐廳的主廚特製招牌菜特好吃。
+drink,,,v.,喝/飲料,drinks|喝(單三),Remember to drink plenty of water after playing in the hot sun.,在大太陽下玩耍後，記得要多補充喝水喔。,i 發「ㄧ」,ㄉ-ㄖ-ㄧ-n-ㄍ,「抓客」 (drink) 喝酒：酒館老闆拼命抓客人進來喝啤酒。
+lunch,,,n.,午餐,lunches|午餐(複數),"What did you pack in my lunch box today, Mom?",媽媽，你今天在我的便當盒裡裝了什麼午餐呀？,ch 發「ㄑ」,ㄌ-ㄢ-ㄑ,「攔客」 (lunch) 吃午餐：餐廳在門口熱情攔客吃豐盛的午餐。
+dinner,,,n.,晚餐,dinners|晚餐(複數),We always sit together as a family to eat dinner.,我們全家人晚上都會聚在一起吃晚餐。,er 發「ㄦ」,ㄉ-ㄧ-ㄋ-ㄦ,「頂熱」 (dinner)：在頂樓一邊吃熱騰騰的晚餐，一邊看夜景。
+apple,,,n.,蘋果,apples|蘋果(複數),An apple a day keeps the doctor away.,一天一蘋果，醫生遠離我。（常吃水果身體好）,a 發「ㄞ」,ㄞ-ㄆ-ㄛ,「愛剖」 (apple) 蘋果：媽媽最愛剖紅紅甜甜的蘋果分給我吃。
+banana,,,n.,香蕉,bananas|香蕉(複數),Don't throw the banana peel on the floor! Someone will slip.,不要把香蕉皮丟在地上！等一下有人踩到會滑倒。,a 發「ㄚ」/「ㄞ」,ㄅ-ㄋ-ㄞ-ㄋ-ㄚ,「不拿拿」 (banana) 香蕉：弟弟不拿拿別的水果，只拿最香的香蕉。
+orange,,,n./adj.,橘子/柳丁/橙色,無,This orange is so juicy and sweet! Can I have another one?,這顆橘子超多汁又甜！我還可以再吃一顆嗎？,o 發「ㄛ」,ㄛ-ㄖ-ㄣ-ㄐ,「偶臉治」 (orange) 橘子：我臉上長痘痘，多吃橘子就能治好。
+cake,,,n.,蛋糕,cakes|蛋糕(複數),I blew out nine candles on my birthday cake yesterday.,我昨天吹熄了生日蛋糕上的九根蠟燭喔。,a_e 發「ㄟ」,ㄎ-ㄟ-g,「客客」 (cake) 吃蛋糕：來的客人都開心地大口大口吃生日蛋糕。
+pie,,,n.,派/餡餅,pies|派(複數),Mom made a delicious hot apple pie for dessert.,媽媽做了一個超好吃的熱蘋果派當甜點。,ie 發「ㄞ」,ㄆ-ㄞ,「拍」 (pie) 拍手：剛出爐的烤蘋果派香氣撲鼻，大家直拍手。
+jam,,,n.,果醬,jams|果醬(複數),Strawberry jam is my favorite topping for toast.,草莓果醬是我配吐司時最喜歡加的配料了。,a 發「ㄞ」,ㄐ-ㄞ-ㄇ,「這貓」 (jam) 愛果醬：這隻調皮的小貓把果醬抹得滿臉都是。
+water,,,n.,水,無,"Mom, can you put some ice in my water? It's too hot.",媽媽，可以幫我的水加點冰塊嗎？天氣太熱了。,"a 發「ㄛ」, er 發「ㄦ」",ㄨ-ㄛ-ㄊ-ㄦ,「我特」 (water) 渴：跑完步我特渴，好想馬上大口大口喝水。
+tea,,,n.,茶,無,My grandparents like to drink hot tea every afternoon.,我阿公阿嬤每天下午都喜歡喝杯熱茶。,ea 發「ㄧ」,ㄊ-ㄧ,「剃」 (tea) 牙：老爺爺喝完茶之後，最喜歡坐在大樹下剃牙。
+rice,,,n.,米飯/飯,無,I want to eat curry rice for lunch today.,我今天中午想要吃咖哩飯。,i_e 發「ㄞ」,ㄖ-ㄞ-ㄙ,「來司」 (rice) 飯：快來，司機先生！快來吃熱騰騰的白米飯。
+noodle,,,n.,麵條,noodles|麵條(複數),"Be careful when you eat noodles, the soup might splash on your shirt.",吃麵時小心點，湯汁可能會噴到你衣服上喔。,oo 發「u」,ㄋ-u-ㄉ-ㄛ,「怒抖」 (noodle) 吃麵：因為太餓了，一邊生氣一邊發抖地大口吃麵。
+soup,,,n.,湯,soups|湯(複數),Blow on your soup before you drink it. It's burning hot!,喝湯前先吹一吹。湯燙得要命！,ou 發「u」,ㄙ-u-ㄆ,「速」 (soup) 喝湯：喝湯時大聲地「速速速」吸進嘴裡，好美味。
+chicken,,,n.,雞肉/雞,chickens|雞(複數),Can we buy some fried chicken from the night market tonight?,我們今天晚上可以去夜市買一些炸雞嗎？,"ch 發「ㄑ」, i 發「ㄧ」",ㄑ-ㄧ-ㄎ-ㄧ-n,「奇啃」 (chicken) 雞：大家用奇異的姿勢，瘋狂地啃著美味烤雞。
+beef,,,n.,牛肉,beefs|牛肉類(複數),I love the steak my dad cooks. The beef is so soft and tender.,我超愛我爸做的牛排。牛肉又香又嫩。,ee 發「ㄧ」,ㄅ-ㄧ-ㄈ,「必富」 (beef) 牛肉：這家高檔牛肉麵店生意太好，老闆必富。
+pork,,,n.,豬肉,無,My grandmother makes the best braised pork in the world!,我阿嬤做的滷豬肉是全世界最好吃的！,or 發「ㄛ」,ㄆ-ㄛ-g,「跑客」 (pork) 買豬肉：大家排隊買美味豬肉，成了賽跑常客。
+fish,,,n.,魚肉/魚,fish|魚(單複數同形),Watch out for fish bones when you eat this dish!,吃這道菜時，一定要注意魚刺喔！,sh 發「ㄒ」,ㄈ-ㄧ-ㄕ,「飛噓」 (fish) 魚：這隻神奇的飛魚在空中飛，大家驚奇地噓一聲。
+hot,,,adj.,熱的/辣的,無,"Be careful! The hot chocolate is very hot, don't burn your tongue.",小心！熱巧克力非常燙，別燙到舌頭囉。,o 發「ㄚ」,ㄏ-ㄚ-ㄊ,「哈特」 (hot) 氣：夏天天氣太熱了，小狗伸出舌頭哈特氣。
+cold,,,adj.,冷的/寒冷的,無,Do you prefer hot milk or cold milk with your cookies?,你配餅乾時比較喜歡喝熱牛奶還是冰牛奶？,o 發「ㄡ」,ㄎ-ㄡ-ㄌ-ㄉ,「扣得」 (cold) 緊：天氣太冷了，要把大衣釦子扣得緊緊的。
+cup,,,n.,杯子,cups|杯子(複數),I filled my favorite cup with orange juice.,我把我最喜歡的杯子倒滿了柳橙汁。,u 發「ㄚ」,ㄎ-ㄚ-ㄆ,「卡破」 (cup) 杯子：不小心手滑把漂亮的玻璃杯卡嚓一聲摔破了。
+happy,,,adj.,快樂的/高興的,無,I am so happy today because we have no homework!,我今天超開心的，因為今天完全沒有功課！,"a 發「ㄞ」, y 發「ㄧ」",ㄏ-ㄞ-ㄆ-ㄧ,「黑皮」 (happy)：高興的時候，穿著黑皮鞋一起開心地跳舞。
+sad,,,adj.,難過的/悲傷的,無,My sister is sad because she lost her cute cartoon eraser.,我姐姐很難過，因為她弄丟了她可愛的卡通橡皮擦。,a 發「ㄞ」,ㄙ-ㄞ-ㄉ,「洩氣」 (sad) 難過：皮球洩了氣癟下去，心情也跟著難過委屈。
+angry,,,adj.,生氣的,無,Mom gets angry when I don't clean my room and leave dirty socks everywhere.,我不整理房間還亂丟髒襪子時，媽媽就會大發雷霆。,a 發「ㄞ」,ㄞ-ㄣ-ㄍ-ㄖ-ㄧ,「按規」 (angry) 矩：不按規矩亂丟垃圾，媽媽看見會很生氣。
+tired,,,adj.,疲倦的/累的,無,"I played tag at school all day, and now my legs are so tired.",我今天在學校玩了一整天抓人遊戲，現在腿酸得要命。,i 發「ㄞ」,ㄊ-ㄞ-ㄦ-ㄉ,「太累」 (tired) 了：跑了一整天，真是累得不想動。
+worry,,,v./n.,擔心/焦慮,worries|擔心(單三),Don't worry about the test! You studied very hard.,別擔心考試啦！你已經非常努力複習了。,o 發「ㄜ」,ㄨ-ㄛ-ㄖ-ㄧ,「我累」 (worry) 擔心：天天胡思亂想窮緊張，擔心到我都累了。
+sick,,,adj.,生病的,無,"If you feel sick, tell the teacher immediately.",如果你覺得身體哪裡不舒服生病了，要馬上跟老師說喔。,i 發「ㄧ」,ㄙ-ㄧ-ㄍ,「吸客」 (sick)：生病的人抵抗力差，容易吸來病菌當客人。
+fever,,,n.,發燒,fevers|發燒(複數),My head feels so hot. I think I have a fever.,我的頭感覺好燙喔。我想我可能發燒了。,e 發「ㄧ」,ㄈ-ㄧ-v-ㄦ,「飛吻」 (fever) 降溫：發燒燙得要命，媽媽送上飛吻幫我冰敷降溫。
+headache,,,n.,頭痛,headaches|頭痛(複數),I have a terrible headache from listening to this loud music.,這大聲的音樂震得我頭痛欲裂啦。,ea 發「ㄝ」,ㄏ-ㄝ-ㄉ-ㄟ-ㄎ,head (頭) + ache (痛) = 頭疼，看太多螢幕就會頭痛。
+stomachache,,,n.,胃痛/肚子痛,stomachaches|胃痛(複數),"I ate too much ice cream, and now I have a bad stomachache.",我吃了太多冰淇淋，現在肚子痛得在地上打滾。,ch 發「ㄎ」,ㄙ-ㄉ-ㄚ-ㄇ-ㄜ-ㄎ-ㄟ-ㄎ,stomach (胃) + ache (痛) = 胃痛，暴飲暴食就會肚子痛。
+toothache,,,n.,牙痛,toothaches|牙痛(複數),I have a toothache because I forgot to brush my teeth last night.,我現在牙齒超痛，因為我昨天晚上偷懶沒刷牙。,oo 發「ㄨ」,ㄊ-ㄨ-ㄙ-ㄟ-ㄎ,tooth (牙齒) + ache (痛) = 牙痛，長蛀牙痛到哭出來。
+hurt,,,v./adj.,受傷/疼痛,hurts|受傷(單三),"Ouch! I scraped my knee, and it hurts a lot.",好痛！我擦傷膝蓋了，現在痛得不得了。,ur 發「ㄦ」,ㄏ-ㄦ-ㄊ,「喝特」 (hurt) 熱水：喉嚨受傷疼痛，趕快喝特製溫熱水舒緩。
+tall,,,adj.,高的,無,You are growing so tall! You are almost as tall as Dad.,你長得好快喔！現在都快要跟爸爸一樣高了。,all 發「ㄛ」,ㄊ-ㄛ-ㄌ,「套」 (tall) 衣服：長得太高，以前的舊衣服都套不進去了。
+short,,,adj.,矮的/短的,無,This pencil is too short to write with. Can I get a new one?,這支鉛筆太短了，根本沒辦法拿來寫字。我可以拿新的嗎？,or 發「ㄛ」,ㄒ-ㄛ-ㄊ,「削特」 (short) 短：鉛筆削特短，變得好小一支。
+fat,,,adj.,胖的/肥的,無,Look at our cat! It has a big fat belly.,你看我們的貓咪！肚子圓滾滾、肥嘟嘟的。,a 發「ㄞ」,ㄈ-ㄞ-ㄊ,「肥特」 (fat) 胖：長得肥特胖，走起路來慢吞吞。
+thin,,,adj.,瘦的,無,You look so thin! Make sure you eat all your lunch.,你看起來好瘦喔！一定要把午餐便當全部吃光光喔。,"th 發「舌尖ㄙ」, i 發「ㄧ」",ㄙ-ㄧ-ㄣ,「省」 (thin) 吃儉用：天天省吃儉用捨不得吃，人都變瘦了。
+smart,,,adj.,聰明的,無,You are a very smart kid for figuring out this difficult puzzle!,你居然解開了這個超難的拼圖，真是太聰明了！,ar 發「ㄚ」,ㄙ-ㄇ-ㄚ-ㄊ,「司馬特」 (smart)：像司馬光一樣聰明，砸缸救人特機靈。
+cute,,,adj.,可愛的,無,The newborn puppy is so cute when it wags its little tail.,那隻剛出生的小狗搖尾巴的樣子真的太可愛了！,u_e 發「ㄧㄨ」,ㄎ-ㄧ-ㄨ-ㄊ,「Q 特」 (cute) 可愛：這隻公仔做得Q特精緻，十分惹人喜愛。
+beautiful,,,adj.,美麗的/漂亮的,無,Look at the sky! The sunset is so beautiful today.,看天空！今天的夕陽真的好美、好漂亮喔。,eau 發「ㄧㄨ」,ㄅ-ㄧ-ㄨ-ㄉ-ㄧ-ㄈ-ㄛ,beauty (美麗) + ful (充滿) = 充滿美麗色彩的，就是漂亮。
+young,,,adj.,年輕的,無,My grandmother still looks very young and healthy.,我阿嬤看起來還是非常年輕、非常有活力喔！,ou 發「ㄚ」,ㄧ-ㄚ-ㄥ,「樣」 (young) 貌：年輕的樣貌，看起來很有活力。
+old,,,adj.,老的/舊的,無,"My favorite teddy bear is getting old, but I still love it.",我最心愛的泰迪熊玩具雖然變得很舊了，但我還是超愛它。,o 發「ㄡ」,ㄡ-ㄌ-ㄉ,「歐的」 (old)：歐式的舊古董，越老舊越有價值。
+heavy,,,adj.,重的,無,Don't carry that heavy box! You will hurt your back.,不要搬那個大重箱子！等一下會閃到腰喔。,ea 發「ㄝ」,ㄏ-ㄝ-v-ㄧ,「黑維」 (heavy) 重：黑色的鐵塊維修起來太沉重了。
+big,,,adj.,大的,無,"Wow, this watermelon is so big! We can share it with everyone.",哇，這顆西瓜太巨大了吧！我們可以分給所有人一起吃。,i 發「ㄧ」,ㄅ-ㄧ-ㄍ,「逼個」 (big) 大：用大喇叭逼個不停，聲音好大聲。
+small,,,adj.,小的,無,"The ant is very small, but it can carry a heavy leaf.",螞蟻雖然非常小一隻，但牠卻能搬動很重的大樹葉喔。,a 發「ㄛ」,ㄙ-ㄇ-ㄛ-ㄌ,「死忙」 (small)：小螞蟻整天死忙死忙地搬東西，身子好嬌小。
+bad,,,adj.,壞的/不好的,無,Don't eat that bread! It has a bad smell and is rotten.,不要吃那個麵包！它聞起來有股怪味，已經壞掉了。,a 發「ㄞ」,ㄅ-ㄞ-ㄉ,「背的」 (bad) 壞：做了壞事，背著大家偷偷摸摸地躲起來。
+sunday,,,n.,星期日,sundays|星期日(複數),"Every Sunday, our family goes to the night market together.",每個星期日，我們全家都會一起去逛夜市。,ay 發「ㄟ」,ㄙ-ㄢ-ㄉ-ㄟ,sun (太陽) + day (日子) = 太陽高照的假日，就是星期日。
+park,,,n.,公園/停車,parks|公園(複數),Let's bring our bicycles and ride them in the park.,我們帶腳踏車去公園騎吧！,ar 發「ㄚ」,ㄆ-ㄚ-ㄍ,「排客」 (park) 公園：公園的長椅上排滿了乘涼的遊客。
+zoo,,,n.,動物園,zoos|動物園(複數),I saw a giant panda eating bamboo at the Taipei Zoo today.,我今天在台北動物園看到大貓熊在津津有味地吃竹子耶！,oo 發「ㄨ」,ㄗ-ㄨ,「豬」 (zoo) 進動物園：大野豬搬新家，開心地住進了動物園。
+supermarket,,,n.,超級市場,supermarkets|超市(複數),We bought fresh strawberries and milk at the supermarket.,我們剛在超市買了新鮮草莓和牛奶喔。,er 發「ㄦ」,ㄙ-ㄨ-ㄆ-ㄦ-ㄇ-ㄚ-ㄎ-ㄧ-ㄊ,super (超級) + market (市場) = 東西又多又便宜的超級市場。
+store,,,n.,商店/便利商店,stores|商店(複數),"Go to the convenience store and buy some eggs for Mom, please.",請去便利商店幫媽媽買幾顆雞蛋回來好嗎？,or_e 發「ㄛ」,ㄙ-ㄉ-ㄛ-ㄦ,「司機」 (store) 買東西：司機開著車停在商店門口買咖啡。
+mrt,,,n.,捷運,MRTs|捷運(複數),Taking the MRT is much faster than driving a car in Taipei.,在台北搭捷運比自己開車還要快很多，而且不怕塞車。,字母個別發音,ㄝ-ㄇ ㄚ-ㄦ ㄊ-ㄧ,字母個別發音：又快、又乾淨的台北大眾捷運系統。
+bus,,,n.,公車/巴士,buses|公車(複數),Which bus do we take to get to the department store?,我們要搭哪一班公車才能到百貨公司呀？,u 發「ㄚ」,ㄅ-ㄚ-ㄙ,「爸司」 (bus) 機：我爸爸是開公車的司機大叔。
+car,,,n.,汽車/小轎車,cars|汽車(複數),Get in the car quickly! Dad is waiting to leave.,快點上車！爸爸已經在發動車子等我們了。,ar 發「ㄚ」,ㄎ-ㄚ-ㄦ,「卡」 (car) 住了：大路上塞車，所有的汽車都卡在路中間。
+train,,,n.,火車,trains|火車(複數),We are going to take a train to Hualien for our summer vacation.,我們今年暑假要搭火車去花蓮玩喔！,tr 發「ㄔ」,ㄔ-ㄖ-ㄟ-ㄣ,「特冷」 (train) 火車：火車車廂裡的冷氣開得特冷，要穿外套。
+taxi,,,n.,計程車,taxis|計程車(複數),"It is raining heavily, so let's call a taxi to go home.",現在雨下得超大，我們直接叫計程車回家吧。,x 發「ㄎㄙ」,ㄊ-ㄞ-ㄎ-ㄙ-ㄧ,「太洗」 (taxi) 車：計程車司機有潔癖，天天把車洗得太乾淨。
+airplane,,,n.,飛機,airplanes|飛機(複數),Look up! There is a huge airplane flying in the sky.,抬頭看！天空中有一架超巨大的飛機正在飛耶。,air 發「ㄟㄦ」,ㄟ-ㄦ-ㄆ-ㄌ-ㄟ-ㄣ,air (空氣) + plane (平面/飛機) = 在空中飛行的交通工具。
+boat,,,n.,船/小船,boats|小船(複數),We rented a small boat and rowed it on the lake.,我們租了一艘小船，在湖上開心地划船。,oa 發「ㄡ」,ㄅ-ㄡ-ㄊ,「脖特」 (boat) 長：站在小船上看長頸鹿，長頸鹿脖子特別長。
+bike,,,n.,腳踏車/單車,bikes|腳踏車(複數),Can you teach me how to ride a bike without training wheels?,你可以教我怎麼騎沒有輔助輪的雙輪腳踏車嗎？,i_e 發「ㄞ」,ㄅ-ㄞ-ㄍ,「拜客」 (bike) 騎車：騎著帥氣單車，去拜訪客人家。
+swim,,,v.,游泳,swims|游泳(單三),The weather is boiling hot today! Let's go swim in the pool.,今天天氣熱到要融化了！我們去泳池游泳吧。,i 發「ㄧ」,ㄙ-u-ㄧ-ㄇ,「死吻」 (swim) 水：掉進水裡游泳，像是在死命親吻水面一樣。
+jog,,,v./n.,慢跑,jogs|慢跑(單三),My parents go to jog around the park every evening.,我爸媽每天傍晚都會去公園外圍慢跑運動。,o 發「ㄚ」,ㄐ-ㄚ-ㄍ,「這哥」 (jog) 慢跑：這位大哥哥每天早上都在操場慢跑。
+hike,,,v./n.,爬山/健行,hikes|健行(單三)/健行(複數),Let's go hike in the mountains and see the beautiful forest.,我們這週末去爬山，呼吸一下大森林的新鮮空氣吧。,i_e 發「ㄞ」,ㄏ-ㄞ-ㄎ,「駭客」 (hike) 爬山：這位駭客不打電腦，改去爬山健行了。
+camp,,,v./n.,露營,camps|露營(複數)/露營(單三),We set up our tent and camped near the river last weekend.,我們上週末在河邊搭起帳篷露營喔，超好玩的！,a 發「ㄞ」,ㄎ-ㄞ-ㄇ-ㄆ,「看鋪」 (camp) 帳篷：在野外露營，躺在帳篷裡看鋪在地上的睡袋。
+dance,,,v.,跳舞,dances|跳舞(單三),All the kids started to dance happily when the upbeat music came on.,一播歡樂的音樂，所有小朋友都忍不住跟著快樂地跳舞！,a 發「ㄢ」,ㄉ-ㄢ-ㄙ,「彈死」 (dance) 跳舞：這支舞蹈節奏感超強，地板都要彈起來了。
+skate,,,v./n.,溜冰/滑板,skates|溜冰(單三),"I just learned how to roller-skate, but I fell down many times.",我剛學會怎麼溜直排輪，但我不小心跌倒了好多次喔。,a_e 發「ㄟ」,ㄙ-ㄍ-ㄟ-ㄊ,「死給」 (skate) 溜：好朋友死命要給我示範花式溜冰的技巧。
+movie,,,n.,電影,movies|電影(複數),We bought popcorn and drinks to watch a new cartoon movie.,我們買了爆米花和飲料，一起去看新的卡通大電影。,ie 發「ㄧ」,ㄇ-ㄨ-v-ㄧ,「墓碑」 (movie) 電影：這部鬼片太驚悚了，看完像看到墓碑一樣發抖。
+tv,,,n.,電視,tvs|電視(複數),Turn off the TV right now and go do your homework!,現在立刻給我關掉電視，去寫你的功課！,無,ㄊ-ㄧ v-ㄧ,字母個別發音：每天最多看半小時的電視盒。
+music,,,n.,音樂,musics|音樂(複數),Please turn down the music! It is too loud and I am trying to sleep.,請把音樂關小聲一點！太吵了，我正在試著睡覺耶。,u 發「ㄧㄨ」,ㄇ-ㄧ-ㄨ-ㄗ-ㄧ-ㄍ,「謬客」 (music) 彈琴：這位自傲的謬妄客人正在演奏奇特的音樂。
+piano,,,n.,鋼琴,pianos|鋼琴(複數),I have to practice the piano for thirty minutes every single day.,我每天都必須乖乖練習彈半個小時的鋼琴。,a 發「ㄚ」,ㄆ-ㄧ-ㄢ-ㄋ-ㄡ,「皮亞諾」 (piano)：鋼琴大師皮亞諾正在舞臺上彈奏優美的旋律。
+baseball,,,n.,棒球,baseballs|棒球(複數),My dad loves to watch baseball games on TV while eating peanuts.,我爸最愛一邊吃花生，一邊看電視轉播棒球比賽了。,a_e 發「ㄟ」,ㄅ-ㄟ-ㄙ-ㄅ-ㄛ-ㄌ,base (壘包) + ball (球) = 跑四個壘包打球，就是棒球。

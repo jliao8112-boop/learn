@@ -92,15 +92,20 @@ def main():
             if len(row) != 11:
                 col_count_errors.append(f"{d['file']}:{row_idx}（實際 {len(row)} 欄）")
                 continue
-            word, _, _, _, zh, forms, ex_en, ex_zh, _, fake_pron, _ = [c.strip() for c in row]
+            word, _, _, _, zh, forms, ex_en, ex_zh, phonics, fake_pron, _ = [c.strip() for c in row]
             wkey = re.sub(r"\s+", " ", word).lower()
             if wkey:
                 if wkey in seen_words:
                     dup_word_errors.append(f"{d['file']}:{row_idx}「{word}」與第 {seen_words[wkey]} 列重複")
                 else:
                     seen_words[wkey] = row_idx
-            if forms.endswith("\\") or (ex_en and ex_en != "無" and not re.search(r"[A-Za-z]", ex_en)) or (ex_zh and ex_zh != "無" and not re.search(r"[\u4e00-\u9fff]", ex_zh)):
-                shift_errors.append(f"{d['file']}:{row_idx}「{word}」（forms={forms[:20]}, ex_en={ex_en[:20]}）")
+            if (
+                forms.endswith("\\")
+                or (ex_en and ex_en != "無" and not re.search(r"[A-Za-z]", ex_en))
+                or (ex_zh and ex_zh != "無" and not re.search(r"[\u4e00-\u9fff]", ex_zh))
+                or (phonics.endswith("。") and not re.search(r"[A-Za-z「」/\[\]]", phonics))
+            ):
+                shift_errors.append(f"{d['file']}:{row_idx}「{word}」（forms={forms[:20]}, phonics={phonics[:20]}）")
             if r"\|" in forms:
                 backslash_errors.append(f"{d['file']}:{row_idx}「{word}」")
             if re.match(r"^\.\.\.\s*\(", fake_pron):
@@ -192,6 +197,11 @@ def main():
 
     stage_groups = ["國中英文", "高中英文", "國小英語"]
     assert_true(sorted(stage_groups, key=build_manifest.group_sort_key) == ["國小英語", "國中英文", "高中英文"], "學齡大分類自然排序正確（國小 < 國中 < 高中）")
+
+    sample_subgroups = ["國小生活主題", "六年級", "三年級", "國小總複習", "四上英語", "五年級"]
+    sorted_subgroups = sorted(sample_subgroups, key=build_manifest.subgroup_sort_key)
+    expected_subgroups = ["三年級", "四上英語", "五年級", "六年級", "國小生活主題", "國小總複習"]
+    assert_true(sorted_subgroups == expected_subgroups, f"子分類自然排序正確（生活主題排在各年級之後）：{sorted_subgroups}")
 
     sample_stages = [(999, "第三階段-a", "第三階段"), (999, "第一階段-b", "第一階段"), (999, "第四階段-c", "第四階段"), (999, "第二階段-d", "第二階段")]
     sorted_stages = [x[2] for x in sorted(sample_stages, key=lambda x: build_manifest.item_natural_sort_key(*x))]
