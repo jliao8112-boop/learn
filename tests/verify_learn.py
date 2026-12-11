@@ -71,6 +71,55 @@ def main():
             header = [c.strip() for c in next(csv.reader(f), [])]
         assert_true(header[:11] == EXPECTED_CSV_HEADERS, f"題庫標題列符合 11 欄規範：{d['file']}")
 
+    # 1.5 檢查全題庫資料內容品質守門（防欄位右移錯位、注音誤植、格式污染、重複題目）
+    col_count_errors = []
+    shift_errors = []
+    backslash_errors = []
+    ellipsis_pron_errors = []
+    zhuyin_typo_errors = []
+    dup_word_errors = []
+    corrupt_cell_errors = []
+    spreadsheet_err_re = re.compile(r"^(?:#REF!|#NAME\?|#VALUE!|#N/A|#DIV/0!)$", re.I)
+
+    for d in decks:
+        csv_file = ROOT_DIR / d["file"]
+        with csv_file.open("r", encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f))
+        seen_words = {}
+        for row_idx, row in enumerate(rows[1:], start=2):
+            if not any(c.strip() for c in row):
+                continue
+            if len(row) != 11:
+                col_count_errors.append(f"{d['file']}:{row_idx}（實際 {len(row)} 欄）")
+                continue
+            word, _, _, _, zh, forms, ex_en, ex_zh, _, fake_pron, _ = [c.strip() for c in row]
+            wkey = re.sub(r"\s+", " ", word).lower()
+            if wkey:
+                if wkey in seen_words:
+                    dup_word_errors.append(f"{d['file']}:{row_idx}「{word}」與第 {seen_words[wkey]} 列重複")
+                else:
+                    seen_words[wkey] = row_idx
+            if forms.endswith("\\") or (ex_en and ex_en != "無" and not re.search(r"[A-Za-z]", ex_en)) or (ex_zh and ex_zh != "無" and not re.search(r"[\u4e00-\u9fff]", ex_zh)):
+                shift_errors.append(f"{d['file']}:{row_idx}「{word}」（forms={forms[:20]}, ex_en={ex_en[:20]}）")
+            if r"\|" in forms:
+                backslash_errors.append(f"{d['file']}:{row_idx}「{word}」")
+            if re.match(r"^\.\.\.\s*\(", fake_pron):
+                ellipsis_pron_errors.append(f"{d['file']}:{row_idx}「{word}」（{fake_pron}）")
+            if re.search(r"[\u4e00-\u9fff]-[\u3105-\u3129]|[\u3105-\u3129]-[\u4e00-\u9fff]|-\s*-", fake_pron):
+                zhuyin_typo_errors.append(f"{d['file']}:{row_idx}「{word}」（{fake_pron}）")
+            for cell in row:
+                if "\ufffd" in cell or spreadsheet_err_re.match(cell.strip()):
+                    corrupt_cell_errors.append(f"{d['file']}:{row_idx}「{word}」")
+                    break
+
+    assert_true(not col_count_errors, f"所有題庫每一資料列均為精準 11 欄（異常：{col_count_errors[:3]}）")
+    assert_true(not shift_errors, f"所有題庫無欄位右移錯位（forms／例句中英文皆對齊；異常：{shift_errors[:3]}）")
+    assert_true(not backslash_errors, f"所有題庫 forms 欄無殘留 Markdown 轉義 \\|（異常：{backslash_errors[:3]}）")
+    assert_true(not ellipsis_pron_errors, f"所有題庫 fake_pron 無殘留 ... () 截斷格式（異常：{ellipsis_pron_errors[:3]}）")
+    assert_true(not zhuyin_typo_errors, f"所有題庫注音發音無誤植中文字或缺漏符號（異常：{zhuyin_typo_errors[:3]}）")
+    assert_true(not dup_word_errors, f"單一題庫內無重複單字／題目（異常：{dup_word_errors[:3]}）")
+    assert_true(not corrupt_cell_errors, f"所有題庫無亂碼字元或試算表錯誤代碼（異常：{corrupt_cell_errors[:3]}）")
+
     # 2. 檢查前端主程式與模組檔案存在
     assert_true(INDEX_HTML.exists(), "主程式 index.html 存在")
     html = INDEX_HTML.read_text(encoding="utf-8")
